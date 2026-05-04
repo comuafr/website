@@ -1,7 +1,7 @@
 ---
 locale: "de"
 name: "Tour de potier Louise"
-price: 1569
+price: 1449
 category: "tours"
 image: "/images/products/tour-louise.png"
 description: "Professionelle Töpferscheibe Louise. Leistungsstark, leise, konfigurierbar, zerlegbar und reparierbar. Vollständig in Frankreich entworfen und hergestellt."

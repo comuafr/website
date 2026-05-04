@@ -1,7 +1,7 @@
 ---
 locale: "en"
 name: "Tour de potier Louise"
-price: 1569
+price: 1449
 category: "tours"
 image: "/images/products/tour-louise.png"
 description: "Louise professional pottery wheel. Powerful, quiet, configurable, disassemblable and repairable. Entirely designed and manufactured in France."

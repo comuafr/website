@@ -1,7 +1,7 @@
 ---
 locale: "fr"
 name: "Tour de potier Rosa"
-price: 1793
+price: 1559
 category: "tours"
 image: "/images/products/tour-rosa.png"
 description: "Tour de potier Rosa — Tour Louise avec siège intégré. Confort optimal pour les longues sessions de tournage professionnel. Fabriqué en France."

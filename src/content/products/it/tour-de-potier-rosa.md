@@ -1,7 +1,7 @@
 ---
 locale: "it"
 name: "Tour de potier Rosa"
-price: 1793
+price: 1559
 category: "tours"
 image: "/images/products/tour-rosa.png"
 description: "Tornio da vasaio Rosa — Louise con sedile integrato. Comfort ottimale per lunghe sessioni di tornio professionali. Fabbricato in Francia."

@@ -1,7 +1,7 @@
 ---
 locale: "fr"
 name: "Tour de potier Louise"
-price: 1569
+price: 1449
 category: "tours"
 image: "/images/products/tour-louise.png"
 description: "Tour de potier professionnel Louise. Puissant, silencieux, configurable, démontable et réparable. Entièrement conçu et fabriqué en France."

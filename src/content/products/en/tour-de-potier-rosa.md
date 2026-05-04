@@ -1,7 +1,7 @@
 ---
 locale: "en"
 name: "Tour de potier Rosa"
-price: 1793
+price: 1559
 category: "tours"
 image: "/images/products/tour-rosa.png"
 description: "Rosa pottery wheel — Louise wheel with integrated seat. Optimal comfort for long professional throwing sessions. Made in France."

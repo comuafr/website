@@ -1,7 +1,7 @@
 ---
 locale: "es"
 name: "Tour de potier Rosa"
-price: 1793
+price: 1559
 category: "tours"
 image: "/images/products/tour-rosa.png"
 description: "Torno de alfarero Rosa — Louise con asiento integrado. Confort óptimo para largas sesiones de torneado profesional. Fabricado en Francia."

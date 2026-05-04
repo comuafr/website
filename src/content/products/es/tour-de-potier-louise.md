@@ -1,7 +1,7 @@
 ---
 locale: "es"
 name: "Tour de potier Louise"
-price: 1569
+price: 1449
 category: "tours"
 image: "/images/products/tour-louise.png"
 description: "Torno de alfarero profesional Louise. Potente, silencioso, configurable, desmontable y reparable. Diseñado y fabricado íntegramente en Francia."

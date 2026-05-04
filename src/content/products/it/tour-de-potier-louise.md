@@ -1,7 +1,7 @@
 ---
 locale: "it"
 name: "Tour de potier Louise"
-price: 1569
+price: 1449
 category: "tours"
 image: "/images/products/tour-louise.png"
 description: "Tornio da vasaio professionale Louise. Potente, silenzioso, configurabile, smontabile e riparabile. Interamente progettato e fabbricato in Francia."

@@ -1,7 +1,7 @@
 ---
 locale: "de"
 name: "Tour de potier Rosa"
-price: 1793
+price: 1559
 category: "tours"
 image: "/images/products/tour-rosa.png"
 description: "Töpferscheibe Rosa — Louise mit integriertem Sitz. Optimaler Komfort für lange professionelle Drehsitzungen. Hergestellt in Frankreich."
