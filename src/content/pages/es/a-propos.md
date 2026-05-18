@@ -45,6 +45,6 @@ Trabajamos el acero y el inoxidable. No soldamos aluminio (los platos de alumini
 ## Nuestros compromisos
 
 - **Fabricación francesa** — cada torno se monta en nuestro taller a partir de componentes mayoritariamente franceses (motor IMO, plato Fonderie de Roanne, estructura mecanizada y soldada in situ).
-- **Reparabilidad** — los tornos son totalmente desmontables, las piezas se venden por separado y el diseño favorece componentes estándar (tornillería métrica, rodamientos comerciales).
+- **Reparabilidad** — los tornos son totalmente desmontables, las piezas de repuesto se venden por separado (plato, pedal, bandeja, discos — también para tornos Shimpo y la mayoría de tornos del mercado) y el diseño favorece componentes estándar (tornillería métrica, rodamientos comerciales) para facilitar cualquier reemplazo.
 - **Código abierto** — los planos FreeCAD del torno Louise están publicados en [github.com/comuafr/Louise](https://github.com/comuafr/Louise) para uso personal no comercial.
 - **Bajo pedido** — sin stock inactivo: cada torno se fabrica bajo demanda, con un plazo de aproximadamente un mes, lo que permite la personalización (color, opciones de plato).

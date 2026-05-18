@@ -45,6 +45,6 @@ We work with steel and stainless. No aluminium welding (aluminium wheel-heads ar
 ## Our commitments
 
 - **Made in France** — every wheel is assembled in our workshop from mostly French components (IMO motor, Fonderie de Roanne wheel-head, structure machined and welded on site).
-- **Repairability** — wheels are fully dismountable, parts are sold individually, and the design favours standard components (metric screws, off-the-shelf bearings).
+- **Repairability** — wheels are fully dismountable, spare parts are sold individually (wheel-head, pedal, splash pan, batts — including for Shimpo wheels and most wheels on the market), and the design favours standard components (metric screws, off-the-shelf bearings) to make any replacement straightforward.
 - **Open source** — FreeCAD plans for the Louise wheel are published on [github.com/comuafr/Louise](https://github.com/comuafr/Louise) for personal non-commercial use.
 - **Built to order** — no idle stock: every wheel is manufactured on demand with a lead time of about a month, which enables customisation (colour, wheel-head options).

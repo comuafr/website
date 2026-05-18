@@ -15,6 +15,8 @@ faqs:
     a: "Sí, es una decisión de diseño. Los tornos son totalmente desmontables (tornillería métrica estándar, llave de 13 incluida), los componentes críticos (motor, variador, rodamientos) son comerciales y reemplazables, y vendemos la mayoría de las piezas (plato, pedal, bandeja, discos) por separado en nuestra tienda."
   - q: "¿Sus accesorios son compatibles con los tornos Shimpo?"
     a: "Sí. El plato de aluminio Ø295 mm es compatible con los tornos Shimpo y los tornos COMUA. El pedal (potenciómetro 0–10 V) es compatible con la mayoría de los tornos del mercado — si tiene dudas sobre su modelo específico, contáctenos."
+  - q: "¿Dónde comprar un pedal, plato, bandeja o disco de repuesto para un torno de alfarero?"
+    a: "Directamente en nuestra tienda: vendemos el plato (Ø295 mm aluminio, compatible Shimpo y COMUA), el pedal (potenciómetro 0–10 V, compatible con la mayoría de tornos del mercado), la bandeja de recuperación (Ø398 mm) y el disco de madera filmada por unidad, como piezas de repuesto. No es necesario haber comprado un torno con nosotros — estos accesorios funcionan en la mayoría de tornos de alfarero (Shimpo en particular). Si tiene dudas sobre la compatibilidad con su modelo, contáctenos antes de hacer el pedido."
   - q: "¿Los planos del torno Louise son realmente de código abierto?"
     a: "Sí. Los planos FreeCAD completos están publicados en GitHub: https://github.com/comuafr/Louise. La licencia autoriza el uso personal no comercial — construir su propio torno para uso personal o compartir los planos con fines educativos."
   - q: "¿Los tornos son adecuados para uso escolar o formación?"

@@ -45,6 +45,6 @@ Lavoriamo l'acciaio e l'inox. Non saldiamo l'alluminio (le girelle in alluminio 
 ## I nostri impegni
 
 - **Fabbricazione francese** — ogni tornio è assemblato nella nostra officina a partire da componenti in maggioranza francesi (motore IMO, girella Fonderie de Roanne, struttura lavorata e saldata sul posto).
-- **Riparabilità** — i torni sono interamente smontabili, le parti sono vendute singolarmente e il progetto privilegia componenti standard (viti metriche, cuscinetti commerciali).
+- **Riparabilità** — i torni sono interamente smontabili, le parti di ricambio sono vendute singolarmente (piattello, pedale, vaschetta, dischi — anche per torni Shimpo e la maggior parte dei torni sul mercato) e il progetto privilegia componenti standard (viti metriche, cuscinetti commerciali) per facilitare qualsiasi sostituzione.
 - **Open source** — i piani FreeCAD del tornio Louise sono pubblicati su [github.com/comuafr/Louise](https://github.com/comuafr/Louise) per uso personale non commerciale.
 - **Su ordinazione** — niente stock fermo: ogni tornio è fabbricato su domanda, con un tempo di consegna di circa un mese, il che consente la personalizzazione (colore, opzioni di girella).

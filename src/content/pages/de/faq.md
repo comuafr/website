@@ -15,6 +15,8 @@ faqs:
     a: "Ja, das ist eine Designentscheidung. Die Scheiben sind vollständig zerlegbar (metrische Standardschrauben, 13-mm-Schlüssel im Lieferumfang), die kritischen Komponenten (Motor, Frequenzumrichter, Lager) sind handelsüblich und austauschbar, und wir verkaufen die meisten Teile (Drehteller, Pedal, Spritzschutz, Drehscheiben) einzeln in unserem Shop."
   - q: "Ist Ihr Zubehör mit Shimpo-Scheiben kompatibel?"
     a: "Ja. Der Aluminium-Drehteller Ø295 mm passt auf Shimpo- und COMUA-Scheiben. Das Pedal (Potentiometer 0–10 V) ist mit den meisten Scheiben auf dem Markt kompatibel — bei Zweifeln zu Ihrem spezifischen Modell kontaktieren Sie uns bitte."
+  - q: "Wo bekomme ich ein Ersatzpedal, einen Ersatz-Drehteller, eine Auffangschale oder ein Rondeau für eine Töpferscheibe?"
+    a: "Direkt in unserem Shop: Wir verkaufen den Drehteller (Ø295 mm Aluminium, passend für Shimpo und COMUA), das Pedal (Potentiometer 0–10 V, passend für die meisten Scheiben auf dem Markt), die Auffangschale (Ø398 mm) und das filmbeschichtete Holz-Rondeau einzeln als Ersatzteile. Sie müssen keine Scheibe bei uns gekauft haben — dieses Zubehör passt auf die meisten Töpferscheiben (insbesondere Shimpo). Bei Zweifeln zur Kompatibilität mit Ihrem Modell kontaktieren Sie uns vor der Bestellung."
   - q: "Sind die Pläne der Louise wirklich Open Source?"
     a: "Ja. Die kompletten FreeCAD-Pläne sind auf GitHub veröffentlicht: https://github.com/comuafr/Louise. Die Lizenz erlaubt die private nicht-kommerzielle Nutzung — eine eigene Scheibe für den persönlichen Gebrauch bauen oder die Pläne zu Bildungszwecken weitergeben."
   - q: "Sind die Scheiben für den Einsatz in Schulen oder Ausbildungen geeignet?"

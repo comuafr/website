@@ -45,6 +45,6 @@ Nous travaillons l'acier et l'inox. Pas d'aluminium en soudure (les girelles alu
 ## Nos engagements
 
 - **Fabrication française** — chaque tour est assemblé dans notre atelier, à partir de composants majoritairement français (moteur IMO, girelle Fonderie de Roanne, structure usinée et soudée sur place).
-- **Réparabilité** — les tours sont entièrement démontables, les pièces sont disponibles à la pièce détachée, et la conception privilégie des composants standards (vis métrique, paliers du commerce).
+- **Réparabilité** — les tours sont entièrement démontables, les pièces détachées sont disponibles à l'unité (girelle, pédale, bac, rondeaux — y compris pour les tours Shimpo et la plupart des tours du marché), et la conception privilégie des composants standards (vis métrique, paliers du commerce) pour faciliter tout remplacement.
 - **Open source** — les plans FreeCAD du tour Louise sont publiés sur [github.com/comuafr/Louise](https://github.com/comuafr/Louise) pour un usage personnel non commercial.
 - **Sur commande** — pas de stock dormant&nbsp;: chaque tour est fabriqué à la demande, avec un délai d'environ un mois, ce qui permet la personnalisation (couleur, options de girelle).

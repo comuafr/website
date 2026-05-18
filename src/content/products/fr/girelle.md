@@ -4,17 +4,17 @@ name: "Girelle"
 price: 109
 category: "accessoires"
 image: "/images/products/girelle.jpg"
-description: "Girelle de rechange pour tours de potier COMUA. Aluminium usiné, surface plane et équilibrée."
+description: "Girelle de rechange pour tour de potier — pièce détachée Ø295 mm en aluminium usiné. Surface plane et équilibrée. Compatible tours Shimpo et COMUA."
 specs:
-  Type: "Girelle"
-  Matériau: "Aluminium usiné"
+  Type: "Girelle / pièce détachée"
+  Matériau: "Aluminium usiné Ø295 mm"
   Compatibilité: "Tours COMUA et Shimpo"
 weight: 1000
 inStock: true
 order: 3
 ---
 
-La **Girelle** COMUA est usinée en aluminium dans notre atelier pour garantir une surface parfaitement plane et un équilibrage optimal. Compatible avec nos tours de potier Louise et Rosa ainsi qu'avec les tours Shimpo.
+La **Girelle** COMUA est usinée en aluminium dans notre atelier pour garantir une surface parfaitement plane et un équilibrage optimal. Vendue à l'unité comme **pièce détachée de rechange** : remplacement direct sur un tour **Shimpo** ou un tour COMUA, ou seconde girelle pour gagner du temps entre les séances de tournage.
 
 ### Options gratuites
 

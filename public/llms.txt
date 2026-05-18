@@ -26,12 +26,14 @@
 - [Tour de potier Louise](https://comua.fr/poterie/tour-de-potier-louise/) — **1449 € TTC**, 35 kg. Tour professionnel puissant, silencieux, configurable, démontable et réparable. Moteur 550 W IMO Jeambrun à 1450 tr/min, variateur 0–290 tr/min, girelle Ø295 mm aluminium (Fonderie de Roanne), axe inox 25 mm, rotation réversible, alimentation 220 V monophasé, compatibilité Shimpo. Fabrication en France sur commande (délai ~1 mois). Plans FreeCAD open source : https://github.com/comuafr/Louise (usage personnel non commercial).
 - [Tour de potier Rosa](https://comua.fr/poterie/tour-de-potier-rosa/) — **1559 € TTC**, 45 kg. Tour Louise équipé d'un siège intégré (structure acier mécano-soudé, assise bois verni) pour les longues sessions de tournage professionnel. Mêmes spécifications mécaniques que Louise.
 
-## Produits — accessoires
+## Produits — accessoires et pièces détachées de rechange
 
-- [Girelle](https://comua.fr/poterie/girelle/) — **109 €**, aluminium usiné Ø295 mm. Compatible tours COMUA et Shimpo. Options gratuites : striage au centimètre, perçage pour ergots amovibles.
-- [Pédale pour tour](https://comua.fr/poterie/pedale-pour-tour/) — **79 €**. Potentiomètre 0–10 V, contrôle progressif de la vitesse. Compatible tours COMUA et la plupart des tours du marché.
-- [Bac tour de potier](https://comua.fr/poterie/bac-tour-de-potier/) — **50 €**. Bac de récupération en plastique injecté blanc, Ø398 mm × 100 mm, collecte eau et barbotine.
-- [Rondeau bois filmé](https://comua.fr/poterie/rondeau-bois-filme/) — **12 €**. Support de pièce amovible et réutilisable en bois filmé, se place sur la girelle.
+Les quatre accessoires ci-dessous sont vendus à l'unité comme **pièces détachées de rechange** pour tour de potier. Pas besoin d'avoir un tour COMUA : ils sont compatibles avec la plupart des tours du marché, en particulier les tours **Shimpo**.
+
+- [Girelle](https://comua.fr/poterie/girelle/) — **109 €**, aluminium usiné Ø295 mm. **Pièce détachée de rechange**, compatible tours COMUA et Shimpo. Options gratuites : striage au centimètre, perçage pour ergots amovibles.
+- [Pédale pour tour](https://comua.fr/poterie/pedale-pour-tour/) — **79 €**. Potentiomètre 0–10 V, contrôle progressif de la vitesse. **Pédale de rechange / pièce détachée** compatible tours COMUA, Shimpo et la plupart des tours du marché à signal 0–10 V — remplacement sans réglage.
+- [Bac tour de potier](https://comua.fr/poterie/bac-tour-de-potier/) — **50 €**. **Bac de récupération de rechange** en plastique injecté blanc, Ø398 mm × 100 mm, collecte eau et barbotine.
+- [Rondeau bois filmé](https://comua.fr/poterie/rondeau-bois-filme/) — **12 €**. **Rondeau de rechange** — support de pièce amovible et réutilisable en bois filmé, se place sur la girelle.
 
 ## Partenaires & fournisseurs
 

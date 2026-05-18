@@ -4,17 +4,17 @@ name: "Girelle"
 price: 109
 category: "accessoires"
 image: "/images/products/girelle.jpg"
-description: "Piattello di ricambio per torni da vasaio COMUA. Alluminio lavorato, superficie piana ed equilibrata."
+description: "Piattello / girella di ricambio per torni da vasaio — parte di ricambio Ø295 mm in alluminio lavorato. Superficie piana ed equilibrata. Compatibile Shimpo e torni COMUA."
 specs:
-  Tipo: "Piattello"
-  Materiale: "Alluminio lavorato"
+  Tipo: "Piattello / parte di ricambio"
+  Materiale: "Alluminio lavorato Ø295 mm"
   Compatibilità: "Torni COMUA e Shimpo"
 weight: 1000
 inStock: true
 order: 3
 ---
 
-Il **piattello** COMUA è lavorato in alluminio nel nostro laboratorio per garantire una superficie perfettamente piana e un bilanciamento ottimale. Compatibile con i nostri torni da vasaio Louise e Rosa e con i torni Shimpo.
+Il **piattello** COMUA è lavorato in alluminio nel nostro laboratorio per garantire una superficie perfettamente piana e un bilanciamento ottimale. Venduto singolarmente come **parte di ricambio** — sostituzione diretta su un tornio **Shimpo** o COMUA, o come secondo piattello per guadagnare tempo tra le sessioni di tornitura.
 
 ### Opzioni gratuite
 

@@ -15,6 +15,8 @@ faqs:
     a: "Oui, c'est un choix de conception. Les tours sont entièrement démontables (vis métrique standard, clé de 13 fournie), les composants critiques (moteur, variateur, paliers) sont du commerce et remplaçables, et nous vendons la plupart des pièces (girelle, pédale, bac, rondeaux) à l'unité dans notre boutique."
   - q: "Vos accessoires sont-ils compatibles avec les tours Shimpo ?"
     a: "Oui. La girelle Ø295 mm aluminium est compatible avec les tours Shimpo et les tours COMUA. La pédale (potentiomètre 0–10 V) est compatible avec la plupart des tours du marché — en cas de doute sur votre modèle précis, contactez-nous."
+  - q: "Où acheter une pédale, une girelle, un bac ou un rondeau de rechange pour un tour de potier ?"
+    a: "Directement sur notre boutique : nous vendons la girelle (Ø295 mm aluminium, compatible Shimpo et COMUA), la pédale (potentiomètre 0–10 V, compatible la plupart des tours du marché), le bac de récupération (Ø398 mm) et le rondeau bois filmé à l'unité, comme pièces détachées de rechange. Pas besoin d'avoir acheté un tour chez nous — ces accessoires fonctionnent sur la plupart des tours de potier (Shimpo en particulier). En cas de doute sur la compatibilité avec votre modèle, contactez-nous avant commande."
   - q: "Les plans du tour Louise sont-ils vraiment open source ?"
     a: "Oui. Les plans FreeCAD complets sont publiés sur GitHub : https://github.com/comuafr/Louise. La licence autorise l'usage personnel non commercial — fabriquer son propre tour pour soi-même ou pour partager les plans à des fins éducatives."
   - q: "Les tours conviennent-ils à un usage en école ou en formation ?"

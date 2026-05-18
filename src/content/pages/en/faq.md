@@ -15,6 +15,8 @@ faqs:
     a: "Yes, that is a design choice. The wheels are fully dismountable (standard metric screws, 13 mm spanner supplied), the critical components (motor, controller, bearings) are off-the-shelf and replaceable, and we sell most parts (wheel-head, pedal, splash pan, bats) individually in our shop."
   - q: "Are your accessories compatible with Shimpo wheels?"
     a: "Yes. The Ø295 mm aluminium wheel-head fits Shimpo wheels and COMUA wheels. The pedal (0–10 V potentiometer) is compatible with most wheels on the market — if you are unsure about your specific model, contact us."
+  - q: "Where can I buy a replacement pedal, wheel-head, splash pan or batt for a potter's wheel?"
+    a: "Directly from our shop: we sell the wheel-head (Ø295 mm aluminium, fits Shimpo and COMUA), the pedal (0–10 V potentiometer, fits most wheels on the market), the splash pan (Ø398 mm) and the film-coated wooden batt individually, as replacement spare parts. You do not need to have bought a wheel from us — these accessories fit most potter's wheels (Shimpo in particular). If you are unsure about compatibility with your model, contact us before ordering."
   - q: "Are the Louise plans really open source?"
     a: "Yes. The complete FreeCAD plans are published on GitHub: https://github.com/comuafr/Louise. The licence authorises personal non-commercial use — building your own wheel for yourself or sharing the plans for educational purposes."
   - q: "Are the wheels suitable for use in schools or training?"

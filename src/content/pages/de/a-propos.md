@@ -45,6 +45,6 @@ Wir bearbeiten Stahl und Edelstahl. Kein Aluminium-Schweißen (Aluminium-Drehtel
 ## Unsere Verpflichtungen
 
 - **Made in France** — jede Scheibe wird in unserer Werkstatt aus überwiegend französischen Komponenten zusammengebaut (IMO-Motor, Fonderie-de-Roanne-Drehteller, vor Ort gefertigte und geschweißte Struktur).
-- **Reparierbarkeit** — die Scheiben sind vollständig zerlegbar, Ersatzteile werden einzeln verkauft, und das Design bevorzugt Standardkomponenten (metrische Schrauben, handelsübliche Lager).
+- **Reparierbarkeit** — die Scheiben sind vollständig zerlegbar, Ersatzteile werden einzeln verkauft (Drehteller, Pedal, Auffangschale, Rondeaus — auch für Shimpo-Scheiben und die meisten Scheiben auf dem Markt), und das Design bevorzugt Standardkomponenten (metrische Schrauben, handelsübliche Lager), um jeden Austausch einfach zu machen.
 - **Open Source** — die FreeCAD-Pläne der Louise sind auf [github.com/comuafr/Louise](https://github.com/comuafr/Louise) für die nicht-kommerzielle private Nutzung veröffentlicht.
 - **Auf Bestellung** — keine Lagerware: jede Scheibe wird auf Bestellung gefertigt, mit einer Lieferzeit von rund einem Monat, was Anpassungen ermöglicht (Farbe, Drehteller-Optionen).

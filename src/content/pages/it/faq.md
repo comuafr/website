@@ -15,6 +15,8 @@ faqs:
     a: "Sì, è una scelta progettuale. I torni sono interamente smontabili (viteria metrica standard, chiave da 13 fornita), i componenti critici (motore, variatore, cuscinetti) sono commerciali e sostituibili, e vendiamo la maggior parte delle parti (girella, pedale, vaschetta, dischi) singolarmente nel nostro negozio."
   - q: "I vostri accessori sono compatibili con i torni Shimpo?"
     a: "Sì. La girella in alluminio Ø295 mm è compatibile con i torni Shimpo e i torni COMUA. Il pedale (potenziometro 0–10 V) è compatibile con la maggior parte dei torni in commercio — in caso di dubbio sul vostro modello specifico, contattateci."
+  - q: "Dove comprare un pedale, un piattello, una vaschetta o un disco di ricambio per un tornio da vasaio?"
+    a: "Direttamente sul nostro negozio: vendiamo il piattello (Ø295 mm alluminio, compatibile Shimpo e COMUA), il pedale (potenziometro 0–10 V, compatibile con la maggior parte dei torni del mercato), la vaschetta di raccolta (Ø398 mm) e il disco in legno filmato singolarmente, come parti di ricambio. Non è necessario aver acquistato un tornio da noi — questi accessori funzionano sulla maggior parte dei torni da vasaio (Shimpo in particolare). In caso di dubbio sulla compatibilità con il vostro modello, contattateci prima dell'ordine."
   - q: "I piani del tornio Louise sono davvero open source?"
     a: "Sì. I piani FreeCAD completi sono pubblicati su GitHub: https://github.com/comuafr/Louise. La licenza autorizza l'uso personale non commerciale — costruire il proprio tornio per sé o condividere i piani a scopo educativo."
   - q: "I torni sono adatti all'uso in scuole o corsi di formazione?"
