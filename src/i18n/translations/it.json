@@ -5,7 +5,9 @@
     "welding": "Saldatura",
     "pottery": "Ceramica",
     "engineering": "Ingegneria",
-    "contact": "Contatti"
+    "contact": "Contatti",
+    "about": "Chi siamo",
+    "faq": "FAQ"
   },
   "hero": {
     "tagline": "\"Le due fonti da cui scaturisce ogni ricchezza sono la terra e i lavoratori\"",
@@ -82,7 +84,40 @@
     "mif_machined_detail": "sulle nostre macchine francesi Ernault-Somua e Somua",
     "mif_frames": "Strutture in acciaio",
     "mif_frames_detail": "tagliate e saldate nel nostro laboratorio",
-    "mif_conclusion": "Questa filiera corta ci permette di garantire la qualità in ogni fase e di offrire un vero servizio post-vendita, ricambi compresi."
+    "mif_conclusion": "Questa filiera corta ci permette di garantire la qualità in ogni fase e di offrire un vero servizio post-vendita, ricambi compresi.",
+    "compare": {
+      "title": "Confronto Louise vs Rosa",
+      "intro": "Rosa condivide la meccanica di Louise e aggiunge un sedile integrato. Meccanicamente i due torni sono equivalenti — la scelta si fa sul comfort d'uso e sul peso.",
+      "col_feature": "Caratteristica",
+      "col_louise": "Tornio Louise",
+      "col_rosa": "Tornio Rosa",
+      "row_price": "Prezzo IVA inclusa",
+      "row_weight": "Peso",
+      "row_seat": "Sedile integrato",
+      "row_seat_no": "No",
+      "row_seat_yes": "Sì — struttura in acciaio saldato, seduta in legno verniciato",
+      "row_motor": "Motore",
+      "row_motor_val": "550 W a 1450 giri/min (IMO Jeambrun, Francia)",
+      "row_speed": "Variatore",
+      "row_speed_val": "0–290 giri/min, rotazione reversibile",
+      "row_head": "Girella",
+      "row_head_val": "Ø295 mm alluminio (Fonderie de Roanne, Francia), compatibile Shimpo",
+      "row_shaft": "Asse",
+      "row_shaft_val": "Inox 25 mm, cuscinetto in bronzo calettato",
+      "row_power": "Alimentazione",
+      "row_power_val": "220 V monofase",
+      "row_pedal": "Pedale",
+      "row_pedal_val": "Pedale cablato fornito, potenziometro 0–10 V",
+      "row_repair": "Smontabile / riparabile",
+      "row_repair_val": "Interamente smontabile, viteria metrica standard, parti di ricambio disponibili",
+      "row_plans": "Piani open source",
+      "row_plans_louise": "github.com/comuafr/Louise",
+      "row_plans_rosa": "Derivato da Louise — stessi piani + modulo sedile",
+      "row_lead": "Tempo di consegna",
+      "row_lead_val": "~ 1 mese (fabbricazione su ordinazione)",
+      "row_made": "Fabbricazione",
+      "row_made_val": "Officina COMUA — Aucamville (82), Francia"
+    }
   },
   "contact": {
     "title": "Contattateci",

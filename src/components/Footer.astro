@@ -18,6 +18,8 @@ const activities = [
 const legal = [
   { key: 'mentions-legales', label: t('footer.legal', locale) },
   { key: 'politique-retours', label: t('footer.returns', locale) },
+  { key: 'a-propos', label: t('nav.about', locale) },
+  { key: 'faq', label: t('nav.faq', locale) },
 ].map(l => ({ href: localePath(`/${l.key}`, locale), label: l.label }));
 ---
 

@@ -5,7 +5,9 @@
     "welding": "Soudure",
     "pottery": "Poterie",
     "engineering": "Ingénierie",
-    "contact": "Contact"
+    "contact": "Contact",
+    "about": "À propos",
+    "faq": "FAQ"
   },
   "hero": {
     "tagline": "\"Les deux sources dont jaillissent toute richesse sont la terre et les travailleurs\"",
@@ -82,7 +84,40 @@
     "mif_machined_detail": "sur nos machines françaises Ernault-Somua et Somua",
     "mif_frames": "Structures acier",
     "mif_frames_detail": "découpées et soudées dans notre atelier",
-    "mif_conclusion": "Ce circuit court nous permet de garantir la qualité à chaque étape et de proposer un vrai service après-vente, pièces détachées comprises."
+    "mif_conclusion": "Ce circuit court nous permet de garantir la qualité à chaque étape et de proposer un vrai service après-vente, pièces détachées comprises.",
+    "compare": {
+      "title": "Comparatif Louise vs Rosa",
+      "intro": "Rosa partage la mécanique de Louise et ajoute un siège intégré. Mécaniquement les deux tours sont équivalents — le choix se fait sur le confort d'usage et le poids.",
+      "col_feature": "Caractéristique",
+      "col_louise": "Tour Louise",
+      "col_rosa": "Tour Rosa",
+      "row_price": "Prix TTC",
+      "row_weight": "Poids",
+      "row_seat": "Siège intégré",
+      "row_seat_no": "Non",
+      "row_seat_yes": "Oui — acier mécano-soudé, assise bois verni",
+      "row_motor": "Moteur",
+      "row_motor_val": "550 W à 1450 tr/min (IMO Jeambrun, France)",
+      "row_speed": "Variateur",
+      "row_speed_val": "0–290 tr/min, rotation réversible",
+      "row_head": "Girelle",
+      "row_head_val": "Ø295 mm aluminium (Fonderie de Roanne, France), compatible Shimpo",
+      "row_shaft": "Axe",
+      "row_shaft_val": "Inox 25 mm, palier bronze fretté",
+      "row_power": "Alimentation",
+      "row_power_val": "220 V monophasé",
+      "row_pedal": "Pédale",
+      "row_pedal_val": "Filaire fournie, potentiomètre 0–10 V",
+      "row_repair": "Démontable / réparable",
+      "row_repair_val": "Entièrement démontable, vis métrique standard, pièces détachées disponibles",
+      "row_plans": "Plans open source",
+      "row_plans_louise": "github.com/comuafr/Louise",
+      "row_plans_rosa": "Dérivé de Louise — mêmes plans + module siège",
+      "row_lead": "Délai de fabrication",
+      "row_lead_val": "~ 1 mois (fabrication sur commande)",
+      "row_made": "Fabrication",
+      "row_made_val": "Atelier COMUA — Aucamville (82), France"
+    }
   },
   "contact": {
     "title": "Contactez-nous",

@@ -38,25 +38,83 @@ const alternates = getAlternateUrls(pathKey || '/', Astro.site?.origin || 'https
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "COMUA",
-      "url": "https://comua.fr",
-      "logo": "https://comua.fr/images/logo.png",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+33645872339",
-        "email": "contact@comua.fr",
-        "contactType": "customer service",
-        "availableLanguage": ["French", "English", "German", "Spanish", "Italian"]
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "2 route du Burgaud",
-        "addressLocality": "Aucamville",
-        "postalCode": "82600",
-        "addressCountry": "FR"
-      },
-      "sameAs": ["https://www.linkedin.com/company/comua"]
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://comua.fr/#organization",
+          "name": "COMUA",
+          "url": "https://comua.fr",
+          "logo": "https://comua.fr/images/logo.png",
+          "description": "Atelier français à Aucamville (Tarn-et-Garonne) : usinage conventionnel de précision, soudure TIG/MIG, ingénierie informatique, et conception-fabrication de tours de potier professionnels (Louise, Rosa).",
+          "knowsAbout": [
+            "Usinage conventionnel de précision",
+            "Tournage et fraisage",
+            "Soudure TIG",
+            "Soudure MIG/MAG",
+            "Chaudronnerie",
+            "Tours de potier professionnels",
+            "Fabrication française",
+            "Ingénierie logicielle",
+            "Compilateurs et HPC"
+          ],
+          "areaServed": [
+            { "@type": "Country", "name": "France" },
+            { "@type": "Place", "name": "Europe" }
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+33645872339",
+            "email": "contact@comua.fr",
+            "contactType": "customer service",
+            "availableLanguage": ["French", "English", "German", "Spanish", "Italian"]
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "2 route du Burgaud",
+            "addressLocality": "Aucamville",
+            "postalCode": "82600",
+            "addressRegion": "Tarn-et-Garonne",
+            "addressCountry": "FR"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/company/comua",
+            "https://github.com/comuafr"
+          ],
+          "founder": { "@id": "https://comua.fr/#founder" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://comua.fr/#founder",
+          "name": "Régis Portalez",
+          "jobTitle": "Fondateur, ingénieur",
+          "worksFor": { "@id": "https://comua.fr/#organization" },
+          "url": "https://comua.fr/a-propos/"
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://comua.fr/#localbusiness",
+          "name": "COMUA",
+          "url": "https://comua.fr",
+          "image": "https://comua.fr/images/logo.png",
+          "telephone": "+33645872339",
+          "email": "contact@comua.fr",
+          "priceRange": "€€",
+          "parentOrganization": { "@id": "https://comua.fr/#organization" },
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "2 route du Burgaud",
+            "addressLocality": "Aucamville",
+            "postalCode": "82600",
+            "addressRegion": "Tarn-et-Garonne",
+            "addressCountry": "FR"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 43.7825,
+            "longitude": 1.1675
+          }
+        }
+      ]
     })} />
 
     <!-- Fonts (preload critical, defer rest) -->

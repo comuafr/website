@@ -5,7 +5,9 @@
     "welding": "Schweißen",
     "pottery": "Töpferei",
     "engineering": "Ingenieurwesen",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "about": "Über uns",
+    "faq": "FAQ"
   },
   "hero": {
     "tagline": "\"Die zwei Quellen, aus denen aller Reichtum entspringt, sind die Erde und die Arbeiter\"",
@@ -82,7 +84,40 @@
     "mif_machined_detail": "auf unseren französischen Ernault-Somua- und Somua-Maschinen",
     "mif_frames": "Stahlstrukturen",
     "mif_frames_detail": "in unserer Werkstatt zugeschnitten und geschweißt",
-    "mif_conclusion": "Diese kurze Lieferkette ermöglicht es uns, Qualität in jeder Phase zu garantieren und einen echten Kundendienst anzubieten — Ersatzteile inbegriffen."
+    "mif_conclusion": "Diese kurze Lieferkette ermöglicht es uns, Qualität in jeder Phase zu garantieren und einen echten Kundendienst anzubieten — Ersatzteile inbegriffen.",
+    "compare": {
+      "title": "Louise vs. Rosa — Vergleich",
+      "intro": "Rosa teilt sich die Mechanik mit Louise und ergänzt sie um einen integrierten Sitz. Mechanisch sind beide Scheiben gleichwertig — die Wahl richtet sich nach Komfort und Gewicht.",
+      "col_feature": "Merkmal",
+      "col_louise": "Scheibe Louise",
+      "col_rosa": "Scheibe Rosa",
+      "row_price": "Preis inkl. MwSt.",
+      "row_weight": "Gewicht",
+      "row_seat": "Integrierter Sitz",
+      "row_seat_no": "Nein",
+      "row_seat_yes": "Ja — geschweißter Stahlrahmen, lackierte Holzsitzfläche",
+      "row_motor": "Motor",
+      "row_motor_val": "550 W bei 1450 U/min (IMO Jeambrun, Frankreich)",
+      "row_speed": "Frequenzumrichter",
+      "row_speed_val": "0–290 U/min, umkehrbare Drehrichtung",
+      "row_head": "Drehteller",
+      "row_head_val": "Ø295 mm Aluminium (Fonderie de Roanne, Frankreich), Shimpo-kompatibel",
+      "row_shaft": "Welle",
+      "row_shaft_val": "Edelstahl 25 mm, eingeschrumpftes Bronzelager",
+      "row_power": "Stromversorgung",
+      "row_power_val": "220 V einphasig",
+      "row_pedal": "Pedal",
+      "row_pedal_val": "Kabelpedal im Lieferumfang, Potentiometer 0–10 V",
+      "row_repair": "Zerlegbar / reparierbar",
+      "row_repair_val": "Vollständig zerlegbar, metrische Standardschrauben, Ersatzteile verfügbar",
+      "row_plans": "Open-Source-Pläne",
+      "row_plans_louise": "github.com/comuafr/Louise",
+      "row_plans_rosa": "Abgeleitet von Louise — gleiche Pläne + Sitzmodul",
+      "row_lead": "Lieferzeit",
+      "row_lead_val": "~ 1 Monat (Fertigung auf Bestellung)",
+      "row_made": "Fertigung",
+      "row_made_val": "Werkstatt COMUA — Aucamville (82), Frankreich"
+    }
   },
   "contact": {
     "title": "Kontaktieren Sie uns",

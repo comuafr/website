@@ -36,4 +36,16 @@ const products = defineCollection({
   }),
 });
 
-export const collections = { activities, products };
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({
+    locale: z.string().default('fr'),
+    type: z.enum(['about', 'faq']),
+    title: z.string(),
+    subtitle: z.string().optional(),
+    description: z.string(),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+  }),
+});
+
+export const collections = { activities, products, pages };

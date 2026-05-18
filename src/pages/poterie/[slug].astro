@@ -38,14 +38,29 @@ const related = allProducts.filter(p => p.id !== product.id && p.data.category =
     "name": name,
     "description": description,
     "image": `https://comua.fr${image}`,
+    "sku": slug,
+    "category": category,
+    "countryOfOrigin": "FR",
+    ...(weight ? { "weight": { "@type": "QuantitativeValue", "value": weight, "unitCode": "GRM" } } : {}),
+    "brand": { "@type": "Brand", "name": "COMUA" },
+    "manufacturer": { "@id": "https://comua.fr/#organization" },
     "offers": {
       "@type": "Offer",
       "price": price,
       "priceCurrency": "EUR",
       "availability": inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      "url": `https://comua.fr/poterie/${slug}`
-    },
-    "brand": { "@type": "Brand", "name": "COMUA" }
+      "url": `https://comua.fr/poterie/${slug}/`,
+      "seller": { "@id": "https://comua.fr/#organization" }
+    }
+  })} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": t('nav.home', 'fr'), "item": "https://comua.fr/" },
+      { "@type": "ListItem", "position": 2, "name": t('shop.breadcrumb', 'fr'), "item": "https://comua.fr/poterie/" },
+      { "@type": "ListItem", "position": 3, "name": name, "item": `https://comua.fr/poterie/${slug}/` }
+    ]
   })} />
 
   <section class="pt-10 pb-10 lg:pt-16 lg:pb-12">

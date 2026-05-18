@@ -98,6 +98,90 @@ const accessoires = products.filter((p: any) => p.data.category === 'accessoires
     </Container>
   </section>
 
+  <!-- Comparison Louise vs Rosa -->
+  <section class="py-16 lg:py-24 border-t border-border">
+    <Container>
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl lg:text-3xl font-bold text-text-primary mb-4" style="font-family: var(--font-heading);">
+          {t('shop.compare.title', locale)}
+        </h2>
+        <p class="text-text-secondary text-lg leading-relaxed mb-10">
+          {t('shop.compare.intro', locale)}
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-border">
+          <table class="w-full text-sm sm:text-base">
+            <thead class="bg-bg-secondary">
+              <tr>
+                <th scope="col" class="text-left p-4 font-semibold text-text-primary">{t('shop.compare.col_feature', locale)}</th>
+                <th scope="col" class="text-left p-4 font-semibold text-text-primary">{t('shop.compare.col_louise', locale)}</th>
+                <th scope="col" class="text-left p-4 font-semibold text-text-primary">{t('shop.compare.col_rosa', locale)}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_price', locale)}</th>
+                <td class="p-4 text-text-secondary">1&nbsp;449&nbsp;€</td>
+                <td class="p-4 text-text-secondary">1&nbsp;559&nbsp;€</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_weight', locale)}</th>
+                <td class="p-4 text-text-secondary">35&nbsp;kg</td>
+                <td class="p-4 text-text-secondary">45&nbsp;kg</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_seat', locale)}</th>
+                <td class="p-4 text-text-secondary">{t('shop.compare.row_seat_no', locale)}</td>
+                <td class="p-4 text-text-secondary">{t('shop.compare.row_seat_yes', locale)}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_motor', locale)}</th>
+                <td class="p-4 text-text-secondary" colspan="2">{t('shop.compare.row_motor_val', locale)}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_speed', locale)}</th>
+                <td class="p-4 text-text-secondary" colspan="2">{t('shop.compare.row_speed_val', locale)}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_head', locale)}</th>
+                <td class="p-4 text-text-secondary" colspan="2">{t('shop.compare.row_head_val', locale)}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_shaft', locale)}</th>
+                <td class="p-4 text-text-secondary" colspan="2">{t('shop.compare.row_shaft_val', locale)}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_power', locale)}</th>
+                <td class="p-4 text-text-secondary" colspan="2">{t('shop.compare.row_power_val', locale)}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_pedal', locale)}</th>
+                <td class="p-4 text-text-secondary" colspan="2">{t('shop.compare.row_pedal_val', locale)}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_repair', locale)}</th>
+                <td class="p-4 text-text-secondary" colspan="2">{t('shop.compare.row_repair_val', locale)}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_plans', locale)}</th>
+                <td class="p-4 text-text-secondary"><a href="https://github.com/comuafr/Louise" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-primary-light">{t('shop.compare.row_plans_louise', locale)}</a></td>
+                <td class="p-4 text-text-secondary">{t('shop.compare.row_plans_rosa', locale)}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_lead', locale)}</th>
+                <td class="p-4 text-text-secondary" colspan="2">{t('shop.compare.row_lead_val', locale)}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="text-left p-4 font-medium text-text-primary">{t('shop.compare.row_made', locale)}</th>
+                <td class="p-4 text-text-secondary" colspan="2">{t('shop.compare.row_made_val', locale)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </Container>
+  </section>
+
   <section class="py-16 lg:py-24 bg-bg-secondary">
     <Container>
       <h2 class="text-2xl lg:text-3xl font-bold text-text-primary mb-10" style="font-family: var(--font-heading);">

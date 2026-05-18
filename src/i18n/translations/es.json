@@ -5,7 +5,9 @@
     "welding": "Soldadura",
     "pottery": "Alfarería",
     "engineering": "Ingeniería",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "about": "Sobre nosotros",
+    "faq": "Preguntas"
   },
   "hero": {
     "tagline": "\"Las dos fuentes de las que brota toda riqueza son la tierra y los trabajadores\"",
@@ -82,7 +84,40 @@
     "mif_machined_detail": "en nuestras máquinas francesas Ernault-Somua y Somua",
     "mif_frames": "Estructuras de acero",
     "mif_frames_detail": "cortadas y soldadas en nuestro taller",
-    "mif_conclusion": "Este circuito corto nos permite garantizar la calidad en cada etapa y ofrecer un verdadero servicio posventa, repuestos incluidos."
+    "mif_conclusion": "Este circuito corto nos permite garantizar la calidad en cada etapa y ofrecer un verdadero servicio posventa, repuestos incluidos.",
+    "compare": {
+      "title": "Comparativa Louise vs Rosa",
+      "intro": "Rosa comparte la mecánica de Louise y añade un asiento integrado. Mecánicamente los dos tornos son equivalentes — la elección se hace por comodidad de uso y peso.",
+      "col_feature": "Característica",
+      "col_louise": "Torno Louise",
+      "col_rosa": "Torno Rosa",
+      "row_price": "Precio IVA incluido",
+      "row_weight": "Peso",
+      "row_seat": "Asiento integrado",
+      "row_seat_no": "No",
+      "row_seat_yes": "Sí — estructura de acero soldada, asiento de madera barnizada",
+      "row_motor": "Motor",
+      "row_motor_val": "550 W a 1450 r.p.m. (IMO Jeambrun, Francia)",
+      "row_speed": "Variador",
+      "row_speed_val": "0–290 r.p.m., rotación reversible",
+      "row_head": "Plato",
+      "row_head_val": "Ø295 mm aluminio (Fonderie de Roanne, Francia), compatible Shimpo",
+      "row_shaft": "Eje",
+      "row_shaft_val": "Acero inoxidable 25 mm, cojinete de bronce calado",
+      "row_power": "Alimentación",
+      "row_power_val": "220 V monofásica",
+      "row_pedal": "Pedal",
+      "row_pedal_val": "Pedal con cable incluido, potenciómetro 0–10 V",
+      "row_repair": "Desmontable / reparable",
+      "row_repair_val": "Totalmente desmontable, tornillería métrica estándar, piezas de repuesto disponibles",
+      "row_plans": "Planos de código abierto",
+      "row_plans_louise": "github.com/comuafr/Louise",
+      "row_plans_rosa": "Derivado de Louise — mismos planos + módulo de asiento",
+      "row_lead": "Plazo de fabricación",
+      "row_lead_val": "~ 1 mes (fabricación bajo pedido)",
+      "row_made": "Fabricación",
+      "row_made_val": "Taller COMUA — Aucamville (82), Francia"
+    }
   },
   "contact": {
     "title": "Contáctenos",

@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { getCollection, render } from 'astro:content';
+import { t, locales, routeMap, type Locale } from '../../i18n';
+
+export async function getStaticPaths() {
+  const allPages = await getCollection('pages');
+  const paths: any[] = [];
+
+  for (const locale of locales.filter(l => l !== 'fr')) {
+    const translatedSlug = routeMap[locale]['a-propos'];
+    // Prefer locale-specific page, fallback to French
+    const localePage = allPages.find(p => p.data.locale === locale && p.data.type === 'about');
+    const frPage = allPages.find(p => p.data.locale === 'fr' && p.data.type === 'about');
+    const page = localePage || frPage;
+    if (page) {
+      paths.push({
+        params: { locale, about: translatedSlug },
+        props: { page, locale },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { page, locale } = Astro.props as { page: any; locale: Locale };
+const { title, subtitle, description } = page.data;
+const { Content } = await render(page);
+
+const canonicalUrl = `https://comua.fr/${locale}/${routeMap[locale]['a-propos']}/`;
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://comua.fr/#founder",
+  "name": "Régis Portalez",
+  "jobTitle": "Founder, engineer",
+  "worksFor": { "@id": "https://comua.fr/#organization" },
+  "alumniOf": [
+    { "@type": "EducationalOrganization", "name": "École Polytechnique" },
+    { "@type": "EducationalOrganization", "name": "Université Paris-Saclay (Orsay) — Master 2 Mathematics" }
+  ],
+  "knowsAbout": [
+    "C++", "C#", "Rust", "TypeScript", "CUDA", "GPU computing",
+    "Compilers", "LLVM-IR", "High-performance computing",
+    "Applied mathematics", "Machining", "Welding"
+  ],
+  "sameAs": [
+    "https://github.com/JeWaVe",
+    "https://x.com/portalezregis",
+    "https://en.malt.fr/profile/regisportalez",
+    "https://scholar.google.com/citations?user=IxSj9PIAAAAJ",
+    "https://developer.nvidia.com/blog/author/rportalez/",
+    "https://ax.polytechnique.org/en/cv/regis-portalez/polytechnique/2006",
+    "https://x-alternative.org/author/regis-portalez/"
+  ]
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": t('nav.home', locale), "item": `https://comua.fr/${locale}/` },
+    { "@type": "ListItem", "position": 2, "name": title, "item": canonicalUrl }
+  ]
+};
+---
+
+<BaseLayout title={`${title} — COMUA`} description={description} pathKey="/a-propos">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(personLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+
+  <section class="pt-10 pb-10 lg:pt-16 lg:pb-12">
+    <Container>
+      <div class="max-w-3xl">
+        <nav aria-label={t('a11y.breadcrumb', locale)} class="mb-8">
+          <ol class="flex items-center gap-2 text-sm">
+            <li><a href={`/${locale}/`} class="text-text-secondary hover:text-primary transition-colors">{t('nav.home', locale)}</a></li>
+            <li aria-hidden="true" class="text-text-secondary/40">/</li>
+            <li aria-current="page" class="text-primary">{title}</li>
+          </ol>
+        </nav>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-text-primary mb-4" style="font-family: var(--font-heading);">
+          {title}
+        </h1>
+        {subtitle && (
+          <p class="text-xl lg:text-2xl text-text-secondary leading-relaxed">{subtitle}</p>
+        )}
+      </div>
+    </Container>
+  </section>
+
+  <section class="py-12 lg:py-16 border-t border-border">
+    <Container>
+      <div class="max-w-3xl prose prose-invert prose-lg
+        prose-headings:font-[family-name:var(--font-heading)] prose-headings:text-text-primary
+        prose-p:text-text-secondary prose-p:leading-relaxed
+        prose-strong:text-text-primary
+        prose-li:text-text-secondary
+        prose-a:text-primary hover:prose-a:text-primary-light">
+        <Content />
+      </div>
+    </Container>
+  </section>
+
+  <ContactCTA locale={locale} />
+</BaseLayout>

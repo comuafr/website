@@ -9,6 +9,8 @@ export const routeMap: Record<Locale, Record<string, string>> = {
     contact: 'contact',
     'mentions-legales': 'mentions-legales',
     'politique-retours': 'politique-retours',
+    'a-propos': 'a-propos',
+    faq: 'faq',
   },
   en: {
     usinage: 'machining',
@@ -18,6 +20,8 @@ export const routeMap: Record<Locale, Record<string, string>> = {
     contact: 'contact',
     'mentions-legales': 'legal-notice',
     'politique-retours': 'return-policy',
+    'a-propos': 'about',
+    faq: 'faq',
   },
   de: {
     usinage: 'zerspanung',
@@ -27,6 +31,8 @@ export const routeMap: Record<Locale, Record<string, string>> = {
     contact: 'kontakt',
     'mentions-legales': 'impressum',
     'politique-retours': 'rueckgaberichtlinie',
+    'a-propos': 'ueber-uns',
+    faq: 'faq',
   },
   es: {
     usinage: 'mecanizado',
@@ -36,6 +42,8 @@ export const routeMap: Record<Locale, Record<string, string>> = {
     contact: 'contacto',
     'mentions-legales': 'aviso-legal',
     'politique-retours': 'politica-devoluciones',
+    'a-propos': 'sobre-nosotros',
+    faq: 'preguntas-frecuentes',
   },
   it: {
     usinage: 'lavorazione',
@@ -45,6 +53,8 @@ export const routeMap: Record<Locale, Record<string, string>> = {
     contact: 'contatto',
     'mentions-legales': 'note-legali',
     'politique-retours': 'politica-resi',
+    'a-propos': 'chi-siamo',
+    faq: 'faq',
   },
 };
 

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { getCollection } from 'astro:content';
+import { t } from '../i18n';
+
+const pages = await getCollection('pages', p => p.data.locale === 'fr' && p.data.type === 'faq');
+const page = pages[0];
+const { title, subtitle, description, faqs = [] } = page.data;
+
+const faqPageLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(({ q, a }) => ({
+    "@type": "Question",
+    "name": q,
+    "acceptedAnswer": { "@type": "Answer", "text": a }
+  }))
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": t('nav.home', 'fr'), "item": "https://comua.fr/" },
+    { "@type": "ListItem", "position": 2, "name": title, "item": "https://comua.fr/faq/" }
+  ]
+};
+---
+
+<BaseLayout title={`${title} — COMUA`} description={description} pathKey="/faq">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqPageLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+
+  <section class="pt-10 pb-10 lg:pt-16 lg:pb-12">
+    <Container>
+      <div class="max-w-3xl">
+        <nav aria-label={t('a11y.breadcrumb', 'fr')} class="mb-8">
+          <ol class="flex items-center gap-2 text-sm">
+            <li><a href="/" class="text-text-secondary hover:text-primary transition-colors">{t('nav.home', 'fr')}</a></li>
+            <li aria-hidden="true" class="text-text-secondary/40">/</li>
+            <li aria-current="page" class="text-primary">{title}</li>
+          </ol>
+        </nav>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-text-primary mb-4" style="font-family: var(--font-heading);">
+          {title}
+        </h1>
+        {subtitle && (
+          <p class="text-xl text-text-secondary leading-relaxed">{subtitle}</p>
+        )}
+      </div>
+    </Container>
+  </section>
+
+  <section class="py-12 lg:py-16 border-t border-border">
+    <Container>
+      <div class="max-w-3xl mx-auto space-y-10">
+        {faqs.map(({ q, a }, i) => (
+          <article id={`q${i + 1}`} class="scroll-mt-24">
+            <h2 class="text-xl lg:text-2xl font-bold text-text-primary mb-3" style="font-family: var(--font-heading);">
+              {q}
+            </h2>
+            <p class="text-text-secondary leading-relaxed">{a}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

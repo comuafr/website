@@ -5,7 +5,9 @@
     "welding": "Welding",
     "pottery": "Pottery",
     "engineering": "Engineering",
-    "contact": "Contact"
+    "contact": "Contact",
+    "about": "About",
+    "faq": "FAQ"
   },
   "hero": {
     "tagline": "\"The two sources from which all wealth springs are the land and the workers\"",
@@ -82,7 +84,40 @@
     "mif_machined_detail": "on our French Ernault-Somua and Somua machines",
     "mif_frames": "Steel frames",
     "mif_frames_detail": "cut and welded in our workshop",
-    "mif_conclusion": "This short supply chain lets us guarantee quality at every stage and offer genuine after-sales service, spare parts included."
+    "mif_conclusion": "This short supply chain lets us guarantee quality at every stage and offer genuine after-sales service, spare parts included.",
+    "compare": {
+      "title": "Louise vs Rosa comparison",
+      "intro": "Rosa shares Louise's mechanics and adds an integrated seat. The two wheels are mechanically equivalent — the choice comes down to comfort of use and weight.",
+      "col_feature": "Feature",
+      "col_louise": "Louise wheel",
+      "col_rosa": "Rosa wheel",
+      "row_price": "Price incl. tax",
+      "row_weight": "Weight",
+      "row_seat": "Integrated seat",
+      "row_seat_no": "No",
+      "row_seat_yes": "Yes — welded steel frame, varnished wooden seat",
+      "row_motor": "Motor",
+      "row_motor_val": "550 W at 1450 rpm (IMO Jeambrun, France)",
+      "row_speed": "Variable-speed controller",
+      "row_speed_val": "0–290 rpm, reversible rotation",
+      "row_head": "Wheel-head",
+      "row_head_val": "Ø295 mm aluminium (Fonderie de Roanne, France), Shimpo-compatible",
+      "row_shaft": "Shaft",
+      "row_shaft_val": "Stainless steel 25 mm, shrunk-fit bronze bearing",
+      "row_power": "Power supply",
+      "row_power_val": "220 V single-phase",
+      "row_pedal": "Pedal",
+      "row_pedal_val": "Wired pedal supplied, 0–10 V potentiometer",
+      "row_repair": "Dismountable / repairable",
+      "row_repair_val": "Fully dismountable, standard metric screws, spare parts available",
+      "row_plans": "Open-source plans",
+      "row_plans_louise": "github.com/comuafr/Louise",
+      "row_plans_rosa": "Derived from Louise — same plans + seat module",
+      "row_lead": "Lead time",
+      "row_lead_val": "~ 1 month (built to order)",
+      "row_made": "Manufacture",
+      "row_made_val": "COMUA workshop — Aucamville (82), France"
+    }
   },
   "contact": {
     "title": "Contact us",
