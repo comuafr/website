@@ -26,8 +26,11 @@ const formattedPrice = new Intl.NumberFormat(locale === 'en' ? 'en-US' : locale 
     <img
       src={image}
       alt={name}
+      width="600"
+      height="600"
       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
       loading="lazy"
+      decoding="async"
     />
   </div>
 

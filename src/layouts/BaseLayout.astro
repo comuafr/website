@@ -2,17 +2,22 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getLocale, t, localePath, getAlternateUrls, ogLocales, type Locale } from '../i18n';
+import { getLocale, t, localePath, getAlternateUrls, withTrailingSlash, ogLocales, type Locale } from '../i18n';
 
 interface Props {
   title: string;
   description?: string;
   pathKey?: string;
+  noindex?: boolean;
+  ogImage?: string;
 }
 
 const locale = getLocale(Astro);
-const { title, description = t('meta.default_description', locale), pathKey = '' } = Astro.props;
-const alternates = getAlternateUrls(pathKey || '/', Astro.site?.origin || 'https://comua.fr');
+const { title, description = t('meta.default_description', locale), pathKey = '', noindex = false, ogImage } = Astro.props;
+const site = Astro.site?.origin || 'https://comua.fr';
+const alternates = getAlternateUrls(pathKey || '/', site);
+const canonicalUrl = `${site}${withTrailingSlash(localePath(pathKey || '/', locale))}`;
+const socialImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`) : `${site}/images/logo.png`;
 ---
 
 <!DOCTYPE html>
@@ -23,10 +28,27 @@ const alternates = getAlternateUrls(pathKey || '/', Astro.site?.origin || 'https
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1a1a1a" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={ogLocales[locale]} />
+    <meta property="og:site_name" content="COMUA" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="COMUA" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+
     <title>{title}</title>
 
     <!-- Hreflang tags -->
@@ -113,6 +135,15 @@ const alternates = getAlternateUrls(pathKey || '/', Astro.site?.origin || 'https
             "latitude": 43.7825,
             "longitude": 1.1675
           }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://comua.fr/#website",
+          "url": "https://comua.fr",
+          "name": "COMUA",
+          "description": "Atelier français à Aucamville (Tarn-et-Garonne) : usinage, soudure, tours de potier, ingénierie informatique.",
+          "publisher": { "@id": "https://comua.fr/#organization" },
+          "inLanguage": ["fr", "en", "de", "es", "it"]
         }
       ]
     })} />

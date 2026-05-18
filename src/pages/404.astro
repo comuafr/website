@@ -7,7 +7,7 @@ import { t, getLocale } from '../i18n';
 const locale = getLocale(Astro);
 ---
 
-<BaseLayout title={t('meta.error404_title', locale)}>
+<BaseLayout title={t('meta.error404_title', locale)} noindex>
   <section class="py-32 lg:py-48">
     <Container>
       <div class="text-center max-w-lg mx-auto">

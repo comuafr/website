@@ -102,11 +102,23 @@ export function frenchPath(localizedPath: string, locale: Locale): string {
 }
 
 /**
+ * Ensure a path or URL ends with a trailing slash, except for query/anchor URLs.
+ * Astro emits `dist/<path>/index.html` so canonical URLs all end with `/`.
+ */
+export function withTrailingSlash(path: string): string {
+  if (!path) return '/';
+  if (path.endsWith('/')) return path;
+  if (path.includes('?') || path.includes('#')) return path;
+  return path + '/';
+}
+
+/**
  * Get all alternate URLs for a given French path (for hreflang tags).
+ * URLs always end with a trailing slash to match Astro's emitted page paths.
  */
 export function getAlternateUrls(frPath: string, site: string): Array<{ locale: Locale; url: string }> {
   return locales.map(locale => ({
     locale,
-    url: `${site}${localePath(frPath, locale)}`,
+    url: `${site}${withTrailingSlash(localePath(frPath, locale))}`,
   }));
 }

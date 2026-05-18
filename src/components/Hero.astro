@@ -17,16 +17,16 @@ const locale = Astro.props.locale || getLocale(Astro);
   </div>
 
   <!-- Decorative gear shapes -->
-  <div class="absolute top-20 -left-20 w-64 h-64 opacity-[0.03]">
-    <img src="/images/logo.png" alt="" class="w-full h-full animate-[spin_60s_linear_infinite]" />
+  <div class="absolute top-20 -left-20 w-64 h-64 opacity-[0.03]" aria-hidden="true">
+    <img src="/images/logo.png" alt="" width="240" height="240" loading="lazy" decoding="async" class="w-full h-full animate-[spin_60s_linear_infinite]" />
   </div>
-  <div class="absolute bottom-20 -right-16 w-48 h-48 opacity-[0.03]">
-    <img src="/images/logo.png" alt="" class="w-full h-full animate-[spin_45s_linear_infinite_reverse]" />
+  <div class="absolute bottom-20 -right-16 w-48 h-48 opacity-[0.03]" aria-hidden="true">
+    <img src="/images/logo.png" alt="" width="240" height="240" loading="lazy" decoding="async" class="w-full h-full animate-[spin_45s_linear_infinite_reverse]" />
   </div>
 
   <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
     <div class="mb-8 flex justify-center">
-      <img src="/images/logo.png" alt="COMUA" class="w-20 h-20 lg:w-24 lg:h-24 drop-shadow-[0_0_30px_rgba(224,84,77,0.3)]" />
+      <img src="/images/logo.png" alt="COMUA" width="240" height="240" fetchpriority="high" decoding="async" class="w-20 h-20 lg:w-24 lg:h-24 drop-shadow-[0_0_30px_rgba(224,84,77,0.3)]" />
     </div>
 
     <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-7xl font-extrabold font-[family-name:var(--font-heading)] text-text-primary mb-6 tracking-tight">

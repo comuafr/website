@@ -43,7 +43,7 @@ const productPool = allLocaleProducts.length > 0 ? allLocaleProducts : allFrProd
 const related = productPool.filter(p => p.id !== product.id && p.data.category === category).slice(0, 3);
 ---
 
-<BaseLayout title={`${name} — COMUA`} description={description} pathKey={`/poterie/${slug}`}>
+<BaseLayout title={`${name} — COMUA`} description={description} pathKey={`/poterie/${slug}`} ogImage={image}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Product",
