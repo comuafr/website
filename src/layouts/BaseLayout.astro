@@ -17,7 +17,8 @@ const { title, description = t('meta.default_description', locale), pathKey = ''
 const site = Astro.site?.origin || 'https://comua.fr';
 const alternates = getAlternateUrls(pathKey || '/', site);
 const canonicalUrl = `${site}${withTrailingSlash(localePath(pathKey || '/', locale))}`;
-const socialImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`) : `${site}/images/logo.png`;
+const socialImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`) : `${site}/images/og-default.jpg`;
+const socialImageAlt = ogImage ? title : 'COMUA — Tour de potier fabriqué en France';
 ---
 
 <!DOCTYPE html>
@@ -41,10 +42,12 @@ const socialImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${site}${
     <meta property="og:locale" content={ogLocales[locale]} />
     <meta property="og:site_name" content="COMUA" />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content="COMUA" />
+    {!ogImage && <meta property="og:image:width" content="1200" />}
+    {!ogImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={socialImageAlt} />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
