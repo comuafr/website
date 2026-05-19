@@ -141,7 +141,8 @@
     "subject_other": "Autre",
     "address": "Adresse",
     "follow_us": "Suivez-nous",
-    "do_not_fill": "Ne pas remplir"
+    "do_not_fill": "Ne pas remplir",
+    "submit_error": "Erreur lors de l'envoi. Merci de réessayer ou de nous écrire directement à contact@comua.fr."
   },
   "thanks": {
     "title": "Message envoyé !",

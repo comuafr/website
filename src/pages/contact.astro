@@ -20,9 +20,8 @@ import { t } from '../i18n';
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16">
           <!-- Form -->
           <div class="lg:col-span-3">
-            <form method="POST" action="https://formspree.io/f/mqeybeqe" class="space-y-6">
+            <form method="POST" action="https://formspree.io/f/mqeybeqe" class="space-y-6" data-formspree data-error-message={t('contact.submit_error', 'fr')}>
               <input type="hidden" name="_subject" value="Nouveau message depuis comua.fr" />
-              <input type="hidden" name="_next" value="https://comua.fr/merci/" />
               <input type="text" name="_gotcha" style="display:none" />
               <p class="text-sm text-text-secondary">{t('contact.required_fields', 'fr')}</p>
 
@@ -150,3 +149,26 @@ import { t } from '../i18n';
     </Container>
   </section>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-formspree]');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (button) button.disabled = true;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        window.location.href = '/merci/';
+      } catch {
+        if (button) button.disabled = false;
+        alert(form.dataset.errorMessage ?? 'Submission failed.');
+      }
+    });
+  }
+</script>
