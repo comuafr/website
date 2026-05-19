@@ -32,34 +32,36 @@
   --font-body: 'Roboto', system-ui, sans-serif;
 }
 
-/* Base styles */
+/* Base styles — wrapped in @layer base so Tailwind utilities (text-white, etc.) can override */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
 
-body {
-  font-family: var(--font-body);
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  line-height: 1.2;
-  font-weight: 700;
-}
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    font-weight: 700;
+  }
 
-a {
-  color: var(--color-text-accent);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
+  a {
+    color: var(--color-text-accent);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
 
-a:hover {
-  color: var(--color-primary-light);
+  a:hover {
+    color: var(--color-primary-light);
+  }
 }
 
 /* Scroll animations */
