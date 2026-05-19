@@ -12,6 +12,7 @@ const { title, subtitle, description, faqs = [] } = page.data;
 const faqPageLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "fr",
   "mainEntity": faqs.map(({ q, a }) => ({
     "@type": "Question",
     "name": q,

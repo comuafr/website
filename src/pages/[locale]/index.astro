@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const { locale } = Astro.props as { locale: Locale };
 ---
 
-<BaseLayout title={t('meta.home_title', locale)} pathKey="/">
+<BaseLayout title={t('meta.home_title', locale)} description={t('meta.home_description', locale)} pathKey="/">
   <Hero locale={locale} />
   <ActivityGrid locale={locale} />
   <QuoteSection locale={locale} />

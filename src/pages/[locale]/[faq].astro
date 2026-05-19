@@ -33,6 +33,7 @@ const canonicalUrl = `https://comua.fr/${locale}/${routeMap[locale]['faq']}/`;
 const faqPageLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": locale,
   "mainEntity": faqs.map(({ q, a }: { q: string; a: string }) => ({
     "@type": "Question",
     "name": q,
