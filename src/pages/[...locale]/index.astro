@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import Photo from '../../components/ui/Photo.astro';
+import WheelCard from '../../components/WheelCard.astro';
+import Reassurance from '../../components/Reassurance.astro';
+import Steps from '../../components/Steps.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { t, localePath, localizedPaths, formatPrice, type Locale } from '../../i18n';
+import { getWheels, getParts } from '../../lib/catalog';
+import { getHome } from '../../lib/site';
+import { resolveImage } from '../../lib/images';
+import { normalizeSearch } from '../../lib/normalize';
+
+export function getStaticPaths() {
+  return localizedPaths();
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const home = getHome(locale);
+const wheels = await getWheels(locale);
+const parts = await getParts(locale);
+const fromPrice = Math.min(...wheels.map(wheel => wheel.price));
+const brands = [...new Set(parts.flatMap(part => part.otherBrands))];
+const wheelsPath = localePath('/tours-de-potier/', locale);
+const partsPath = localePath('/pieces-detachees/', locale);
+---
+
+<BaseLayout locale={locale} title={home.meta_title} description={home.meta_description} frPath="/">
+  <section class="relative overflow-hidden border-b border-rule">
+    <div class="grid-paper pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <Container class="relative grid items-center gap-10 py-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
+      <div>
+        <p class="eyebrow">{home.hero.overline}</p>
+        <h1 class="mt-5 text-4xl sm:text-5xl lg:text-[3.25rem]">{home.hero.title}</h1>
+        <p class="mt-5 max-w-xl text-lg text-ink-2">{home.hero.lead}</p>
+
+        <dl class="mt-8 grid max-w-xl grid-cols-3 border-y border-rule-strong">
+          {home.hero.figures.map(figure => (
+            <div class="flex flex-col-reverse py-4 pr-3 [&:not(:first-child)]:border-l [&:not(:first-child)]:border-rule [&:not(:first-child)]:pl-4">
+              <dt class="mt-1 text-xs text-ink-2 sm:text-sm">{figure.label}</dt>
+              <dd class="mono whitespace-nowrap text-[0.8125rem] font-medium sm:text-xl">{figure.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={wheelsPath} class="btn btn-primary btn-lg">
+            {t('home.cta_wheels', locale, { price: formatPrice(fromPrice, locale) })}
+          </a>
+          <a href={partsPath} class="btn btn-secondary btn-lg">{t('home.cta_parts', locale)}</a>
+        </div>
+      </div>
+
+      <Photo
+        image={resolveImage(home.hero.image)}
+        alt={home.hero.image_caption}
+        caption={home.hero.image_caption}
+        ratio="1/1"
+        width={540}
+        sizes="(min-width: 1024px) 540px, 100vw"
+        priority
+        class="mx-auto w-full max-w-[540px]"
+      />
+    </Container>
+  </section>
+
+  <Container>
+    <Reassurance items={home.reassurance} />
+  </Container>
+
+  <section class="py-16 lg:py-24">
+    <Container>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading eyebrow={t('nav.wheels', locale)} title={home.wheels.title} lead={home.wheels.lead} />
+        <a href={`${wheelsPath}#comparatif`} class="link text-[0.9375rem] font-medium">{t('home.compare_link', locale)}</a>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {wheels.map(wheel => <WheelCard locale={locale} wheel={wheel} />)}
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-y border-rule bg-surface py-16 lg:py-24">
+    <Container>
+      <div class="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
+        <div>
+          <SectionHeading eyebrow={t('nav.parts', locale)} title={home.parts.title} lead={home.parts.lead} />
+
+          <form action={partsPath} method="get" role="search" class="mt-8 flex max-w-md gap-2">
+            <label class="sr-only" for="recherche-piece">{t('finder.search_label', locale)}</label>
+            <input type="search" id="recherche-piece" name="q" class="field" placeholder={t('finder.search_placeholder', locale)} />
+            <button type="submit" class="btn btn-secondary">{t('finder.search_submit', locale)}</button>
+          </form>
+
+          <p class="mt-6 text-sm font-semibold">{t('finder.by_wheel', locale)}</p>
+          <ul class="mt-2.5 flex flex-wrap gap-2">
+            {wheels.map(wheel => (
+              <li><a href={`${partsPath}?tour=${wheel.slug}`} class="btn btn-quiet btn-sm">{wheel.model}</a></li>
+            ))}
+            {brands.map(brand => (
+              <li><a href={`${partsPath}?tour=${normalizeSearch(brand)}`} class="btn btn-quiet btn-sm">{brand}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <ul class="grid grid-cols-2 gap-4">
+          {parts.slice(0, 4).map(part => (
+            <li class="group relative rounded-sm border border-rule bg-white transition-colors hover:border-ink">
+              <Photo image={part.images[0]} alt="" ratio="3/2" width={300} sizes="(min-width: 1024px) 300px, 50vw" class="[&_.frame]:rounded-none [&_.frame]:border-0 [&_.frame]:border-b" />
+              <div class="p-3.5 sm:p-4">
+                <h3 class="text-[0.9375rem] font-semibold leading-snug tracking-tight sm:text-base">
+                  <a href={part.path} class="after:absolute after:inset-0">{part.name}</a>
+                </h3>
+                <p class="mono mt-1.5 text-sm">{formatPrice(part.price, locale)} <span class="text-xs text-ink-2">{t('product.incl_tax', locale)}</span></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="mt-8">
+        <a href={partsPath} class="link font-medium">{t('home.all_parts', locale, { count: parts.length })}</a>
+      </p>
+    </Container>
+  </section>
+
+  <section class="py-16 lg:py-24">
+    <Container class="grid items-start gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+      <div>
+        <SectionHeading eyebrow={t('home.fabrication_eyebrow', locale)} title={home.fabrication.title} lead={home.fabrication.lead} />
+        <dl class="mt-8 grid gap-x-8 sm:grid-cols-2">
+          {home.fabrication.points.map(point => (
+            <div class="border-t border-rule py-4">
+              <dt class="font-semibold tracking-tight">{point.title}</dt>
+              <dd class="mt-1 text-sm text-ink-2">{point.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-6 max-w-2xl text-ink-2">{home.fabrication.conclusion}</p>
+        <p class="mt-6"><a href={localePath('/a-propos/', locale)} class="link font-medium">{t('home.workshop_link', locale)}</a></p>
+      </div>
+      <Photo
+        image={resolveImage(home.fabrication.image)}
+        alt={home.fabrication.image_caption}
+        caption={home.fabrication.image_caption}
+        ratio="4/3"
+        width={460}
+        sizes="(min-width: 1024px) 460px, 100vw"
+      />
+    </Container>
+  </section>
+
+  <section class="border-t border-rule py-16 lg:py-24">
+    <Container>
+      <SectionHeading eyebrow={t('nav.order', locale)} title={home.steps.title} lead={home.steps.lead} />
+      <div class="mt-10"><Steps items={home.steps.items} /></div>
+    </Container>
+  </section>
+
+  <ContactBand locale={locale} />
+</BaseLayout>

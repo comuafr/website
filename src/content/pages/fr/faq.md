@@ -1,34 +1,30 @@
 ---
-locale: "fr"
-type: "faq"
-title: "Questions fréquentes"
-subtitle: "Réponses aux questions que nos clients nous posent le plus souvent."
-description: "Questions fréquentes sur les tours de potier COMUA (Louise, Rosa), les accessoires, la fabrication française, les délais, la réparabilité et nos services d'usinage et soudure."
+title: Questions fréquentes
+subtitle: Les réponses aux questions que nos clients nous posent le plus souvent.
+description: Questions fréquentes sur les tours de potier COMUA (Louise, Rosa), les pièces détachées, la commande, la livraison, la fabrication française et la réparabilité.
 faqs:
-  - q: "Vos tours de potier sont-ils vraiment fabriqués en France ?"
-    a: "Oui. Louise et Rosa sont assemblés dans notre atelier à Aucamville (Tarn-et-Garonne). Le moteur 550 W est fourni par IMO Jeambrun (France), la girelle Ø295 mm aluminium est coulée par la Fonderie de Roanne (France), la structure métallique est usinée et soudée sur place. Quelques composants standards (variateur, paliers) sont du commerce européen."
-  - q: "Quel est le délai de fabrication d'un tour Louise ou Rosa ?"
-    a: "Environ un mois à compter de la commande. Chaque tour est fabriqué à la demande — nous ne tenons pas de stock dormant, ce qui permet aussi la personnalisation (couleur, options de girelle)."
-  - q: "Quelle est la différence entre Louise et Rosa ?"
-    a: "Rosa est un tour Louise équipé d'un siège intégré (structure acier mécano-soudé, assise bois verni) pour les longues sessions de tournage. La mécanique est identique : même moteur 550 W IMO Jeambrun, même girelle Ø295 mm, même variateur 0–290 tr/min, même axe inox. Louise pèse 35 kg et coûte 1449 € TTC ; Rosa pèse 45 kg et coûte 1559 € TTC."
-  - q: "Les tours sont-ils réparables ? Vendez-vous des pièces détachées ?"
-    a: "Oui, c'est un choix de conception. Les tours sont entièrement démontables (vis métrique standard, clé de 13 fournie), les composants critiques (moteur, variateur, paliers) sont du commerce et remplaçables, et nous vendons la plupart des pièces (girelle, pédale, bac, rondeaux) à l'unité dans notre boutique."
-  - q: "Vos accessoires sont-ils compatibles avec les tours Shimpo ?"
-    a: "Oui. La girelle Ø295 mm aluminium est compatible avec les tours Shimpo et les tours COMUA. La pédale (potentiomètre 0–10 V) est compatible avec la plupart des tours du marché — en cas de doute sur votre modèle précis, contactez-nous."
-  - q: "Où acheter une pédale, une girelle, un bac ou un rondeau de rechange pour un tour de potier ?"
-    a: "Directement sur notre boutique : nous vendons la girelle (Ø295 mm aluminium, compatible Shimpo et COMUA), la pédale (potentiomètre 0–10 V, compatible la plupart des tours du marché), le bac de récupération (Ø398 mm) et le rondeau bois filmé à l'unité, comme pièces détachées de rechange. Pas besoin d'avoir acheté un tour chez nous — ces accessoires fonctionnent sur la plupart des tours de potier (Shimpo en particulier). En cas de doute sur la compatibilité avec votre modèle, contactez-nous avant commande."
-  - q: "Les plans du tour Louise sont-ils vraiment open source ?"
-    a: "Oui. Les plans FreeCAD complets sont publiés sur GitHub : https://github.com/comuafr/Louise. La licence autorise l'usage personnel non commercial — fabriquer son propre tour pour soi-même ou pour partager les plans à des fins éducatives."
-  - q: "Les tours conviennent-ils à un usage en école ou en formation ?"
-    a: "Oui — les tours sont conçus pour un usage professionnel intensif. La réversibilité de rotation, le variateur progressif et la conception robuste les rendent adaptés aux ateliers pédagogiques. Pour des commandes en quantité (équipement d'école d'art, atelier associatif), contactez-nous pour un devis."
-  - q: "Comment se passe la livraison d'un tour de 35 ou 45 kg ?"
-    a: "Pour les accessoires légers (girelle, pédale, bac, rondeaux), la livraison se fait via les services de colis standard. Pour les tours Louise (35 kg) et Rosa (45 kg), le poids et l'encombrement dépassent les limites des relais standards : la livraison se fait par messagerie spécialisée ou retrait à l'atelier. Contactez-nous pour devis."
-  - q: "Quelle garantie offrez-vous sur les tours ?"
-    a: "Garantie légale de conformité (2 ans) en plus de la disponibilité des pièces détachées sur la durée de vie du tour. Le moteur IMO Jeambrun et les composants standards (variateur, paliers) ont leurs propres garanties constructeur."
-  - q: "Faites-vous de l'usinage ou de la soudure à façon (hors tours de potier) ?"
-    a: "Oui. Nous prenons des commandes d'usinage conventionnel de précision (tournage, fraisage, précision au 1/100 mm) et de soudure-chaudronnerie (TIG, MIG/MAG, arc) sur acier et inox, en pièces unitaires ou petites séries. Détails sur nos pages /usinage et /soudure."
-  - q: "Travaillez-vous l'aluminium en soudure ?"
-    a: "Non, pas en soudure. L'aluminium nécessite un poste spécifique et une expertise dédiée que nous n'avons pas en interne. Les pièces aluminium (girelles) sont coulées par notre partenaire Fonderie de Roanne."
-  - q: "Peut-on personnaliser la couleur ou les options du tour ?"
-    a: "Oui, sans surcoût à la commande. Couleur personnalisée, girelle à ergots amovibles, et rondeaux bois aux dimensions souhaitées sont proposés gratuitement. Précisez vos préférences à la commande ou contactez-nous avant."
+  - q: Comment commander et payer ?
+    a: Composez votre commande sur le site (tour, couleur, options, pièces) et envoyez-la. Nous vous répondons par e-mail avec les frais de port et le délai. Le paiement se fait ensuite par virement bancaire — aucun paiement n'est demandé sur le site.
+  - q: Vos tours de potier sont-ils vraiment fabriqués en France ?
+    a: Oui. Louise et Rosa sont assemblés dans notre atelier à Aucamville (Tarn-et-Garonne). Le moteur 550 W est fourni par IMO Jeambrun (France), la girelle Ø295 mm en aluminium est coulée par la Fonderie de Roanne (France), la structure métallique est usinée et soudée sur place. Quelques composants standards (variateur, paliers) sont du commerce européen.
+  - q: Quel est le délai de fabrication d'un tour Louise ou Rosa ?
+    a: Environ un mois à compter de la commande. Chaque tour est fabriqué à la demande — nous ne tenons pas de stock dormant, ce qui permet aussi la personnalisation (couleur, options de girelle).
+  - q: Quelle est la différence entre Louise et Rosa ?
+    a: Rosa est un tour Louise équipé d'un siège intégré (structure acier mécano-soudé, assise bois verni) pour les longues séances de tournage. La mécanique est identique — même moteur 550 W IMO Jeambrun, même girelle Ø295 mm, même variateur 0–290 tr/min, même axe inox. Le comparatif détaillé et les prix se trouvent sur la page Tours de potier.
+  - q: Les tours sont-ils réparables ? Vendez-vous des pièces détachées ?
+    a: Oui, c'est un choix de conception. Les tours sont entièrement démontables (visserie métrique standard, clé de 13 fournie), les composants critiques (moteur, variateur, paliers) sont du commerce et remplaçables, et nous vendons les pièces à l'unité dans la rubrique Pièces détachées.
+  - q: Vos pièces sont-elles compatibles avec les tours Shimpo ?
+    a: Oui pour la plupart. La girelle Ø295 mm en aluminium est compatible avec les tours Shimpo et les tours COMUA. La pédale (potentiomètre 0–10 V) est compatible avec la plupart des tours du marché. Chaque fiche pièce indique les tours compatibles ; en cas de doute sur votre modèle, contactez-nous.
+  - q: Où acheter une pédale, une girelle, un bac ou un rondeau de rechange pour un tour de potier ?
+    a: Dans notre rubrique Pièces détachées — girelle, pédale, bac de récupération et rondeau bois filmé sont vendus à l'unité. Pas besoin d'avoir acheté un tour chez nous, ces pièces fonctionnent sur de nombreux tours de potier (Shimpo en particulier). En cas de doute sur la compatibilité avec votre modèle, contactez-nous avant de commander.
+  - q: Les plans du tour Louise sont-ils vraiment publics ?
+    a: Oui. Les plans FreeCAD complets sont publiés sur GitHub (github.com/comuafr/Louise). La licence autorise l'usage personnel non commercial — fabriquer son propre tour pour soi-même, ou partager les plans à des fins éducatives.
+  - q: Les tours conviennent-ils à un usage en école ou en formation ?
+    a: Oui, les tours sont conçus pour un usage professionnel intensif. La rotation réversible, le variateur progressif et la conception robuste les rendent adaptés aux ateliers pédagogiques. Pour une commande en quantité (école d'art, atelier associatif), contactez-nous pour un devis.
+  - q: Comment se passe la livraison d'un tour de 35 ou 45 kg ?
+    a: Les pièces légères (girelle, pédale, bac, rondeaux) partent en colis standard. Pour les tours Louise (35 kg) et Rosa (45 kg), le poids et l'encombrement dépassent les limites des relais — la livraison se fait par messagerie spécialisée, ou par retrait à l'atelier. Les frais de port vous sont confirmés par e-mail avant tout paiement.
+  - q: Quelle garantie offrez-vous sur les tours ?
+    a: La garantie légale de conformité (2 ans), à laquelle s'ajoute la disponibilité des pièces détachées sur toute la durée de vie du tour. Le moteur IMO Jeambrun et les composants standards (variateur, paliers) ont leurs propres garanties constructeur.
+  - q: Peut-on personnaliser la couleur ou les options du tour ?
+    a: Oui, sans surcoût. Couleur personnalisée et girelle à ergots amovibles sont proposées gratuitement, et des rondeaux bois aux dimensions souhaitées sur demande. Indiquez vos choix sur la fiche du tour au moment de commander.
 ---

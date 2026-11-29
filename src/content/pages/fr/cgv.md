@@ -1,0 +1,52 @@
+---
+title: Conditions générales de vente
+description: Conditions générales de vente de COMUA — commande, prix, paiement par virement, fabrication, livraison, rétractation et garanties.
+---
+
+## 1. Objet
+
+Les présentes conditions générales de vente régissent les ventes de tours de potier, de pièces détachées et d'accessoires conclues entre COMUA (le « vendeur », identifié ci-dessus) et tout client (le « client ») passant commande par l'intermédiaire du site comua.fr. Toute commande implique l'acceptation sans réserve des présentes conditions.
+
+## 2. Produits
+
+Les produits proposés sont ceux décrits sur le site au jour de la consultation. Les photographies sont aussi fidèles que possible mais ne sont pas contractuelles ; les tours étant fabriqués à la demande, la couleur et les options sont celles convenues à la commande.
+
+## 3. Prix
+
+Les prix sont indiqués en euros, toutes taxes comprises, hors frais de livraison. Les frais de livraison sont communiqués au client par e-mail avant toute validation de la commande. COMUA peut modifier ses prix à tout moment ; le prix applicable est celui indiqué dans la confirmation de commande.
+
+## 4. Commande
+
+Aucun paiement n'est effectué sur le site. Le client envoie une demande de commande depuis le site. COMUA lui adresse par e-mail une confirmation indiquant les produits, les options, le prix total, les frais de livraison et le délai prévu. La vente est conclue lorsque le client accepte cette confirmation et règle la commande.
+
+## 5. Paiement
+
+Le paiement s'effectue par virement bancaire, aux coordonnées indiquées dans la confirmation de commande. La fabrication ou l'expédition débute à réception du paiement.
+
+## 6. Fabrication et délais
+
+Les tours sont fabriqués sur commande. Le délai indiqué sur le site et dans la confirmation de commande est donné de bonne foi ; le client est informé sans délai de tout retard. À défaut de livraison dans le délai convenu, le client peut résoudre la vente dans les conditions prévues par le Code de la consommation et obtenir le remboursement des sommes versées.
+
+## 7. Livraison
+
+Les pièces légères sont expédiées par colis. Les tours sont livrés par messagerie spécialisée ou retirés à l'atelier, au choix du client. Le client vérifie l'état du colis à la réception et signale toute avarie au transporteur et à COMUA dans les 48 heures.
+
+## 8. Droit de rétractation
+
+Le client consommateur dispose d'un délai de 14 jours à compter de la réception pour exercer son droit de rétractation, dans les conditions décrites dans notre [politique de retours](/politique-retours/).
+
+## 9. Garanties
+
+Les produits bénéficient de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation) et de la garantie des vices cachés (articles 1641 et suivants du Code civil). Les pièces détachées des tours COMUA sont disponibles à l'unité.
+
+## 10. Réserve de propriété
+
+Les produits restent la propriété de COMUA jusqu'au paiement intégral du prix.
+
+## 11. Données personnelles
+
+Les données collectées lors de la commande servent uniquement à son traitement et à sa livraison. Voir nos [mentions légales](/mentions-legales/).
+
+## 12. Litiges et médiation
+
+Les présentes conditions sont soumises au droit français. En cas de litige, le client s'adresse d'abord à COMUA pour rechercher une solution amiable. Le client consommateur peut ensuite recourir gratuitement à un médiateur de la consommation.

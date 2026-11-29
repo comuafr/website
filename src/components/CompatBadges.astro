@@ -1,0 +1,22 @@
+---
+import { t, type Locale } from '../i18n';
+import { isUniversal, type Part, type Wheel } from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+  part: Part;
+  wheels: Wheel[];
+}
+const { locale, part, wheels } = Astro.props;
+const models = wheels.filter(wheel => part.fits.includes(wheel.slug)).map(wheel => wheel.model);
+const labels = [...models, ...part.otherBrands];
+---
+
+<p class="flex flex-wrap items-center gap-1.5">
+  <span class="sr-only">{t('product.compatible_with', locale)} :</span>
+  {isUniversal(part) ? (
+    <span class="tag tag-muted">{t('product.compat_check', locale)}</span>
+  ) : (
+    labels.map(label => <span class="tag">{label}</span>)
+  )}
+</p>

@@ -1,0 +1,26 @@
+---
+import Container from './ui/Container.astro';
+import { t, localePath, type Locale } from '../i18n';
+import { getHome } from '../lib/site';
+
+interface Props {
+  locale: Locale;
+  /** Paramètres ajoutés au lien de contact (`sujet=piece&tour=louise`) pour préremplir le formulaire. */
+  query?: string;
+}
+const { locale, query } = Astro.props;
+const { contact } = getHome(locale);
+---
+
+<section class="border-t border-rule bg-surface">
+  <Container class="flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-16">
+    <div class="max-w-2xl">
+      <h2 class="text-2xl sm:text-3xl">{contact.title}</h2>
+      <p class="mt-3 text-lg text-ink-2">{contact.lead}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href={localePath(`/contact/${query ? `?${query}` : ''}`, locale)} class="btn btn-primary btn-lg">{t('contact.cta_write', locale)}</a>
+      <a href="#" data-ob-tel class="btn btn-secondary btn-lg mono"><span data-ob-tel-text>{t('contact.cta_call', locale)}</span></a>
+    </div>
+  </Container>
+</section>

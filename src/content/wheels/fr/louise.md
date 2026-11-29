@@ -1,0 +1,60 @@
+---
+model: Louise
+name: Tour de potier Louise
+tagline: Le tour d'atelier puissant, silencieux et entièrement réparable.
+summary: Tour de potier professionnel Louise. Puissant, silencieux, configurable, démontable et réparable. Entièrement conçu et fabriqué en France.
+price: 1449
+images:
+  - /src/assets/uploads/tour-louise.png
+availability: sur-commande
+leadTimeWeeks: 4
+weightKg: 35
+options:
+  - couleur
+  - ergots
+plansUrl: https://github.com/comuafr/Louise
+order: 1
+specs:
+  - label: Moteur
+    value: 550 W à 1450 tr/min (IMO Jeambrun, France)
+  - label: Variateur
+    value: 0–290 tr/min, rotation réversible
+  - label: Girelle
+    value: Ø295 mm aluminium (Fonderie de Roanne, France), striée, compatible Shimpo
+  - label: Axe
+    value: Inox 25 mm, palier bronze fretté
+  - label: Alimentation
+    value: 220 V monophasé
+  - label: Commandes
+    value: Pédale filaire (potentiomètre 0–10 V), boutons marche/arrêt, voyant LED
+  - label: Siège intégré
+    value: Non
+  - label: Dimensions
+    value: 50 × 50 × 50 cm
+  - label: Hauteur
+    value: Réglable par quatre pieds
+  - label: Entretien
+    value: Entièrement démontable, visserie métrique standard, clé de 13 fournie
+  - label: Fabrication
+    value: Atelier COMUA — Aucamville (82), France
+---
+
+**Louise** est un tour de potier puissant, silencieux, configurable, démontable et réparable, entièrement conçu et fabriqué en France.
+
+### Conçu pour durer
+
+- **Moteur-réducteur** 550 W (IMO Jeambrun) piloté par un variateur de 0 à 290 tr/min, avec inverseur de sens de rotation.
+- **Girelle** Ø295 mm en aluminium, coulée par la [Fonderie de Roanne](https://roanne-fonderie.fr/), striée au centimètre et compatible Shimpo.
+- **Axe** inox 25 mm usiné dans notre atelier, monté sur un palier en bague de bronze fretté.
+- **Bac et girelle démontables** : vis de 8 mm, clé de 13 fournie.
+- **Hauteur réglable** grâce à quatre pieds.
+
+### Fabriqué à la demande
+
+Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. Vous choisissez la couleur et les options au moment de commander, sans surcoût.
+
+### Options
+
+- Couleur personnalisée (gratuit)
+- Girelle à ergots amovibles (gratuit)
+- Rondeaux bois aux dimensions souhaitées (sur demande)

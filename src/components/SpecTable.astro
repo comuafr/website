@@ -1,0 +1,15 @@
+---
+interface Props {
+  rows: Array<{ label: string; value: string }>;
+}
+const { rows } = Astro.props;
+---
+
+<dl class="border-t border-rule-strong text-[0.9375rem]">
+  {rows.map(row => (
+    <div class="grid grid-cols-[minmax(7rem,2fr)_3fr] gap-4 border-b border-rule py-2.5">
+      <dt class="text-ink-2">{row.label}</dt>
+      <dd class="mono text-ink">{row.value}</dd>
+    </div>
+  ))}
+</dl>

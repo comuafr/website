@@ -2,56 +2,15 @@
   command = "npm run build"
   publish = "dist"
 
-# Redirects from old WordPress URLs
-[[redirects]]
-  from = "/produit/tour-de-potier-louise/*"
-  to = "/poterie/tour-de-potier-louise/"
-  status = 301
-
-[[redirects]]
-  from = "/produit/tour-de-potier-rosa/*"
-  to = "/poterie/tour-de-potier-rosa/"
-  status = 301
-
-[[redirects]]
-  from = "/produit/girelle/*"
-  to = "/poterie/girelle/"
-  status = 301
-
-[[redirects]]
-  from = "/produit/pedale-pour-tour/*"
-  to = "/poterie/pedale-pour-tour/"
-  status = 301
-
-[[redirects]]
-  from = "/produit/bac-tour-de-potier/*"
-  to = "/poterie/bac-tour-de-potier/"
-  status = 301
-
-[[redirects]]
-  from = "/produit/rondeau-bois-filme/*"
-  to = "/poterie/rondeau-bois-filme/"
-  status = 301
-
-[[redirects]]
-  from = "/boutique/*"
-  to = "/poterie/"
-  status = 301
-
-[[redirects]]
-  from = "/accueil/*"
-  to = "/"
-  status = 301
-
-[[redirects]]
-  from = "/remboursements_retours/*"
-  to = "/politique-retours/"
-  status = 301
-
 [build.environment]
   NODE_VERSION = "22"
 
-# Custom headers for performance + security
+# Les redirections sont dans public/_redirects.
+#
+# La politique de sécurité du contenu (CSP) du site est posée par une balise <meta>
+# dans src/layouts/BaseLayout.astro, et non ici : un en-tête sur « /* » s'appliquerait
+# aussi à /admin et bloquerait l'interface d'administration.
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -60,19 +19,14 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     Permissions-Policy = "interest-cohort=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.snipcart.com https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.snipcart.com; img-src 'self' data: blob: https://cdn.snipcart.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.bunny.net https://cdn.snipcart.com; connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev https://formspree.io https://*.snipcart.com wss://*.snipcart.com; frame-src https://*.snipcart.com https://js.stripe.com https://hooks.stripe.com https://m.stripe.network; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 
+# Fichiers nommés d'après leur contenu : cache d'un an.
 [[headers]]
-  for = "/*.css"
+  for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/*.js"
+  for = "/admin/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/*.svg"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
+    X-Robots-Tag = "noindex"

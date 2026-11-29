@@ -1,65 +1,52 @@
+// Génère le visuel de partage par défaut (public/images/og-default.jpg, 1200×630).
+// À relancer si la photo du tour Louise ou le logo changent : node scripts/generate-og-image.mjs
 import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = resolve(__dirname, '..');
-
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const W = 1200;
 const H = 630;
-const BG = '#1a1a1a';
-const ACCENT = '#e0544d';
-const TEXT = '#f5f5f5';
-const MUTED = '#b3b3b3';
+const INK = '#14171a';
+const INK_2 = '#4b5563';
+const BRAND = '#e0544d';
+const RULE = '#d9dde3';
 
-const photoSrc = resolve(root, 'public/images/products/tour-louise.png');
-const logoSrc = resolve(root, 'public/images/logo.png');
-const out = resolve(root, 'public/images/og-default.jpg');
+const photo = await sharp(resolve(root, 'src/assets/uploads/tour-louise.png')).resize(520, 520, { fit: 'cover' }).toBuffer();
+const logo = await sharp(resolve(root, 'public/images/logo.png')).resize(72, 72).toBuffer();
 
-const photo = await sharp(photoSrc)
-  .resize(600, 600, { fit: 'cover' })
-  .toBuffer();
-
-const logo = await sharp(logoSrc)
-  .resize(140, 140, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-  .toBuffer();
-
-const gradient = Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="630">
+const background = Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
     <defs>
-      <linearGradient id="g" x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stop-color="#1a1a1a" stop-opacity="0"/>
-        <stop offset="1" stop-color="#1a1a1a" stop-opacity="1"/>
-      </linearGradient>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0H0V40" fill="none" stroke="#eceff3" stroke-width="1"/>
+      </pattern>
     </defs>
-    <rect width="200" height="630" fill="url(#g)"/>
-  </svg>`
-);
-
-const textSvg = Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="430">
+    <rect width="${W}" height="${H}" fill="#ffffff"/>
+    <rect width="${W}" height="${H}" fill="url(#grid)"/>
+    <rect x="623" y="54" width="522" height="522" fill="none" stroke="${RULE}" stroke-width="2"/>
     <style>
-      .title { font-family: 'DejaVu Sans', sans-serif; font-weight: bold; font-size: 46px; fill: ${TEXT}; }
-      .accent { font-family: 'DejaVu Sans', sans-serif; font-weight: bold; font-size: 22px; fill: ${ACCENT}; letter-spacing: 0.5px; }
-      .muted { font-family: 'DejaVu Sans', sans-serif; font-weight: normal; font-size: 20px; fill: ${MUTED}; }
+      .brand { font-family: 'DejaVu Sans', sans-serif; font-weight: bold; font-size: 34px; fill: ${INK}; }
+      .eyebrow { font-family: 'DejaVu Sans Mono', monospace; font-size: 19px; fill: ${INK_2}; letter-spacing: 1.5px; }
+      .title { font-family: 'DejaVu Sans', sans-serif; font-weight: bold; font-size: 54px; fill: ${INK}; }
+      .lead { font-family: 'DejaVu Sans', sans-serif; font-size: 24px; fill: ${INK_2}; }
     </style>
-    <text x="0" y="56" class="title">Tour de potier</text>
-    <text x="0" y="114" class="title">fabriqué en France</text>
-    <text x="0" y="186" class="accent">Usinage · Soudure · Ingénierie</text>
-    <text x="0" y="270" class="muted">comua.fr</text>
-  </svg>`
+    <text x="160" y="118" class="brand">COMUA</text>
+    <rect x="72" y="222" width="12" height="12" fill="${BRAND}"/>
+    <text x="96" y="235" class="eyebrow">FABRICANT · FRANCE</text>
+    <text x="72" y="318" class="title">Tours de potier</text>
+    <text x="72" y="384" class="title">fabriqués en France</text>
+    <text x="72" y="452" class="lead">Réparables · sur commande · pièces à l'unité</text>
+    <text x="72" y="556" class="eyebrow">comua.fr</text>
+  </svg>`,
 );
 
-await sharp({
-  create: { width: W, height: H, channels: 4, background: BG },
-})
+await sharp(background)
   .composite([
-    { input: photo, left: 0, top: 15 },
-    { input: gradient, left: 400, top: 0 },
-    { input: logo, left: 1030, top: 50 },
-    { input: textSvg, left: 620, top: 210 },
+    { input: logo, left: 72, top: 70 },
+    { input: photo, left: 624, top: 55 },
   ])
   .jpeg({ quality: 88, mozjpeg: true })
-  .toFile(out);
+  .toFile(resolve(root, 'public/images/og-default.jpg'));
 
-console.log(`Wrote ${out}`);
+console.log('public/images/og-default.jpg');

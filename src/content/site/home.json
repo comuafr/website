@@ -1,0 +1,116 @@
+{
+  "fr": {
+    "meta_title": "COMUA — Tours de potier fabriqués en France et pièces détachées",
+    "meta_description": "Tours de potier professionnels Louise et Rosa, conçus, usinés et assemblés en France. Réparables, fabriqués sur commande. Pièces détachées à l'unité : girelles, pédales, bacs, rondeaux.",
+    "hero": {
+      "overline": "Fabricant · Aucamville (82) · France",
+      "title": "Tours de potier conçus, usinés et assemblés en France.",
+      "lead": "Louise et Rosa : un moteur de 550 W, une girelle aluminium de 295 mm, une rotation réversible. Entièrement démontables, réparables, avec toutes les pièces disponibles à l'unité.",
+      "image": "/src/assets/uploads/tour-louise.png",
+      "image_caption": "Tour Louise — girelle striée Ø295 mm",
+      "figures": [
+        { "value": "550 W", "label": "moteur IMO Jeambrun" },
+        { "value": "Ø295 mm", "label": "girelle aluminium" },
+        { "value": "0–290 tr/min", "label": "variateur réversible" }
+      ]
+    },
+    "reassurance": [
+      { "title": "Fabriqué en France", "text": "Conçu, usiné, soudé et assemblé dans notre atelier d'Aucamville." },
+      { "title": "Réparable", "text": "Entièrement démontable, visserie standard, pièces vendues à l'unité." },
+      { "title": "Sur commande", "text": "Couleur et options au choix, sans surcoût." },
+      { "title": "SAV direct", "text": "Vous échangez avec l'atelier qui a fabriqué votre tour." }
+    ],
+    "wheels": {
+      "title": "Deux tours, une même mécanique",
+      "lead": "Rosa reprend la mécanique de Louise et ajoute un siège intégré. Le choix se fait sur le confort d'usage."
+    },
+    "parts": {
+      "title": "Trouvez votre pièce détachée",
+      "lead": "Girelles, pédales, bacs, rondeaux — pour les tours COMUA, Shimpo et la plupart des tours du marché."
+    },
+    "fabrication": {
+      "title": "100 % fabriqué en France, composants locaux",
+      "lead": "Nos tours de potier sont entièrement fabriqués dans notre atelier, avec des composants aussi locaux que possible. Nous ne sommes pas un revendeur : nous concevons, usinons, assemblons et testons chaque tour nous-mêmes.",
+      "image": "/src/assets/uploads/girelle.jpg",
+      "image_caption": "Girelle aluminium en sortie d'usinage",
+      "points": [
+        { "title": "Girelles en aluminium", "text": "Coulées par la Fonderie de Roanne (Loire)." },
+        { "title": "Moteurs-réducteurs", "text": "IMO Jeambrun, fabricant français." },
+        { "title": "Pièces usinées en interne", "text": "Sur nos machines françaises Ernault-Somua et Somua." },
+        { "title": "Structures acier", "text": "Découpées et soudées dans notre atelier." }
+      ],
+      "conclusion": "Ce circuit court nous permet de garantir la qualité à chaque étape et de proposer un vrai service après-vente, pièces détachées comprises."
+    },
+    "steps": {
+      "title": "Commander en quatre étapes",
+      "lead": "Aucun paiement en ligne : vous savez exactement ce que vous payez avant de régler.",
+      "items": [
+        { "title": "Composez votre commande", "text": "Tour, couleur, options, pièces détachées : ajoutez ce qu'il vous faut et envoyez votre demande." },
+        { "title": "Nous confirmons par e-mail", "text": "Vous recevez le total, les frais de port et le délai de fabrication." },
+        { "title": "Vous réglez par virement", "text": "Le règlement lance la fabrication de votre tour ou l'expédition de vos pièces." },
+        { "title": "Livraison ou retrait", "text": "Colis pour les pièces, messagerie spécialisée ou retrait à l'atelier pour les tours." }
+      ]
+    },
+    "contact": {
+      "title": "Une question avant de commander ?",
+      "lead": "Compatibilité d'une pièce, choix entre Louise et Rosa, commande pour une école : écrivez-nous ou appelez l'atelier."
+    },
+    "shipping_note": "Frais de port et délai confirmés par e-mail avant tout paiement. Règlement par virement."
+  },
+  "en": {
+    "meta_title": "COMUA — Pottery wheels made in France and spare parts",
+    "meta_description": "Louise and Rosa professional pottery wheels, designed, machined and assembled in France. Repairable, made to order. Spare parts sold individually: wheel heads, foot pedals, splash pans, batts.",
+    "hero": {
+      "overline": "Manufacturer · Aucamville (82) · France",
+      "title": "Pottery wheels designed, machined and assembled in France.",
+      "lead": "Louise and Rosa: a 550 W motor, a 295 mm aluminium wheel head, reversible rotation. Fully dismountable and repairable, with every part available individually.",
+      "image_caption": "Louise wheel — scored wheel head Ø295 mm",
+      "figures": [
+        { "value": "550 W", "label": "IMO Jeambrun motor" },
+        { "value": "Ø295 mm", "label": "aluminium wheel head" },
+        { "value": "0–290 rpm", "label": "reversible speed controller" }
+      ]
+    },
+    "reassurance": [
+      { "title": "Made in France", "text": "Designed, machined, welded and assembled in our Aucamville workshop." },
+      { "title": "Repairable", "text": "Fully dismountable, standard fasteners, parts sold individually." },
+      { "title": "Made to order", "text": "Colour and options of your choice, at no extra cost." },
+      { "title": "Direct after-sales service", "text": "You deal with the workshop that built your wheel." }
+    ],
+    "wheels": {
+      "title": "Two wheels, the same mechanics",
+      "lead": "Rosa shares Louise's mechanics and adds an integrated seat. The choice comes down to comfort of use."
+    },
+    "parts": {
+      "title": "Find your spare part",
+      "lead": "Wheel heads, foot pedals, splash pans, batts — for COMUA wheels, Shimpo wheels and most wheels on the market."
+    },
+    "fabrication": {
+      "title": "100% made in France, with local components",
+      "lead": "Our pottery wheels are entirely manufactured in our workshop, using components sourced as locally as possible. We are not a reseller: we design, machine, assemble and test every wheel ourselves.",
+      "image_caption": "Aluminium wheel head straight after machining",
+      "points": [
+        { "title": "Aluminium wheel heads", "text": "Cast by Fonderie de Roanne (Loire)." },
+        { "title": "Geared motors", "text": "IMO Jeambrun, a French manufacturer." },
+        { "title": "Parts machined in-house", "text": "On our French Ernault-Somua and Somua machines." },
+        { "title": "Steel frames", "text": "Cut and welded in our workshop." }
+      ],
+      "conclusion": "This short supply chain lets us guarantee quality at every stage and offer genuine after-sales service, spare parts included."
+    },
+    "steps": {
+      "title": "Order in four steps",
+      "lead": "No online payment: you know exactly what you are paying before you pay.",
+      "items": [
+        { "title": "Put your order together", "text": "Wheel, colour, options, spare parts: add what you need and send your request." },
+        { "title": "We confirm by email", "text": "You receive the total, the shipping costs and the manufacturing lead time." },
+        { "title": "You pay by bank transfer", "text": "Payment starts the manufacture of your wheel or the dispatch of your parts." },
+        { "title": "Delivery or collection", "text": "Parcel for parts, specialised freight carrier or collection from the workshop for wheels." }
+      ]
+    },
+    "contact": {
+      "title": "A question before ordering?",
+      "lead": "Compatibility of a part, choosing between Louise and Rosa, an order for a school: write to us or call the workshop."
+    },
+    "shipping_note": "Shipping costs and lead time confirmed by email before any payment. Payment by bank transfer."
+  }
+}

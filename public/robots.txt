@@ -1,6 +1,7 @@
 # Default: allow all crawlers
 User-agent: *
 Allow: /
+Disallow: /admin/
 
 # Explicit allowlist for AI / LLM crawlers
 # (kept here so intent is unambiguous if the default rule ever changes)

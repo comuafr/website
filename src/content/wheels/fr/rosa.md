@@ -1,0 +1,62 @@
+---
+model: Rosa
+name: Tour de potier Rosa
+tagline: Le tour Louise avec siège intégré, pour les longues séances de tournage.
+summary: Tour de potier Rosa — un tour Louise équipé d'un siège intégré. Confort optimal pour les longues séances de tournage professionnel. Fabriqué en France.
+price: 1559
+images:
+  - /src/assets/uploads/tour-rosa.png
+availability: sur-commande
+leadTimeWeeks: 4
+weightKg: 45
+options:
+  - couleur
+  - ergots
+order: 2
+specs:
+  - label: Moteur
+    value: 550 W à 1450 tr/min (IMO Jeambrun, France)
+  - label: Variateur
+    value: 0–290 tr/min, rotation réversible
+  - label: Girelle
+    value: Ø295 mm aluminium (Fonderie de Roanne, France), striée, compatible Shimpo
+  - label: Axe
+    value: Inox 25 mm, palier bronze fretté
+  - label: Alimentation
+    value: 220 V monophasé
+  - label: Commandes
+    value: Pédale filaire (potentiomètre 0–10 V), boutons marche/arrêt, voyant LED
+  - label: Siège intégré
+    value: Oui — structure acier mécano-soudé, assise bois verni
+  - label: Entretien
+    value: Entièrement démontable, visserie métrique standard, clé de 13 fournie
+  - label: Fabrication
+    value: Atelier COMUA — Aucamville (82), France
+---
+
+**Rosa** est un tour Louise équipé d'un siège intégré, conçu pour le confort des potiers lors des longues séances de tournage.
+
+### La mécanique du tour Louise
+
+Rosa reprend l'ensemble des caractéristiques du [tour Louise](/tours-de-potier/louise/) :
+
+- **Moteur-réducteur** 550 W (IMO Jeambrun) piloté par un variateur de 0 à 290 tr/min, avec inverseur de sens de rotation.
+- **Girelle** Ø295 mm en aluminium, coulée par la [Fonderie de Roanne](https://roanne-fonderie.fr/), striée au centimètre et compatible Shimpo.
+- **Axe** inox 25 mm usiné dans notre atelier.
+- **Bac et girelle démontables** : vis de 8 mm, clé de 13 fournie.
+
+### Siège intégré
+
+- Structure en acier mécano-soudé
+- Assise en bois verni
+- Conçu pour les séances de travail prolongées, en atelier professionnel ou en école de céramique
+
+### Fabriqué à la demande
+
+Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. Vous choisissez la couleur et les options au moment de commander, sans surcoût.
+
+### Options
+
+- Couleur personnalisée (gratuit)
+- Girelle à ergots amovibles (gratuit)
+- Rondeaux bois aux dimensions souhaitées (sur demande)

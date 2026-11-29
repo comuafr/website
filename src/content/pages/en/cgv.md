@@ -1,0 +1,52 @@
+---
+title: General terms and conditions of sale
+description: COMUA's general terms and conditions of sale — ordering, prices, payment by bank transfer, manufacturing, delivery, withdrawal and warranties.
+---
+
+## 1. Purpose
+
+These general terms and conditions of sale govern the sales of pottery wheels, spare parts and accessories concluded between COMUA (the "seller", identified above) and any customer (the "customer") placing an order through the comua.fr website. Any order implies unreserved acceptance of these terms and conditions.
+
+## 2. Products
+
+The products offered are those described on the site on the day it is consulted. The photographs are as faithful as possible but are not contractually binding; as the wheels are made to order, the colour and the options are those agreed at the time of ordering.
+
+## 3. Prices
+
+Prices are stated in euros, all taxes included, excluding delivery costs. Delivery costs are communicated to the customer by email before any validation of the order. COMUA may change its prices at any time; the applicable price is the one stated in the order confirmation.
+
+## 4. Ordering
+
+No payment is made on the site. The customer sends an order request from the site. COMUA sends the customer, by email, a confirmation stating the products, the options, the total price, the delivery costs and the expected lead time. The sale is concluded when the customer accepts this confirmation and pays for the order.
+
+## 5. Payment
+
+Payment is made by bank transfer, to the bank details given in the order confirmation. Manufacturing or dispatch begins on receipt of payment.
+
+## 6. Manufacturing and lead times
+
+The wheels are made to order. The lead time stated on the site and in the order confirmation is given in good faith; the customer is informed without delay of any lateness. If delivery does not take place within the agreed time, the customer may terminate the sale under the conditions laid down by the French Consumer Code and obtain a refund of the sums paid.
+
+## 7. Delivery
+
+Light parts are sent by parcel. The wheels are delivered by specialised freight carrier or collected from the workshop, at the customer's choice. The customer checks the condition of the parcel on receipt and reports any damage to the carrier and to COMUA within 48 hours.
+
+## 8. Right of withdrawal
+
+A customer who is a consumer has a period of 14 days from receipt to exercise their right of withdrawal, under the conditions described in our [return policy](/en/return-policy/).
+
+## 9. Warranties
+
+The products are covered by the legal guarantee of conformity (Articles L217-3 et seq. of the French Consumer Code) and by the warranty against hidden defects (Articles 1641 et seq. of the French Civil Code). Spare parts for COMUA wheels are available individually.
+
+## 10. Retention of title
+
+The products remain the property of COMUA until the price has been paid in full.
+
+## 11. Personal data
+
+The data collected when ordering is used solely to process and deliver the order. See our [legal notice](/en/legal-notice/).
+
+## 12. Disputes and mediation
+
+These terms and conditions are governed by French law. In the event of a dispute, the customer first contacts COMUA to seek an amicable solution. A customer who is a consumer may then have recourse, free of charge, to a consumer mediator.

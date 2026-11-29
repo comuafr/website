@@ -1,0 +1,51 @@
+---
+name: Rosa pottery wheel
+tagline: The Louise wheel with an integrated seat, for long throwing sessions.
+summary: Rosa pottery wheel — a Louise wheel fitted with an integrated seat. Optimal comfort for long professional throwing sessions. Made in France.
+specs:
+  - label: Motor
+    value: 550 W at 1450 rpm (IMO Jeambrun, France)
+  - label: Variable-speed controller
+    value: 0–290 rpm, reversible rotation
+  - label: Wheel head
+    value: Ø295 mm aluminium (Fonderie de Roanne, France), scored, Shimpo-compatible
+  - label: Spindle
+    value: Stainless steel 25 mm, shrink-fitted bronze bearing
+  - label: Power supply
+    value: 220 V single-phase
+  - label: Controls
+    value: Wired foot pedal (0–10 V potentiometer), on/off buttons, LED indicator
+  - label: Integrated seat
+    value: Yes — welded steel frame, varnished wooden seat
+  - label: Maintenance
+    value: Fully dismountable, standard metric fasteners, 13 mm spanner supplied
+  - label: Manufacture
+    value: COMUA workshop — Aucamville (82), France
+---
+
+**Rosa** is a Louise wheel fitted with an integrated seat, designed for the comfort of potters during long throwing sessions.
+
+### The mechanics of the Louise wheel
+
+Rosa shares all the features of the [Louise wheel](/en/pottery-wheels/louise/):
+
+- **Geared motor** 550 W (IMO Jeambrun) driven by a variable-speed controller from 0 to 290 rpm, with a rotation direction switch.
+- **Wheel head** Ø295 mm in aluminium, cast by [Fonderie de Roanne](https://roanne-fonderie.fr/), scored at centimetre intervals and Shimpo-compatible.
+- **Spindle** stainless steel 25 mm, machined in our workshop.
+- **Removable splash pan and wheel head**: 8 mm bolts, 13 mm spanner supplied.
+
+### Integrated seat
+
+- Welded steel frame
+- Varnished wooden seat
+- Designed for extended work sessions, in a professional workshop or a ceramics school
+
+### Made to order
+
+Each wheel is made to order in our Aucamville workshop. You choose the colour and the options when ordering, at no extra cost.
+
+### Options
+
+- Custom colour (free)
+- Wheel head with removable bat pins (free)
+- Wooden batts in the dimensions you want (on request)

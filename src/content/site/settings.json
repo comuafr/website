@@ -1,0 +1,35 @@
+{
+  "company": {
+    "name": "COMUA",
+    "legalName": "Conception, Machines et Usinage d'Aucamville",
+    "legalForm": "SARL",
+    "capital": "[À COMPLÉTER]",
+    "siren": "914 806 468",
+    "siret": "914 806 468 00015",
+    "rcs": "RCS Montauban 914 806 468",
+    "vat": "FR65914806468",
+    "director": "Régis Portalez",
+    "street": "2 route du Burgaud",
+    "postalCode": "82600",
+    "city": "Aucamville",
+    "region": "Tarn-et-Garonne",
+    "country": "France",
+    "latitude": 43.7825,
+    "longitude": 1.1675
+  },
+  "contact": {
+    "email": "contact@comua.fr",
+    "phone": "+33645872339",
+    "phoneDisplay": "+33 6 45 87 23 39",
+    "linkedin": "https://www.linkedin.com/company/comua",
+    "github": "https://github.com/comuafr"
+  },
+  "orders": {
+    "formEndpoint": "https://formspree.io/f/mqeybeqe",
+    "mediator": "[À COMPLÉTER]"
+  },
+  "hosting": {
+    "name": "Netlify, Inc.",
+    "address": "44 Montgomery Street, Suite 300, San Francisco, California 94104, États-Unis"
+  }
+}

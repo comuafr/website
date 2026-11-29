@@ -1,124 +1,96 @@
 import fr from './translations/fr.json';
 import en from './translations/en.json';
-import de from './translations/de.json';
-import es from './translations/es.json';
-import it from './translations/it.json';
-import { routeMap, reverseRouteMap, type Locale } from './routes';
+import { routeMap, reverseRouteMap, locales, defaultLocale, type Locale, type RouteKey } from './routes';
 
-export { routeMap, reverseRouteMap };
-export type { Locale };
+export { routeMap, reverseRouteMap, locales, defaultLocale };
+export type { Locale, RouteKey };
 
-const translations: Record<Locale, Record<string, any>> = { fr, en, de, es, it };
+const translations: Record<Locale, Record<string, unknown>> = { fr, en };
 
-export const locales: Locale[] = ['fr', 'en', 'de', 'es', 'it'];
-
-export const localeNames: Record<Locale, string> = {
-  fr: 'Français',
-  en: 'English',
-  de: 'Deutsch',
-  es: 'Español',
-  it: 'Italiano',
-};
-
-export const ogLocales: Record<Locale, string> = {
-  fr: 'fr_FR',
-  en: 'en_US',
-  de: 'de_DE',
-  es: 'es_ES',
-  it: 'it_IT',
-};
+export const localeNames: Record<Locale, string> = { fr: 'Français', en: 'English' };
+export const ogLocales: Record<Locale, string> = { fr: 'fr_FR', en: 'en_GB' };
+const intlLocales: Record<Locale, string> = { fr: 'fr-FR', en: 'en-GB' };
 
 export function getLocale(Astro: { currentLocale?: string }): Locale {
   const loc = Astro.currentLocale;
-  if (loc && locales.includes(loc as Locale)) return loc as Locale;
-  return 'fr';
+  return loc && locales.includes(loc as Locale) ? (loc as Locale) : defaultLocale;
+}
+
+function lookup(obj: unknown, path: string): string | undefined {
+  let current = obj;
+  for (const part of path.split('.')) {
+    if (current == null || typeof current !== 'object') return undefined;
+    current = (current as Record<string, unknown>)[part];
+  }
+  return typeof current === 'string' ? current : undefined;
 }
 
 /**
- * Get a translated string by dot-path key.
- * Falls back to French if the key is missing in the target locale.
+ * Texte d'interface par clé pointée. Repli sur le français, puis sur la clé.
+ * Les `{nom}` sont remplacés par `vars.nom`.
  */
-export function t(key: string, locale: Locale = 'fr'): string {
-  const get = (obj: Record<string, any>, path: string): string | undefined => {
-    const parts = path.split('.');
-    let current: any = obj;
-    for (const part of parts) {
-      if (current == null || typeof current !== 'object') return undefined;
-      current = current[part];
-    }
-    return typeof current === 'string' ? current : undefined;
-  };
+export function t(key: string, locale: Locale = defaultLocale, vars: Record<string, string | number> = {}): string {
+  const text = lookup(translations[locale], key) ?? lookup(translations.fr, key) ?? key;
+  return text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
+}
 
-  return get(translations[locale], key) ?? get(translations.fr, key) ?? key;
+function splitSuffix(path: string): [string, string] {
+  const index = path.search(/[?#]/);
+  return index === -1 ? [path, ''] : [path.slice(0, index), path.slice(index)];
 }
 
 /**
- * Build a localized path.
- * For French (default locale), no prefix is added.
- * For other locales, the prefix and translated slug are used.
+ * Adresse localisée à partir de l'adresse française (`/tours-de-potier/louise`).
+ * Toujours terminée par `/` (Astro émet `<chemin>/index.html`) ; `?…` et `#…` conservés.
  */
 export function localePath(frPath: string, locale: Locale): string {
-  if (locale === 'fr') return frPath;
-
-  // Remove leading slash and split
-  const clean = frPath.replace(/^\//, '');
-
-  if (clean === '' || clean === '/') return `/${locale}`;
-
-  // Check route map for translated slug
-  const segments = clean.split('/');
-  const firstSegment = segments[0];
-  const map = routeMap[locale];
-
-  if (map && firstSegment in map) {
-    const translatedFirst = map[firstSegment as keyof typeof map];
-    segments[0] = translatedFirst;
-    return `/${locale}/${segments.join('/')}`;
+  const [path, suffix] = splitSuffix(frPath);
+  const segments = path.split('/').filter(Boolean);
+  if (locale !== defaultLocale) {
+    if (segments.length) segments[0] = routeMap[locale][segments[0]] ?? segments[0];
+    segments.unshift(locale);
   }
-
-  return `/${locale}/${clean}`;
+  return '/' + segments.map(segment => `${segment}/`).join('') + suffix;
 }
 
-/**
- * Given a localized path and locale, return the base French path key.
- * E.g., "/en/machining" -> "usinage"
- */
-export function frenchPath(localizedPath: string, locale: Locale): string {
-  if (locale === 'fr') return localizedPath;
-
-  const clean = localizedPath.replace(new RegExp(`^/${locale}/?`), '');
-  if (!clean) return '/';
-
-  const segments = clean.split('/');
-  const firstSegment = segments[0];
-  const reverse = reverseRouteMap[locale];
-
-  if (reverse && firstSegment in reverse) {
-    segments[0] = reverse[firstSegment as keyof typeof reverse];
-    return '/' + segments.join('/');
+/** Inverse de `localePath` : `/en/spare-parts/girelle/` → `/pieces-detachees/girelle/`. */
+export function frenchPath(pathname: string, locale: Locale): string {
+  const segments = pathname.split('/').filter(Boolean);
+  if (locale !== defaultLocale) {
+    if (segments[0] === locale) segments.shift();
+    if (segments.length) segments[0] = reverseRouteMap[locale][segments[0]] ?? segments[0];
   }
-
-  return '/' + clean;
+  return '/' + segments.map(segment => `${segment}/`).join('');
 }
 
-/**
- * Ensure a path or URL ends with a trailing slash, except for query/anchor URLs.
- * Astro emits `dist/<path>/index.html` so canonical URLs all end with `/`.
- */
-export function withTrailingSlash(path: string): string {
-  if (!path) return '/';
-  if (path.endsWith('/')) return path;
-  if (path.includes('?') || path.includes('#')) return path;
-  return path + '/';
-}
-
-/**
- * Get all alternate URLs for a given French path (for hreflang tags).
- * URLs always end with a trailing slash to match Astro's emitted page paths.
- */
+/** Adresses alternatives (hreflang) d'une adresse française. */
 export function getAlternateUrls(frPath: string, site: string): Array<{ locale: Locale; url: string }> {
+  return locales.map(locale => ({ locale, url: `${site}${localePath(frPath, locale)}` }));
+}
+
+/**
+ * `getStaticPaths` d'une page présente dans les deux langues.
+ * Le paramètre `[...locale]` vaut `undefined` en français (pas de préfixe) et `en` en anglais ;
+ * `param` est le nom du segment traduit dans le nom de fichier (`[wheels]`, `[contact]`…).
+ */
+export function localizedPaths(param?: string, routeKey?: RouteKey) {
   return locales.map(locale => ({
-    locale,
-    url: `${site}${withTrailingSlash(localePath(frPath, locale))}`,
+    params: {
+      locale: locale === defaultLocale ? undefined : locale,
+      ...(param && routeKey ? { [param]: routeMap[locale][routeKey] } : {}),
+    },
+    props: { locale },
   }));
+}
+
+export function formatPrice(amount: number, locale: Locale): string {
+  return new Intl.NumberFormat(intlLocales[locale], {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+  }).format(amount);
+}
+
+export function formatNumber(value: number, locale: Locale): string {
+  return new Intl.NumberFormat(intlLocales[locale]).format(value);
 }

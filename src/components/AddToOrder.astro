@@ -1,0 +1,85 @@
+---
+import { t, localePath, type Locale } from '../i18n';
+import { orderOptions } from '../lib/options';
+import type { Product } from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+  product: Product;
+  /** Version compacte pour les listes : pas d'options ni de quantité, un seul bouton. */
+  compact?: boolean;
+}
+const { locale, product, compact = false } = Astro.props;
+const orderPath = localePath('/commande/', locale);
+const isWheel = product.kind === 'wheel';
+const unavailable = product.availability === 'indisponible';
+const fieldId = (name: string) => `${product.slug}-${name}`;
+---
+
+{unavailable ? (
+  <p class="notice">
+    {t('order.unavailable', locale)}
+    <a class="link" href={localePath(`/contact/?sujet=${isWheel ? 'tour' : 'piece'}&produit=${encodeURIComponent(product.name)}`, locale)}>
+      {t('order.unavailable_cta', locale)}
+    </a>
+  </p>
+) : (
+  <form data-basket-add data-id={product.id} data-go={isWheel ? orderPath : undefined} class:list={[!compact && 'space-y-4']}>
+    {!compact && product.options.map(option => (
+      orderOptions[option].type === 'checkbox' ? (
+        <label class="flex items-start gap-2.5 text-[0.9375rem]">
+          <input type="checkbox" name={`opt:${option}`} class="check" />
+          <span>{t(`options.${option}.label`, locale)}</span>
+        </label>
+      ) : (
+        <div>
+          <label class="label" for={fieldId(option)}>{t(`options.${option}.label`, locale)}</label>
+          <input
+            type="text"
+            id={fieldId(option)}
+            name={`opt:${option}`}
+            class="field"
+            maxlength="80"
+            placeholder={t(`options.${option}.placeholder`, locale)}
+          />
+        </div>
+      )
+    ))}
+
+    <div class:list={['flex flex-wrap items-end gap-3', !compact && 'pt-1']}>
+      {!compact && (
+        <div>
+          <label class="label" for={fieldId('qty')}>{t('order.quantity', locale)}</label>
+          <input type="number" id={fieldId('qty')} name="qty" value="1" min="1" max="99" inputmode="numeric" class="field mono w-20" />
+        </div>
+      )}
+      <button type="submit" class:list={['btn', compact ? 'btn-quiet btn-sm' : 'btn-primary btn-lg flex-1 sm:flex-none']}>
+        {compact ? t('order.add_short', locale) : isWheel ? t('order.order_wheel', locale) : t('order.add', locale)}
+      </button>
+    </div>
+
+    <p data-basket-feedback role="status" hidden class:list={['text-sm font-medium text-ok', compact ? 'mt-1.5' : '']}>
+      {t('order.added', locale)}
+      <a href={orderPath} class="link">{t('order.view', locale)}</a>
+    </p>
+    <noscript><p class="help">{t('order.noscript', locale)}</p></noscript>
+  </form>
+)}
+
+<script>
+  import { addToBasket, readOptions } from '../scripts/basket';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-basket-add]')) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const qty = Number(new FormData(form).get('qty') ?? 1);
+      addToBasket(form.dataset.id!, qty, readOptions(form));
+      if (form.dataset.go) {
+        window.location.href = form.dataset.go;
+        return;
+      }
+      const feedback = form.querySelector<HTMLElement>('[data-basket-feedback]');
+      if (feedback) feedback.hidden = false;
+    });
+  }
+</script>

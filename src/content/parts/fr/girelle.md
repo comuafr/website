@@ -1,0 +1,31 @@
+---
+name: Girelle aluminium Ø295 mm
+summary: Girelle de rechange en aluminium usiné, surface plane et équilibrée. Remplacement direct sur les tours COMUA et Shimpo.
+price: 109
+images:
+  - /src/assets/uploads/girelle.jpg
+availability: en-stock
+weightKg: 1
+type: girelles
+fits:
+  - louise
+  - rosa
+otherBrands:
+  - Shimpo
+options:
+  - striage
+  - percage
+order: 1
+specs:
+  - label: Matériau
+    value: Aluminium usiné
+  - label: Diamètre
+    value: Ø295 mm
+---
+
+La **girelle** COMUA est usinée en aluminium dans notre atelier pour garantir une surface parfaitement plane et un équilibrage optimal. Vendue à l'unité comme **pièce détachée de rechange** : remplacement direct sur un tour **Shimpo** ou un tour COMUA, ou seconde girelle pour gagner du temps entre les séances de tournage.
+
+### Options gratuites
+
+- **Striage** — stries au centimètre pour une meilleure adhérence de la terre et un centrage plus facile.
+- **Perçage** — perçage pour ergots amovibles.
