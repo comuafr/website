@@ -37,7 +37,7 @@ const shared = {
 
 const wheelText = { ...text, tagline: display };
 // `model` est le nom court (« Louise ») : badges de compatibilité, filtres, colonnes du comparatif.
-const wheelShared = { ...shared, model: z.string(), plansUrl: optionalText };
+const wheelShared = { ...shared, model: z.string(), plansUrl: optionalText, warrantyYears: optionalNumber };
 const partShared = {
   ...shared,
   reference: optionalText,

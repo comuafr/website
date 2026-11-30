@@ -18,7 +18,7 @@
       { "title": "Fabriqué en France", "text": "Conçu, usiné, soudé et assemblé dans notre atelier d'Aucamville." },
       { "title": "Réparable", "text": "Entièrement démontable, visserie standard, pièces vendues à l'unité." },
       { "title": "Sur commande", "text": "Couleur et options au choix, sans surcoût." },
-      { "title": "SAV direct", "text": "Vous échangez avec l'atelier qui a fabriqué votre tour." }
+      { "title": "Garantie 5 ans", "text": "Sur les tours Louise et Rosa. SAV direct : vous échangez avec l'atelier qui a fabriqué votre tour." }
     ],
     "wheels": {
       "title": "Deux tours, une même mécanique",
@@ -76,7 +76,7 @@
       { "title": "Made in France", "text": "Designed, machined, welded and assembled in our Aucamville workshop." },
       { "title": "Repairable", "text": "Fully dismountable, standard fasteners, parts sold individually." },
       { "title": "Made to order", "text": "Colour and options of your choice, at no extra cost." },
-      { "title": "Direct after-sales service", "text": "You deal with the workshop that built your wheel." }
+      { "title": "5-year warranty", "text": "On Louise and Rosa wheels. Direct after-sales service: you deal with the workshop that built your wheel." }
     ],
     "wheels": {
       "title": "Two wheels, the same mechanics",

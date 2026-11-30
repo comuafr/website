@@ -37,7 +37,50 @@ A customer who is a consumer has a period of 14 days from receipt to exercise th
 
 ## 9. Warranties
 
-The products are covered by the legal guarantee of conformity (Articles L217-3 et seq. of the French Consumer Code) and by the warranty against hidden defects (Articles 1641 et seq. of the French Civil Code). Spare parts for COMUA wheels are available individually.
+### 5-year commercial warranty on wheels
+
+Louise and Rosa pottery wheels come with a commercial warranty of five years from delivery, at no extra cost. During this period, COMUA repairs or replaces any part showing a defect in materials or workmanship. The warranty does not cover normal wear and tear, or damage resulting from an accident, improper use or a modification of the wheel.
+
+To claim under it, the customer contacts COMUA (the guarantor), using the contact details given at the top of these terms, quoting their order reference. Territorial scope: [À COMPLÉTER]. The commercial warranty contract is given to the customer at the latest when the wheel is delivered.
+
+This commercial warranty applies without prejudice to the consumer's right to benefit from the legal guarantee of conformity and the legal warranty against hidden defects, set out below. It applies in addition to the legal guarantee of conformity during the first two years, then extends it until the end of the fifth year.
+
+### Legal guarantees
+
+The notice below is a translation, provided for information, of the notice required by French law; the French version prevails.
+
+> The consumer has a period of two years from delivery of the goods to obtain implementation of the legal guarantee of conformity if a lack of conformity appears. During this period, the consumer is only required to establish the existence of the lack of conformity, not the date on which it appeared.
+>
+> Where the contract for the sale of the goods provides for the continuous supply of digital content or a digital service for a period of more than two years, the legal guarantee applies to that digital content or digital service throughout the planned supply period. During this period, the consumer is only required to establish the existence of the lack of conformity affecting the digital content or digital service, not the date on which it appeared.
+>
+> The legal guarantee of conformity obliges the trader, where applicable, to provide all updates necessary to keep the goods in conformity.
+>
+> The legal guarantee of conformity entitles the consumer to have the goods repaired or replaced within thirty days of their request, free of charge and without significant inconvenience to them.
+>
+> If the goods are repaired under the legal guarantee of conformity, the consumer benefits from a six-month extension of the initial guarantee.
+>
+> If the consumer requests repair of the goods but the seller imposes replacement, the legal guarantee of conformity is renewed for a period of two years from the date the goods are replaced.
+>
+> The consumer may obtain a reduction in the purchase price while keeping the goods, or terminate the contract and obtain a full refund in return for returning the goods, if:
+>
+> 1. the trader refuses to repair or replace the goods;
+> 2. the repair or replacement of the goods takes place after a period of thirty days;
+> 3. the repair or replacement of the goods causes significant inconvenience to the consumer, in particular where the consumer definitively bears the costs of taking back or removing the non-conforming goods, or bears the costs of installing the repaired or replacement goods;
+> 4. the lack of conformity of the goods persists despite the seller's unsuccessful attempt to bring them into conformity.
+>
+> The consumer is also entitled to a price reduction or to termination of the contract where the lack of conformity is so serious that it justifies an immediate price reduction or termination of the contract. In that case the consumer is not required to request repair or replacement of the goods first.
+>
+> The consumer is not entitled to termination of the sale if the lack of conformity is minor.
+>
+> Any period during which the goods are immobilised for repair or replacement suspends the remaining guarantee period until the restored goods are delivered.
+>
+> The rights mentioned above result from the application of Articles L. 217-1 to L. 217-32 of the French Consumer Code.
+>
+> A seller who, in bad faith, obstructs the implementation of the legal guarantee of conformity is liable to a civil fine of up to 300,000 euros, which may be increased to 10% of average annual turnover (Article L. 241-5 of the French Consumer Code).
+>
+> The consumer also benefits from the legal warranty against hidden defects under Articles 1641 to 1649 of the French Civil Code, for a period of two years from discovery of the defect. This warranty entitles the consumer to a price reduction if the goods are kept, or to a full refund in return for returning the goods.
+
+Spare parts for COMUA wheels are available individually.
 
 ## 10. Retention of title
 

@@ -46,13 +46,23 @@ Plan validé le 29/11/2026. Branche de travail : `refonte`. Les phases précéde
 - [x] Typographie française : espaces insécables avant « : ; ! ? » posées à l'affichage
 - [x] Vérification : `npm run check`, 55 contrôles dans Chrome (site réel + copie d'essai avec
       photos factices et filtres activés), captures d'écran
+- [x] Garantie 5 ans des tours affichée (fiche, comparatif, accueil, FAQ, CGV) ; encadré légal
+      obligatoire ajouté aux CGV (texte du décret n° 2022-946, repris mot pour mot)
 - [ ] Recevoir les photos du propriétaire (atelier, usinage, montage, pièces) et les placer
 - [ ] Ajouter les moto-réducteurs, variateurs et la boutonnerie quand prix et photos sont connus
 
 ## Phase 5 — Mise en ligne (en attente du retour du propriétaire sur l'aperçu local)
-- [ ] Compléter `[À COMPLÉTER]` : capital social, médiateur de la consommation (Réglages de l'admin)
+- [x] Capital social : 10 000 € (donné par le propriétaire le 30/11/2026)
+- [ ] Compléter `[À COMPLÉTER]` : médiateur de la consommation (Réglages de l'admin)
 - [ ] Vérifier RCS « Montauban » et n° de TVA (calculé depuis le SIREN) dans les Réglages
 - [ ] Relecture des CGV ; décider de l'exception de rétractation pour les tours personnalisés
+- [ ] Garantie 5 ans des tours (art. 9 des CGV, rédigé par moi) — à valider par le propriétaire :
+      étendue territoriale (`[À COMPLÉTER]`), ce qui est couvert et exclu, moteur et variateur
+      couverts 5 ans ou non, frais de transport. À faire vérifier : un fabricant qui garantit plus
+      de 2 ans relève de la « garantie commerciale de durabilité » (art. L. 217-23), à honorer
+      dans les mêmes conditions que la garantie légale
+- [ ] Remettre à chaque acheteur de tour un « contrat de garantie commerciale » écrit, au plus
+      tard à la livraison (art. L. 217-22 et D. 217-2/3) — document à préparer
 - [ ] Compatibilité du bac (aujourd'hui « à vérifier ») ; dimensions du tour Rosa
 - [ ] Push de la branche → aperçu Netlify → test des redirections 301 en conditions réelles
 - [ ] `backend.branch` reste `main` ; créer le jeton GitHub de l'admin

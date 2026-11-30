@@ -120,6 +120,13 @@ collections:
           - { label: Striage au centimètre, value: striage }
           - { label: Perçage pour ergots amovibles, value: percage }
           - { label: Diamètre au choix (texte libre), value: dimensions }
+      - name: warrantyYears
+        label: Garantie (années)
+        hint: Affichée à côté du prix, dans la fiche technique et dans le comparatif. Les conditions de la garantie sont dans les CGV (rubrique Pages).
+        widget: number
+        value_type: int
+        min: 1
+        required: false
       - name: plansUrl
         label: Lien vers les plans publics
         widget: string
@@ -143,11 +150,12 @@ collections:
           - { name: label, label: Caractéristique, widget: string, i18n: true }
           - { name: value, label: Valeur, widget: string, i18n: true }
       # Pas d'insertion d'image dans le texte : les photos passent par le champ Photos.
+      # Le bouton « citation » sert aux encadrés (mentions légales obligatoires des CGV).
       - &body
         name: body
         label: Description
         widget: richtext
-        buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list]
+        buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
         editor_components: []
         i18n: true
         required: false

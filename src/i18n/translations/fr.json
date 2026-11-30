@@ -63,7 +63,10 @@
     "see_wheel": "Voir le {name}",
     "back_to_parts": "Toutes les pièces détachées",
     "other_brands": "+ autres marques",
-    "show_photo": "Afficher la photo {n}"
+    "show_photo": "Afficher la photo {n}",
+    "warranty": "Garantie",
+    "warranty_value": "{years} ans",
+    "warranty_badge": "Garantie {years} ans"
   },
   "options": {
     "ergots": {

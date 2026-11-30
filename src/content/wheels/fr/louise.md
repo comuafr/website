@@ -8,6 +8,7 @@ images:
   - /src/assets/uploads/tour-louise.png
 availability: sur-commande
 leadTimeWeeks: 4
+warrantyYears: 5
 weightKg: 35
 options:
   - ergots

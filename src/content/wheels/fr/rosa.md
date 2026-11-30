@@ -8,6 +8,7 @@ images:
   - /src/assets/uploads/tour-rosa.png
 availability: sur-commande
 leadTimeWeeks: 4
+warrantyYears: 5
 weightKg: 45
 options:
   - ergots

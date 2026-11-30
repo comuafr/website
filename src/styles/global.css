@@ -253,6 +253,20 @@
 .prose :where(h2, h3) { letter-spacing: -0.02em; font-weight: 680; }
 .prose :where(a) { text-decoration-thickness: 1px; text-underline-offset: 0.2em; font-weight: 500; }
 .prose :where(ul > li)::marker { color: var(--color-brand); }
+/* Bloc de citation = encadré (mentions légales obligatoires des CGV) : cadre plein, texte droit, sans guillemets. */
+.prose :where(blockquote) {
+  padding: 0.25rem 1.25rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  quotes: none;
+  color: var(--color-ink-2);
+}
+.prose :where(blockquote p)::before,
+.prose :where(blockquote p)::after { content: none; }
 
 @media print {
   header, footer, .no-print { display: none !important; }

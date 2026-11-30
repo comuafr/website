@@ -34,7 +34,7 @@ Ouvrir `https://comua.fr/admin/` (en local : `http://localhost:4321/admin/index.
 
 | Rubrique | Fichiers | Ce qu'on y change |
 |---|---|---|
-| Tours | `src/content/wheels/` | prix, photos, délai, options, fiche technique, description |
+| Tours | `src/content/wheels/` | prix, photos, délai, garantie, options, fiche technique, description |
 | Pièces détachées | `src/content/parts/` | idem + catégorie, compatibilité, référence, plan coté |
 | Pages | `src/content/pages/` | L'atelier, FAQ, CGV, mentions légales, retours |
 | Accueil et textes communs | `src/content/site/home.json` | textes et photos d'accueil, notes de livraison et de personnalisation |
@@ -67,6 +67,9 @@ catalogue est court : case « Afficher les filtres » dans Réglages → Catalog
 
 **Tours** : la couleur et la personnalisation se règlent par téléphone (note modifiable dans
 « Accueil et textes communs »). Le téléphone est donc obligatoire pour commander un tour.
+La durée de garantie (champ « Garantie (années) » du tour) s'affiche près du prix, dans la fiche
+technique et le comparatif ; ses conditions sont à l'article 9 des CGV, avec l'encadré légal
+obligatoire (annexe à l'article D. 211-2 du Code de la consommation), à ne pas reformuler.
 
 ## Organisation du code
 

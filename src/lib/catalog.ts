@@ -39,6 +39,8 @@ export interface Wheel extends ProductBase {
   model: string;
   tagline: string;
   plansUrl?: string;
+  /** Durée de la garantie commerciale, en années. */
+  warrantyYears?: number;
 }
 
 export interface Part extends ProductBase {
@@ -116,7 +118,7 @@ export function partsFor(parts: Part[], wheelSlug: string): Part[] {
   return parts.filter(part => part.fits.includes(wheelSlug));
 }
 
-/** Fiche technique complète : référence, caractéristiques saisies, puis poids et délai issus des champs partagés. */
+/** Fiche technique complète : référence, caractéristiques saisies, puis poids, délai et garantie issus des champs partagés. */
 export function specRows(product: Product, locale: Locale): Spec[] {
   const rows: Spec[] = [];
   if (product.kind === 'part' && product.reference) {
@@ -131,6 +133,9 @@ export function specRows(product: Product, locale: Locale): Spec[] {
       label: t('product.lead_time', locale),
       value: t('product.lead_time_value', locale, { weeks: product.leadTimeWeeks }),
     });
+  }
+  if (product.kind === 'wheel' && product.warrantyYears) {
+    rows.push({ label: t('product.warranty', locale), value: t('product.warranty_value', locale, { years: product.warrantyYears }) });
   }
   return rows;
 }

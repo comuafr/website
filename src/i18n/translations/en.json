@@ -63,7 +63,10 @@
     "see_wheel": "View the {name}",
     "back_to_parts": "All spare parts",
     "other_brands": "+ other brands",
-    "show_photo": "Show photo {n}"
+    "show_photo": "Show photo {n}",
+    "warranty": "Warranty",
+    "warranty_value": "{years} years",
+    "warranty_badge": "{years}-year warranty"
   },
   "options": {
     "ergots": {

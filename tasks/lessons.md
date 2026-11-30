@@ -36,6 +36,12 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
 - **Relire ses captures d'écran jusqu'au détail** : un « : » seul en début de ligne a révélé que le
   site n'avait aucune espace insécable. Corrigé à l'affichage (`src/lib/typography.js`), pas dans
   les contenus, pour que l'admin reste simple à saisir.
+- **Vérifier sur le serveur d'aperçu, pas seulement sur `dist/`.** Le 30/11/2026, un champ ajouté au
+  schéma (`warrantyYears`) apparaissait dans le build mais pas sur `localhost:4321` : le cache de
+  contenu du serveur de dev avait gardé les fiches lues avec l'ancien schéma. Après un changement
+  de `src/content.config.ts`, relancer avec `npx astro dev --force`.
+- **Un texte légal obligatoire se copie depuis la source officielle** (Journal officiel), jamais de
+  mémoire : l'encadré des CGV sur les garanties légales vient du décret n° 2022-946.
 - **Le dossier temporaire de la session peut être vidé** (redémarrage) : scripts de test et
   navigateur piloté sont à réinstaller ; ne rien y laisser d'indispensable.
 - **Un test qui échoue n'est pas forcément un défaut du site** : distinguer l'artefact du test

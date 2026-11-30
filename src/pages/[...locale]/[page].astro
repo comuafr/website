@@ -30,7 +30,7 @@ const { company, hosting, orders } = settings;
 // Identité légale : une seule source (Réglages de l'admin), affichée sur les mentions légales et les CGV.
 const identity = [
   { label: t('legal.company', locale), value: `${company.legalName} (${company.name})` },
-  { label: t('legal.form', locale), value: t('legal.form_value', locale, { form: company.legalForm, capital: company.capital }) },
+  { label: t('legal.form', locale), value: t('legal.form_value', locale, { form: company.legalForm, capital: company.capital.replaceAll(' ', '\u00a0') }) },
   { label: t('legal.office', locale), value: `${company.street}, ${company.postalCode} ${company.city}, ${company.country}` },
   { label: 'SIREN', value: company.siren },
   { label: 'SIRET', value: company.siret },

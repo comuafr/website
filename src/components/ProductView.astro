@@ -26,6 +26,7 @@ const section = isWheel
   : { label: t('nav.parts', locale), frPath: '/pieces-detachees/' };
 const url = `${siteUrl}${product.path}`;
 const [mainImage] = product.images;
+const warrantyYears = product.kind === 'wheel' ? product.warrantyYears : undefined;
 
 const schemaAvailability = {
   'en-stock': 'https://schema.org/InStock',
@@ -54,6 +55,9 @@ const structuredData = {
         availability: schemaAvailability,
         url,
         seller: { '@id': `${siteUrl}/#organization` },
+        ...(warrantyYears && {
+          warranty: { '@type': 'WarrantyPromise', durationOfWarranty: { '@type': 'QuantitativeValue', value: warrantyYears, unitCode: 'ANN' } },
+        }),
       },
     },
     {
@@ -93,7 +97,10 @@ const structuredData = {
           <p class="text-3xl font-bold tabular-nums sm:text-4xl">
             {formatPrice(product.price, locale)} <span class="text-sm font-medium text-ink-2">{t('product.incl_tax', locale)}</span>
           </p>
-          <Availability locale={locale} availability={product.availability} leadTimeWeeks={product.leadTimeWeeks} />
+          <p class="flex flex-col items-start gap-1">
+            <Availability locale={locale} availability={product.availability} leadTimeWeeks={product.leadTimeWeeks} />
+            {warrantyYears && <span class="status status-ok" data-warranty>{t('product.warranty_badge', locale, { years: warrantyYears })}</span>}
+          </p>
         </div>
 
         <div class="mt-6">

@@ -35,7 +35,10 @@ const { locale, wheel, specCount = 4 } = Astro.props;
         <p class="text-2xl font-bold tabular-nums">
           {formatPrice(wheel.price, locale)} <span class="text-sm font-medium text-ink-2">{t('product.incl_tax', locale)}</span>
         </p>
-        <Availability locale={locale} availability={wheel.availability} leadTimeWeeks={wheel.leadTimeWeeks} />
+        <p class="mt-0.5 flex flex-col items-start gap-0.5">
+          <Availability locale={locale} availability={wheel.availability} leadTimeWeeks={wheel.leadTimeWeeks} />
+          {wheel.warrantyYears && <span class="status status-ok">{t('product.warranty_badge', locale, { years: wheel.warrantyYears })}</span>}
+        </p>
       </div>
       <span class="btn btn-secondary btn-sm" aria-hidden="true">{t('product.view_sheet', locale)}</span>
     </div>
