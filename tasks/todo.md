@@ -108,7 +108,10 @@ Mise en ligne :
 - [x] Push de la branche et aperçu Netlify (demande de fusion n° 1) : les 192 anciennes adresses
       testées en conditions réelles, pages, bon de commande et en-têtes vérifiés
 - [x] Premier enregistrement réel dans l'admin (prix de la girelle : 120 €), en mode dépôt local
-- [ ] Fusion sur `main`, puis contrôle du site en ligne
+- [x] Fusion sur `main` le 30/11/2026 (demande de fusion n° 1) : nouveau site en ligne sur comua.fr.
+      Contrôlé en production : 192 anciennes adresses (39 directes, 153 par une redirection 301,
+      toutes sur la page prévue), pages, bon de commande sans envoi, en-têtes, mesure d'audience
+- [ ] Envoyer une vraie commande d'essai depuis le site pour confirmer la réception de l'e-mail
 - [ ] Créer le jeton GitHub de l'admin (voir README) ; `backend.branch` reste `main`
 - [ ] Fermer le compte Snipcart ; resoumettre le sitemap dans Search Console
 
