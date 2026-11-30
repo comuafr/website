@@ -29,11 +29,11 @@ The wheels are made to order. The lead time stated on the site and in the order 
 
 ## 7. Delivery
 
-Light parts are sent by parcel. The wheels are delivered by specialised freight carrier or collected from the workshop, at the customer's choice. The customer checks the condition of the parcel on receipt and reports any damage to the carrier and to COMUA within 48 hours.
+COMUA delivers in France. Delivery to a neighbouring country can be considered on request, before ordering. Light parts are sent by parcel. The wheels are delivered by specialised freight carrier or collected from the workshop, at the customer's choice. The customer checks the condition of the parcel on receipt and reports any damage to the carrier and to COMUA within 48 hours.
 
 ## 8. Right of withdrawal
 
-A customer who is a consumer has a period of 14 days from receipt to exercise their right of withdrawal, under the conditions described in our [return policy](/en/return-policy/).
+A customer who is a consumer has a period of 14 days from receipt to exercise their right of withdrawal on all products, including wheels made to order, under the conditions described in our [return policy](/en/return-policy/). If the order has already been shipped, the return costs are borne by the customer.
 
 ## 9. Warranties
 
@@ -51,6 +51,6 @@ The products remain the property of COMUA until the price has been paid in full.
 
 The data collected when ordering is used solely to process and deliver the order. See our [legal notice](/en/legal-notice/).
 
-## 12. Disputes and mediation
+## 12. Disputes
 
-These terms and conditions are governed by French law. In the event of a dispute, the customer first contacts COMUA to seek an amicable solution. A customer who is a consumer may then have recourse, free of charge, to a consumer mediator.
+These terms and conditions are governed by French law. In the event of a dispute, the customer first contacts COMUA to seek an amicable solution.

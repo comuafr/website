@@ -14,4 +14,4 @@ The **splash pan** sits around the wheel head and collects water and slip during
 
 ### Compatibility
 
-See the dimensioned drawing to check compatibility with your pottery wheel (COMUA or another brand). If in doubt, [contact us](/en/contact/?sujet=piece).
+This is the splash pan fitted to our Louise and Rosa wheels. For a wheel from another brand, see the dimensioned drawing; if in doubt, [contact us](/en/contact/?sujet=piece).

@@ -55,7 +55,7 @@
       "title": "Une question avant de commander ?",
       "lead": "Compatibilité d'une pièce, choix entre Louise et Rosa, commande pour une école : écrivez-nous ou appelez l'atelier."
     },
-    "shipping_note": "Frais de port et délai confirmés par e-mail avant tout paiement. Règlement par virement.",
+    "shipping_note": "Livraison en France, pays frontaliers sur demande. Frais de port et délai confirmés par e-mail avant tout paiement. Règlement par virement.",
     "customization_note": "Couleur et personnalisation : nous en convenons avec vous par téléphone au moment de la commande."
   },
   "en": {
@@ -112,7 +112,7 @@
       "title": "A question before ordering?",
       "lead": "Compatibility of a part, choosing between Louise and Rosa, an order for a school: write to us or call the workshop."
     },
-    "shipping_note": "Shipping costs and lead time confirmed by email before any payment. Payment by bank transfer.",
+    "shipping_note": "Delivery in France, neighbouring countries on request. Shipping costs and lead time confirmed by email before any payment. Payment by bank transfer.",
     "customization_note": "Colour and customisation: we agree them with you by phone when you order."
   }
 }

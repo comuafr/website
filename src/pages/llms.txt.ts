@@ -51,7 +51,7 @@ ${parts.map(part => `${product(part)} (${compatibility(part.slug)})`).join('\n')
 
 ## Commander
 
-${home.steps.lead}
+${home.steps.lead} ${home.shipping_note}
 
 ${home.steps.items.map((step, index) => `${index + 1}. ${step.title} — ${step.text}`).join('\n')}
 

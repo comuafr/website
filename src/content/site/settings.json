@@ -25,8 +25,7 @@
     "github": "https://github.com/comuafr"
   },
   "orders": {
-    "formEndpoint": "https://formspree.io/f/mqeybeqe",
-    "mediator": "[À COMPLÉTER]"
+    "formEndpoint": "https://formspree.io/f/mqeybeqe"
   },
   "catalog": {
     "partsFilters": false

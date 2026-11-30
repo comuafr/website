@@ -75,6 +75,10 @@ dans l'admin. L'encadré légal sur les garanties (annexe à l'article D. 211-2 
 consommation) est dans `src/components/GuaranteeNotice.astro`, hors de l'admin : il ne doit pas être
 reformulé. Il s'affiche à la fin des CGV et du contrat.
 
+**Après une commande** : la facture, son envoi et la liste des clients se gèrent dans Qonto (devis
+puis facture) ; le site ne stocke aucune donnée de client. Livraison en France uniquement, pays
+frontaliers sur demande : le bon de commande fixe le pays à « France ».
+
 Pour établir le contrat d'un client : chaque e-mail de commande d'un tour contient un lien
 « contrat_garantie » qui ouvre la page avec le nom, l'adresse et le tour déjà remplis ; compléter
 le n° de facture et la date de livraison, puis « Imprimer ou enregistrer en PDF ». Sans commande,

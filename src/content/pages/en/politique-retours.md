@@ -5,7 +5,7 @@ description: Right of withdrawal, return conditions and refunds for products ord
 
 ## Right of withdrawal
 
-In accordance with Article L221-18 of the French Consumer Code, you have **14 days** from receipt of your order to exercise your right of withdrawal, without having to give a reason or pay a penalty.
+In accordance with Article L221-18 of the French Consumer Code, you have **14 days** from receipt of your order to exercise your right of withdrawal, without having to give a reason or pay a penalty. This right applies to all our products, including wheels made to order.
 
 ## Return conditions
 
@@ -19,12 +19,12 @@ To be accepted, the return must meet the following conditions:
 
 1. Contact us by email, stating your order reference.
 2. We confirm the return procedure and the shipping address.
-3. Ship the product at your own expense, by registered post with acknowledgement of receipt.
+3. Ship the product at your own expense: by registered post with acknowledgement of receipt for a part, by freight carrier for a wheel.
 4. The refund is made within 14 days of receipt of the returned product.
 
 ## Refund
 
-The refund is made using the same means of payment as the one used for the order. Return costs are borne by the customer.
+If the order has not yet been shipped, it is cancelled and refunded in full. If it has already been shipped, return costs are borne by the customer. The refund is made using the same means of payment as the one used for the order.
 
 ## Defective products
 

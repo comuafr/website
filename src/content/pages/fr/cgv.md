@@ -29,11 +29,11 @@ Les tours sont fabriqués sur commande. Le délai indiqué sur le site et dans l
 
 ## 7. Livraison
 
-Les pièces légères sont expédiées par colis. Les tours sont livrés par messagerie spécialisée ou retirés à l'atelier, au choix du client. Le client vérifie l'état du colis à la réception et signale toute avarie au transporteur et à COMUA dans les 48 heures.
+COMUA livre en France. Une livraison dans un pays frontalier peut être étudiée sur demande, avant la commande. Les pièces légères sont expédiées par colis. Les tours sont livrés par messagerie spécialisée ou retirés à l'atelier, au choix du client. Le client vérifie l'état du colis à la réception et signale toute avarie au transporteur et à COMUA dans les 48 heures.
 
 ## 8. Droit de rétractation
 
-Le client consommateur dispose d'un délai de 14 jours à compter de la réception pour exercer son droit de rétractation, dans les conditions décrites dans notre [politique de retours](/politique-retours/).
+Le client consommateur dispose d'un délai de 14 jours à compter de la réception pour exercer son droit de rétractation sur tous les produits, y compris les tours fabriqués sur commande, dans les conditions décrites dans notre [politique de retours](/politique-retours/). Si la commande a déjà été expédiée, les frais de retour sont à la charge du client.
 
 ## 9. Garanties
 
@@ -51,6 +51,6 @@ Les produits restent la propriété de COMUA jusqu'au paiement intégral du prix
 
 Les données collectées lors de la commande servent uniquement à son traitement et à sa livraison. Voir nos [mentions légales](/mentions-legales/).
 
-## 12. Litiges et médiation
+## 12. Litiges
 
-Les présentes conditions sont soumises au droit français. En cas de litige, le client s'adresse d'abord à COMUA pour rechercher une solution amiable. Le client consommateur peut ensuite recourir gratuitement à un médiateur de la consommation.
+Les présentes conditions sont soumises au droit français. En cas de litige, le client s'adresse d'abord à COMUA pour rechercher une solution amiable.

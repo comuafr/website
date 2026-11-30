@@ -124,10 +124,11 @@ const field = (name: string) => `commande-${name}`;
                 <input type="text" id={field('ville')} name="ville" required autocomplete="address-level2" class="field" />
               </div>
             </div>
-            <div>
-              <label class="label" for={field('pays')}>{t('form.country', locale)} *</label>
-              <input type="text" id={field('pays')} name="pays" required autocomplete="country-name" value={t('form.country_default', locale)} class="field" />
-            </div>
+            <input type="hidden" name="pays" value="France" />
+            <p class="help !mt-3">
+              {t('order.delivery_area', locale)}
+              <a class="link" href={localePath('/contact/?sujet=commande', locale)}>{t('order.delivery_abroad', locale)}</a>
+            </p>
           </div>
 
           <div>

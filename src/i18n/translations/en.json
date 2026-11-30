@@ -134,7 +134,9 @@
     "back_home": "Back to home",
     "next_steps": "What happens next",
     "mail_subject": "Order request",
-    "phone_help": "Required for a wheel: the colour and any customisation are agreed by phone."
+    "phone_help": "Required for a wheel: the colour and any customisation are agreed by phone.",
+    "delivery_area": "Delivery in France only.",
+    "delivery_abroad": "Neighbouring country: contact us before ordering"
   },
   "form": {
     "required_note": "Fields marked with * are required.",
@@ -143,9 +145,7 @@
     "phone": "Phone",
     "address": "Address",
     "postal_code": "Postcode",
-    "city": "Town / city",
-    "country": "Country",
-    "country_default": ""
+    "city": "Town / city"
   },
   "compare": {
     "eyebrow": "Comparison",
@@ -251,7 +251,6 @@
     "director": "Publication director",
     "contact": "Contact:",
     "hosting": "Hosting",
-    "mediator": "Consumer mediator",
     "guarantor": "Guarantor",
     "guarantees": "Legal guarantees",
     "manager": "Managing director"

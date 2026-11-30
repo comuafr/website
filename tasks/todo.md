@@ -51,26 +51,32 @@ Plan validé le 29/11/2026. Branche de travail : `refonte`. Les phases précéde
 - [ ] Recevoir les photos du propriétaire (atelier, usinage, montage, pièces) et les placer
 - [ ] Ajouter les moto-réducteurs, variateurs et la boutonnerie quand prix et photos sont connus
 
-## Phase 5 — Mise en ligne (en attente du retour du propriétaire sur l'aperçu local)
-- [x] Capital social : 10 000 € (donné par le propriétaire le 30/11/2026)
-- [ ] Compléter `[À COMPLÉTER]` : médiateur de la consommation (Réglages de l'admin)
-- [x] N° de TVA FR65914806468 et capital de 10 000 € confirmés par l'annuaire officiel des entreprises
-- [ ] Confirmer le greffe (« RCS Montauban », déduit du département ; l'annuaire ne l'indique pas)
-- [ ] Relecture des CGV ; décider de l'exception de rétractation pour les tours personnalisés
-- [x] Garantie 5 ans : décisions du propriétaire (30/11/2026) — France ; moto-réducteur et
-      variateur couverts ; transport à la charge du client (hors garantie légale, où la loi
-      l'interdit). Contrat de garantie commerciale en page `/garantie/`, imprimable, prérempli
-      depuis l'e-mail de commande
-- [ ] Faire relire le contrat de garantie par un juriste ou la CCI : un fabricant qui garantit
-      plus de 2 ans relève de la « garantie commerciale de durabilité » (art. L. 217-23), à honorer
-      dans les mêmes conditions que la garantie légale — la clause « transport à la charge du
-      client » est le point à vérifier
+## Phase 5 — Mise en ligne (en attente de l'accord du propriétaire pour pousser)
+
+Décisions du propriétaire (30/11/2026), toutes intégrées :
+- [x] Capital 10 000 € ; RCS Montauban ; TVA facturée (prix TTC) — n° de TVA et capital recoupés
+      avec l'annuaire officiel des entreprises
+- [x] Médiateur de la consommation : mention retirée à sa demande, il ne souhaite pas adhérer.
+      L'adhésion reste une obligation légale pour la vente aux particuliers (art. L. 612-1 du Code
+      de la consommation) : à rouvrir s'il change d'avis (champ et ligne des CGV à rétablir)
+- [x] Garantie 5 ans : France ; moto-réducteur et variateur couverts ; transport à la charge du
+      client hors garantie légale. Contrat en page `/garantie/`, prérempli depuis l'e-mail de commande
+- [x] Rétractation : 14 jours sur tous les produits, tours compris ; retour à la charge du client
+      si la commande est déjà expédiée
+- [x] Livraison : France uniquement, pays frontaliers sur demande (CGV, FAQ, fiches, bon de commande)
+- [x] Bac : le même sur Louise et Rosa. Dimensions du tour Rosa : non nécessaires
+- [x] Factures, envoi et liste des clients : dans Qonto (sa banque, plateforme agréée pour la
+      facturation électronique). Rien à construire sur le site
+
+Reste à faire :
+- [ ] Faire relire le contrat de garantie et la page Retours par un juriste ou la CCI. Deux points :
+      la « garantie commerciale de durabilité » (art. L. 217-23) pour un fabricant qui garantit plus
+      de 2 ans ; le remboursement des frais d'envoi initiaux en cas de rétractation (art. L. 221-24),
+      que les textes du site ne mettent pas à la charge du client
 - [ ] Remettre à chaque acheteur de tour son contrat de garantie, au plus tard à la livraison
-      (art. L. 217-22) : PDF établi depuis `/garantie/`
-- [ ] Factures et liste des clients : décision du propriétaire attendue (logiciel de facturation
-      recommandé ; un outil maison demanderait serveur, stockage privé et service d'e-mail, et la
-      facturation électronique devient obligatoire à l'émission le 1er septembre 2027)
-- [ ] Compatibilité du bac (aujourd'hui « à vérifier ») ; dimensions du tour Rosa
+- [ ] Recevoir les photos (atelier, usinage, montage, pièces) ; ajouter moto-réducteurs, variateurs
+      et boutonnerie quand prix et photos sont connus
+- [ ] Aller-retour réel dans l'admin (Chrome à mettre à jour sur ce poste)
 - [ ] Push de la branche → aperçu Netlify → test des redirections 301 en conditions réelles
 - [ ] `backend.branch` reste `main` ; créer le jeton GitHub de l'admin
 - [ ] Fusion sur `main` ; fermer le compte Snipcart ; resoumettre le sitemap

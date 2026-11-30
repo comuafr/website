@@ -397,7 +397,6 @@ singletons:
             label: Adresse d'envoi des formulaires (Formspree)
             hint: Les demandes de commande et les messages de contact sont envoyés ici.
             widget: string
-          - { name: mediator, label: Médiateur de la consommation, hint: Nom et site web du médiateur., widget: string }
       - name: catalog
         label: Catalogue
         widget: object

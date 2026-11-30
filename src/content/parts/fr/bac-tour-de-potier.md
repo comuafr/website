@@ -8,6 +8,9 @@ drawing: /src/assets/uploads/bac-plans.png
 availability: en-stock
 weightKg: 0.2
 type: bacs
+fits:
+  - louise
+  - rosa
 order: 3
 specs:
   - label: Matériau
@@ -22,4 +25,4 @@ Le **bac** se positionne autour de la girelle et recueille l'eau et la barbotine
 
 ### Compatibilité
 
-Consultez le plan coté pour vérifier la compatibilité avec votre tour de potier (COMUA ou autre marque). En cas de doute, [contactez-nous](/contact/?sujet=piece).
+C'est le bac monté sur nos tours Louise et Rosa. Pour un tour d'une autre marque, consultez le plan coté ; en cas de doute, [contactez-nous](/contact/?sujet=piece).

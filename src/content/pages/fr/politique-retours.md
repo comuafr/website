@@ -5,7 +5,7 @@ description: Droit de rétractation, conditions de retour et remboursement pour 
 
 ## Droit de rétractation
 
-Conformément à l'article L221-18 du Code de la consommation, vous disposez d'un délai de **14 jours** à compter de la réception de votre commande pour exercer votre droit de rétractation, sans avoir à justifier de motif ni à payer de pénalité.
+Conformément à l'article L221-18 du Code de la consommation, vous disposez d'un délai de **14 jours** à compter de la réception de votre commande pour exercer votre droit de rétractation, sans avoir à justifier de motif ni à payer de pénalité. Ce droit s'applique à tous nos produits, y compris les tours fabriqués sur commande.
 
 ## Conditions de retour
 
@@ -19,12 +19,12 @@ Pour être accepté, le retour doit remplir les conditions suivantes :
 
 1. Contactez-nous par e-mail en indiquant votre référence de commande.
 2. Nous vous confirmons la procédure de retour et l'adresse d'expédition.
-3. Expédiez le produit à vos frais, en recommandé avec accusé de réception.
+3. Expédiez le produit à vos frais : en recommandé avec accusé de réception pour une pièce, par transporteur pour un tour.
 4. Le remboursement est effectué dans un délai de 14 jours après réception du produit retourné.
 
 ## Remboursement
 
-Le remboursement est effectué par le même moyen de paiement que celui utilisé pour la commande. Les frais de retour restent à la charge du client.
+Si la commande n'a pas encore été expédiée, elle est annulée et intégralement remboursée. Si elle a déjà été expédiée, les frais de retour restent à la charge du client. Le remboursement est effectué par le même moyen de paiement que celui utilisé pour la commande.
 
 ## Produits défectueux
 

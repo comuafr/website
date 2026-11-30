@@ -27,7 +27,7 @@ export async function getStaticPaths() {
 const { locale, key, entry } = Astro.props as { locale: Locale; key: RouteKey; entry: CollectionEntry<'pages'> };
 const { title, subtitle, description, faqs } = entry.data;
 const { Content } = await render(entry);
-const { company, hosting, orders } = settings;
+const { company, hosting } = settings;
 
 // Identité légale : une seule source (Réglages de l'admin), affichée sur les mentions légales, les CGV
 // et le contrat de garantie, avec le rôle que COMUA y tient.
@@ -109,12 +109,6 @@ const faqSchema = faqs && {
     <div class="prose mt-10 max-w-3xl print:max-w-none">
       <Content />
     </div>
-
-    {key === 'cgv' && (
-      <p class="mt-6 text-[0.9375rem] text-ink-2">
-        <strong class="text-ink">{t('legal.mediator', locale)}</strong> — {orders.mediator}
-      </p>
-    )}
 
     {showGuarantees && <div class="max-w-3xl print:max-w-none"><GuaranteeNotice locale={locale} /></div>}
   </Container>
