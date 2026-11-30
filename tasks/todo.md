@@ -61,8 +61,11 @@ Décisions du propriétaire (30/11/2026), toutes intégrées :
       de la consommation) : à rouvrir s'il change d'avis (champ et ligne des CGV à rétablir)
 - [x] Garantie 5 ans : France ; moto-réducteur et variateur couverts ; transport à la charge du
       client hors garantie légale. Contrat en page `/garantie/`, prérempli depuis l'e-mail de commande
-- [x] Rétractation : 14 jours sur tous les produits, tours compris ; retour à la charge du client
-      si la commande est déjà expédiée
+- [x] Rétractation : pas de droit de rétractation sur les tours (personnalisés, art. L. 221-28, 3°),
+      annoncé sur la fiche, le bon de commande (case à cocher), les CGV, la page Retours et la FAQ ;
+      14 jours maintenus sur les pièces, retour à la charge du client. Décision revue le 30/11/2026 :
+      le propriétaire avait d'abord choisi « 14 jours sur tout », avant de mesurer qu'il rembourserait
+      aussi les frais d'expédition d'un tour
 - [x] Livraison : France uniquement, pays frontaliers sur demande (CGV, FAQ, fiches, bon de commande)
 - [x] Bac : le même sur Louise et Rosa. Dimensions du tour Rosa : non nécessaires
 - [x] Factures, envoi et liste des clients : dans Qonto (sa banque, plateforme agréée pour la
@@ -71,9 +74,10 @@ Décisions du propriétaire (30/11/2026), toutes intégrées :
 Reste à faire :
 - [ ] Faire relire le contrat de garantie et la page Retours par un juriste ou la CCI. Deux points :
       la « garantie commerciale de durabilité » (art. L. 217-23) pour un fabricant qui garantit plus
-      de 2 ans ; le remboursement des frais d'envoi initiaux en cas de rétractation (art. L. 221-24),
-      que les textes du site ne mettent pas à la charge du client
+      de 2 ans ; l'exclusion du droit de rétractation pour les tours, qui repose sur leur
+      personnalisation réelle (couleur, options) et que les tribunaux apprécient au cas par cas
 - [ ] Remettre à chaque acheteur de tour son contrat de garantie, au plus tard à la livraison
+- [ ] Rappeler l'absence de droit de rétractation sur le devis Qonto de chaque tour
 - [ ] Recevoir les photos (atelier, usinage, montage, pièces) ; ajouter moto-réducteurs, variateurs
       et boutonnerie quand prix et photos sont connus
 - [ ] Aller-retour réel dans l'admin (Chrome à mettre à jour sur ce poste)

@@ -136,7 +136,9 @@
     "mail_subject": "Order request",
     "phone_help": "Required for a wheel: the colour and any customisation are agreed by phone.",
     "delivery_area": "Delivery in France only.",
-    "delivery_abroad": "Neighbouring country: contact us before ordering"
+    "delivery_abroad": "Neighbouring country: contact us before ordering",
+    "no_withdrawal": "Made to your choices, a wheel cannot be returned: the 14-day right of withdrawal does not apply to it (Article L. 221-28 of the French Consumer Code).",
+    "no_withdrawal_ack": "I acknowledge that the wheel, made to order according to my choices, is not subject to a right of withdrawal"
   },
   "form": {
     "required_note": "Fields marked with * are required.",

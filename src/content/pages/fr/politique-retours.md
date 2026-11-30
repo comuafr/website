@@ -5,7 +5,11 @@ description: Droit de rétractation, conditions de retour et remboursement pour 
 
 ## Droit de rétractation
 
-Conformément à l'article L221-18 du Code de la consommation, vous disposez d'un délai de **14 jours** à compter de la réception de votre commande pour exercer votre droit de rétractation, sans avoir à justifier de motif ni à payer de pénalité. Ce droit s'applique à tous nos produits, y compris les tours fabriqués sur commande.
+Conformément à l'article L221-18 du Code de la consommation, vous disposez d'un délai de **14 jours** à compter de la réception de votre commande pour exercer votre droit de rétractation, sans avoir à justifier de motif ni à payer de pénalité. Ce droit s'applique aux pièces détachées et aux accessoires.
+
+## Tours de potier
+
+Les tours Louise et Rosa sont fabriqués sur commande, selon vos choix de couleur, d'options et de personnalisation. Conformément à l'article L. 221-28, 3° du Code de la consommation, ils ne peuvent pas faire l'objet d'un droit de rétractation : une fois la commande confirmée et réglée, un tour n'est ni repris ni remboursé. Il reste couvert par les garanties légales et par notre [garantie de 5 ans](/garantie/).
 
 ## Conditions de retour
 
@@ -19,7 +23,7 @@ Pour être accepté, le retour doit remplir les conditions suivantes :
 
 1. Contactez-nous par e-mail en indiquant votre référence de commande.
 2. Nous vous confirmons la procédure de retour et l'adresse d'expédition.
-3. Expédiez le produit à vos frais : en recommandé avec accusé de réception pour une pièce, par transporteur pour un tour.
+3. Expédiez le produit à vos frais, en recommandé avec accusé de réception.
 4. Le remboursement est effectué dans un délai de 14 jours après réception du produit retourné.
 
 ## Remboursement

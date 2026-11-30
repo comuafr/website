@@ -144,6 +144,11 @@ const field = (name: string) => `commande-${name}`;
             </span>
           </label>
 
+          <label data-no-withdrawal hidden class="flex items-start gap-2.5 text-[0.9375rem]">
+            <input type="checkbox" name="sans_retractation" value="oui" class="check" />
+            <span>{t('order.no_withdrawal_ack', locale)} *</span>
+          </label>
+
           <button type="submit" class="btn btn-primary btn-lg w-full">{t('order.submit', locale)}</button>
           <p class="help">{t('order.submit_note', locale)}</p>
 
@@ -278,6 +283,14 @@ const field = (name: string) => `commande-${name}`;
     form.querySelector<HTMLInputElement>('input[name="telephone"]')!.required = needsCall;
     $('[data-phone-required]').hidden = !needsCall;
     $('[data-phone-help]').hidden = !needsCall;
+
+    // Un tour personnalisé n'ouvre pas de droit de rétractation : le client le reconnaît
+    // expressément, et sa réponse figure dans l'e-mail reçu par l'atelier.
+    const acknowledgement = $('[data-no-withdrawal]');
+    const box = acknowledgement.querySelector<HTMLInputElement>('input')!;
+    acknowledgement.hidden = !needsCall;
+    box.required = needsCall;
+    box.disabled = !needsCall;
   }
 
   /**

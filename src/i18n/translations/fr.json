@@ -136,7 +136,9 @@
     "mail_subject": "Demande de commande",
     "phone_help": "Nécessaire pour un tour : la couleur et la personnalisation se règlent par téléphone.",
     "delivery_area": "Livraison en France uniquement.",
-    "delivery_abroad": "Pays frontalier : nous contacter avant de commander"
+    "delivery_abroad": "Pays frontalier : nous contacter avant de commander",
+    "no_withdrawal": "Fabriqué selon vos choix, un tour ne peut pas être repris : le droit de rétractation de 14 jours ne s'y applique pas (article L. 221-28 du Code de la consommation).",
+    "no_withdrawal_ack": "Je reconnais que le tour, fabriqué sur commande selon mes choix, ne peut pas faire l'objet d'un droit de rétractation"
   },
   "form": {
     "required_note": "Les champs marqués d'un * sont obligatoires.",

@@ -47,8 +47,14 @@ const fieldId = (name: string) => `${product.slug}-${name}`;
       )
     ))}
 
-    {/* Couleur et personnalisation d'un tour : par téléphone, pas par un champ de saisie. */}
-    {!compact && isWheel && <p class="notice" data-customization-note>{getHome(locale).customization_note}</p>}
+    {/* Couleur et personnalisation d'un tour : par téléphone, pas par un champ de saisie.
+        Un tour personnalisé n'ouvre pas de droit de rétractation : le client le lit avant de commander. */}
+    {!compact && isWheel && (
+      <div class="notice" data-customization-note>
+        <p>{getHome(locale).customization_note}</p>
+        <p class="mt-1.5 text-sm text-ink-2" data-no-withdrawal>{t('order.no_withdrawal', locale)}</p>
+      </div>
+    )}
 
     <div class:list={['flex flex-wrap items-end gap-3', !compact && 'pt-1']}>
       {!compact && (

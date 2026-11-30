@@ -67,6 +67,9 @@ catalogue est court : case « Afficher les filtres » dans Réglages → Catalog
 
 **Tours** : la couleur et la personnalisation se règlent par téléphone (note modifiable dans
 « Accueil et textes communs »). Le téléphone est donc obligatoire pour commander un tour.
+Un tour personnalisé n'ouvre pas de droit de rétractation (art. L. 221-28, 3° du Code de la
+consommation) : la fiche l'annonce avant le bouton de commande et le bon de commande le fait
+reconnaître par une case à cocher, reprise dans l'e-mail reçu par l'atelier.
 La durée de garantie (champ « Garantie (années) » du tour) s'affiche près du prix, dans la fiche
 technique et le comparatif.
 

@@ -33,7 +33,9 @@ COMUA delivers in France. Delivery to a neighbouring country can be considered o
 
 ## 8. Right of withdrawal
 
-A customer who is a consumer has a period of 14 days from receipt to exercise their right of withdrawal on all products, including wheels made to order, under the conditions described in our [return policy](/en/return-policy/). If the order has already been shipped, the return costs are borne by the customer.
+A customer who is a consumer has a period of 14 days from receipt to exercise their right of withdrawal on spare parts and accessories, under the conditions described in our [return policy](/en/return-policy/). If the order has already been shipped, the return costs are borne by the customer.
+
+The right of withdrawal does not apply to pottery wheels: each wheel is made to order according to the customer's choices (colour, options, customisation) and falls under the exception provided for in Article L. 221-28, 3° of the French Consumer Code. The customer is informed of this before placing the order.
 
 ## 9. Warranties
 

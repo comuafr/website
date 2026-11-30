@@ -15,6 +15,11 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   robots ; l'API officielle `recherche-entreprises.api.gouv.fr/search?q=…` donne les mêmes données
   (SIREN, SIRET, forme juridique, dirigeant) — mais ni le capital ni le greffe.
 - Ne jamais pousser sans accord explicite (CLAUDE.md).
+- **Présenter une décision par sa conséquence concrète, en euros.** Le 29/11/2026 j'avais posé
+  « exception de rétractation pour les tours personnalisés ? » en termes juridiques ; le propriétaire
+  a répondu « 14 jours sur tout », puis a changé d'avis le lendemain en comprenant qu'il rembourserait
+  150 € d'expédition par tour repris. Formuler d'emblée : « si un client renvoie un tour, vous
+  remboursez le tour et le port ».
 - **Dimensionner l'interface au contenu réel.** Correction du 30/11/2026 : filtres par tour, par type
   et recherche pour quatre pièces, c'était trop. Ranger par catégorie d'abord ; garder les filtres
   derrière un réglage pour le jour où le catalogue les justifie.

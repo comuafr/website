@@ -23,6 +23,8 @@ faqs:
     a: Oui, les tours sont conçus pour un usage professionnel intensif. La rotation réversible, le variateur progressif et la conception robuste les rendent adaptés aux ateliers pédagogiques. Pour une commande en quantité (école d'art, atelier associatif), contactez-nous pour un devis.
   - q: Comment se passe la livraison d'un tour de 35 ou 45 kg ?
     a: Les pièces légères (girelle, pédale, bac, rondeaux) partent en colis standard. Pour les tours Louise (35 kg) et Rosa (45 kg), le poids et l'encombrement dépassent les limites des relais — la livraison se fait par messagerie spécialisée, ou par retrait à l'atelier. Nous livrons en France ; pour un pays frontalier, contactez-nous avant de commander. Les frais de port vous sont confirmés par e-mail avant tout paiement.
+  - q: Peut-on retourner un tour ou une pièce ?
+    a: Une pièce détachée peut être retournée dans les 14 jours suivant sa réception ; les frais de retour sont à votre charge. Un tour, lui, est fabriqué sur commande selon vos choix (couleur, options) et ne peut pas être repris — le droit de rétractation ne s'y applique pas. Il est couvert par la garantie de 5 ans.
   - q: Quelle garantie offrez-vous sur les tours ?
     a: Les tours Louise et Rosa livrés en France sont garantis 5 ans, moto-réducteur et variateur compris. Cette garantie s'ajoute à la garantie légale de conformité (2 ans) et à la garantie des vices cachés ; ses conditions figurent dans le contrat de garantie commerciale, remis avec chaque tour. Les pièces détachées restent disponibles sur toute la durée de vie du tour.
   - q: Peut-on personnaliser la couleur ou les options du tour ?

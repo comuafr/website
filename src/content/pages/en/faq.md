@@ -23,6 +23,8 @@ faqs:
     a: Yes, the wheels are designed for intensive professional use. The reversible rotation, the progressive variable-speed controller and the robust design make them well suited to teaching workshops. For a quantity order (art school, community workshop), contact us for a quote.
   - q: How is a 35 kg or 45 kg wheel delivered?
     a: Light parts (wheel head, foot pedal, splash pan, batts) are sent as standard parcels. For the Louise (35 kg) and Rosa (45 kg) wheels, the weight and size exceed the limits of parcel pick-up points — delivery is by specialised freight carrier, or by collection from the workshop. We deliver in France; for a neighbouring country, contact us before ordering. The shipping costs are confirmed to you by email before any payment.
+  - q: Can a wheel or a part be returned?
+    a: A spare part can be returned within 14 days of receipt; the return costs are borne by you. A wheel, however, is made to order according to your choices (colour, options) and cannot be returned — the right of withdrawal does not apply to it. It is covered by the 5-year warranty.
   - q: What warranty do you offer on the wheels?
     a: Louise and Rosa wheels delivered in France come with a 5-year warranty, including the geared motor and the speed controller. It applies in addition to the legal guarantee of conformity (2 years) and the warranty against hidden defects; its terms are set out in the commercial warranty contract supplied with every wheel. Spare parts remain available over the whole life of the wheel.
   - q: Can the colour or the options of the wheel be customised?

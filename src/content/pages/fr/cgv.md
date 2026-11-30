@@ -33,7 +33,9 @@ COMUA livre en France. Une livraison dans un pays frontalier peut être étudié
 
 ## 8. Droit de rétractation
 
-Le client consommateur dispose d'un délai de 14 jours à compter de la réception pour exercer son droit de rétractation sur tous les produits, y compris les tours fabriqués sur commande, dans les conditions décrites dans notre [politique de retours](/politique-retours/). Si la commande a déjà été expédiée, les frais de retour sont à la charge du client.
+Le client consommateur dispose d'un délai de 14 jours à compter de la réception pour exercer son droit de rétractation sur les pièces détachées et les accessoires, dans les conditions décrites dans notre [politique de retours](/politique-retours/). Si la commande a déjà été expédiée, les frais de retour sont à la charge du client.
+
+Le droit de rétractation ne s'applique pas aux tours de potier : chaque tour est fabriqué sur commande selon les choix du client (couleur, options, personnalisation), et relève de l'exception prévue à l'article L. 221-28, 3° du Code de la consommation. Le client en est informé avant de passer commande.
 
 ## 9. Garanties
 
