@@ -105,9 +105,12 @@ Reste à faire, côté propriétaire :
 - [ ] Chrome à mettre à jour sur ce poste pour essayer l'admin
 
 Mise en ligne :
-- [ ] Push de la branche → aperçu Netlify → test des redirections 301 en conditions réelles
-- [ ] `backend.branch` reste `main` ; créer le jeton GitHub de l'admin (voir README)
-- [ ] Fusion sur `main` ; fermer le compte Snipcart ; resoumettre le sitemap
+- [x] Push de la branche et aperçu Netlify (demande de fusion n° 1) : les 192 anciennes adresses
+      testées en conditions réelles, pages, bon de commande et en-têtes vérifiés
+- [x] Premier enregistrement réel dans l'admin (prix de la girelle : 120 €), en mode dépôt local
+- [ ] Fusion sur `main`, puis contrôle du site en ligne
+- [ ] Créer le jeton GitHub de l'admin (voir README) ; `backend.branch` reste `main`
+- [ ] Fermer le compte Snipcart ; resoumettre le sitemap dans Search Console
 
 ## Bilan (29/11/2026)
 

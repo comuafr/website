@@ -2,13 +2,17 @@
 name: Girelle aluminium Ø295 mm
 seoTitle: Girelle pour tour de potier — aluminium Ø295 mm
 summary: Girelle de rechange pour tour de potier, en aluminium usiné Ø295 mm, surface plane et équilibrée. Remplacement direct sur nos tours Louise et Rosa.
-price: 109
+reference: ''
+price: 120
 images:
   - /src/assets/uploads/girelle.jpg
   - /src/assets/uploads/girelle-dessus.jpg
   - /src/assets/uploads/girelle-dessous.jpg
   - /src/assets/uploads/girelle-a-ergots.jpg
+drawing: ''
+manual: ''
 availability: en-stock
+leadTimeWeeks: null
 weightKg: 1
 type: girelles
 fits:
