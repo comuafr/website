@@ -119,6 +119,8 @@ src/pages/[...locale]/   un gabarit par page, pour le français (sans préfixe) 
 src/scripts/basket.ts    panier du bon de commande (localStorage)
 src/layouts/BaseLayout.astro   en-tête HTML, SEO, politique de sécurité (CSP)
 scripts/check-site.mjs   contrôles après build
+scripts/anciennes-adresses.txt   adresses de l'ancien site : chacune doit rester servie ou redirigée
+public/images/products/  anciennes adresses d'images, conservées pour le référencement (ne rien y ajouter)
 ```
 
 ### Ajouter…

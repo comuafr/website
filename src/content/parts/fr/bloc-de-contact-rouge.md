@@ -2,7 +2,7 @@
 name: "Bloc de contact rouge"
 seoTitle: "Bloc de contact rouge pour tour de potier"
 summary: "Bloc de contact rouge, de rechange pour la boutonnerie de nos tours Louise et Rosa. Vendu à l'unité."
-price: 5
+price: 2.5
 images:
   - /src/assets/uploads/bloc-de-contact-rouge.jpg
 availability: en-stock

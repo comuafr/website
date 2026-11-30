@@ -2,7 +2,7 @@
 name: "Bloc voyant"
 seoTitle: "Bloc voyant pour tour de potier"
 summary: "Bloc voyant lumineux, de rechange pour la boutonnerie de nos tours Louise et Rosa. Vendu à l'unité."
-price: 5
+price: 2.5
 images:
   - /src/assets/uploads/bloc-voyant.jpg
 availability: en-stock

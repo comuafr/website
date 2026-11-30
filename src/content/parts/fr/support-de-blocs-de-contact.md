@@ -2,7 +2,7 @@
 name: "Support de blocs de contact"
 seoTitle: "Support de blocs de contact pour tour de potier"
 summary: "Support sur lequel se fixent les blocs de contact, de rechange pour la boutonnerie de nos tours Louise et Rosa. Vendu à l'unité."
-price: 5
+price: 2.5
 images:
   - /src/assets/uploads/support-de-contacts.jpg
 availability: en-stock

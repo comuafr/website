@@ -2,7 +2,7 @@
 name: "Bloc de contact vert"
 seoTitle: "Bloc de contact vert pour tour de potier"
 summary: "Bloc de contact vert, de rechange pour la boutonnerie de nos tours Louise et Rosa. Vendu à l'unité."
-price: 5
+price: 2.5
 images:
   - /src/assets/uploads/bloc-de-contact-vert.jpg
 availability: en-stock

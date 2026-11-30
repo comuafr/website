@@ -67,6 +67,11 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   d'audience) pour un gain de trois champs à saisir.
 - **Tester en textContent ce qui peut être replié** (`<details>`), et normaliser les espaces
   insécables avant de comparer un texte.
+- **Avant d'héberger le document d'un tiers, lire sa page de garde.** La notice du variateur
+  réservait toute reproduction : la signaler, puis préférer un lien vers la source officielle.
+- **Une migration se vérifie adresse par adresse, images comprises.** Les pages avaient toutes leur
+  redirection, mais 19 adresses d'images auraient fini en 404. Relever tout ce que l'ancien site
+  référence, pas seulement son sitemap, et garder la liste comme contrôle permanent.
 - **Une réponse courte et ambiguë se reformule avant d'agir.** « Oui le bac est le même » ne voulait
   pas dire « le bac en pièce détachée va sur Louise et Rosa » : il a été affiché compatible à tort
   pendant plusieurs heures. Quand une réponse peut se lire de deux façons, écrire ce que j'en ai

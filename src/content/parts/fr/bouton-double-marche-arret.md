@@ -2,7 +2,7 @@
 name: "Bouton double marche/arrêt"
 seoTitle: "Bouton double marche/arrêt pour tour de potier"
 summary: "Bouton double marche/arrêt (vert et rouge), de rechange pour la boutonnerie de nos tours Louise et Rosa. Vendu à l'unité."
-price: 5
+price: 2.5
 images:
   - /src/assets/uploads/bouton-marche-arret.jpg
 availability: en-stock

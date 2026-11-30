@@ -2,7 +2,7 @@
 name: "Commutateur de sens de rotation"
 seoTitle: "Commutateur de sens de rotation pour tour de potier"
 summary: "Commutateur rotatif qui inverse le sens de rotation, de rechange pour la boutonnerie de nos tours Louise et Rosa. Vendu à l'unité."
-price: 5
+price: 2.5
 images:
   - /src/assets/uploads/commutateur-rotatif.jpg
 availability: en-stock

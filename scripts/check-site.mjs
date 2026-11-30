@@ -4,7 +4,8 @@
 //  3. chaque clé de traduction utilisée dans le code existe en français et en anglais ;
 //  4. aucun prix n'est recopié en dur dans un texte (source unique : la fiche du produit) ;
 //  5. liste des marqueurs [À COMPLÉTER] restants (avertissement, bloquant avec --strict) ;
-//  6. les catégories de pièces sont les mêmes dans le schéma, les traductions et l'admin.
+//  6. les catégories de pièces sont les mêmes dans le schéma, les traductions et l'admin ;
+//  7. chaque adresse de l'ancien site (scripts/anciennes-adresses.txt) est servie ou redirigée.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -96,7 +97,8 @@ const prices = content
   .map(path => ({ path, price: readFileSync(path, 'utf8').match(/^price:\s*([\d.]+)/m)?.[1] }))
   .filter(item => item.price && item.price.length >= 3);
 for (const { path, price } of prices) {
-  const pattern = new RegExp(`(?<![\\d.,])${price.replace(/(\d)(?=(\d{3})+$)/g, '$1[\\s\\u202f\\u00a0]?')}\\s*(€|euros?)`, 'i');
+  const escaped = price.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(`(?<![\\d.,])${escaped.replace(/(\d)(?=(\d{3})+$)/g, '$1[\\s\\u202f\\u00a0]?')}\\s*(€|euros?)`, 'i');
   for (const other of [...content, ...sources]) {
     if (other !== path && pattern.test(readFileSync(other, 'utf8'))) {
       errors.push(`Prix recopié en dur (${price} €) dans ${other.slice(root.length + 1)} — il doit venir de ${path.slice(root.length + 1)}`);
@@ -127,7 +129,35 @@ for (const locale of ['fr', 'en']) {
   if (!sameList(partTypes, labelled)) errors.push(`Catégories de pièces sans libellé (${locale}) : ${partTypes} ≠ ${labelled}`);
 }
 
-console.log(`${pages.length} pages, ${linkCount} liens internes, ${redirects.length} redirections, ${usedKeys.size} clés de traduction contrôlés.`);
+// 7. Adresses de l'ancien site : servies telles quelles, ou redirigées vers une page existante
+//    (règles appariées comme le fait Netlify : segment par segment, « :nom » et « * »).
+const withoutSlash = path => (path.length > 1 ? path.replace(/\/+$/, '') : path);
+function redirectTarget(path) {
+  const segments = withoutSlash(path).split('/').filter(Boolean);
+  for (const line of redirects) {
+    const [from, to] = line.split(/\s+/);
+    const pattern = withoutSlash(from).split('/').filter(Boolean);
+    const params = {};
+    let matches = pattern.includes('*') || pattern.length === segments.length;
+    for (let i = 0; i < pattern.length && matches; i++) {
+      if (pattern[i] === '*') { params.splat = segments.slice(i).join('/'); break; }
+      if (i >= segments.length) matches = false;
+      else if (pattern[i].startsWith(':')) params[pattern[i].slice(1)] = segments[i];
+      else if (pattern[i] !== segments[i]) matches = false;
+    }
+    if (matches) return to.replace(/:(\w+)/g, (_, name) => params[name] ?? '');
+  }
+  return null;
+}
+const legacy = readFileSync(join(root, 'scripts/anciennes-adresses.txt'), 'utf8').split('\n').map(line => line.trim()).filter(line => line && !line.startsWith('#'));
+for (const path of legacy) {
+  if (served(path)) continue;
+  const target = redirectTarget(path);
+  if (!target) errors.push(`Ancienne adresse sans contrepartie : ${path}`);
+  else if (!served(target)) errors.push(`Ancienne adresse redirigée vers une page absente : ${path} → ${target}`);
+}
+
+console.log(`${legacy.length} anciennes adresses, ${pages.length} pages, ${linkCount} liens internes, ${redirects.length} redirections, ${usedKeys.size} clés de traduction contrôlés.`);
 for (const warning of warnings) console.warn(`⚠ ${warning}`);
 for (const error of errors) console.error(`✗ ${error}`);
 if (errors.length) process.exit(1);
