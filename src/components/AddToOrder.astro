@@ -15,6 +15,9 @@ const orderPath = localePath('/commande/', locale);
 const isWheel = product.kind === 'wheel';
 const unavailable = product.availability === 'indisponible';
 const fieldId = (name: string) => `${product.slug}-${name}`;
+// Les cases à cocher sont des options gratuites ; les champs libres (diamètre…) viennent ensuite.
+const checkboxes = product.options.filter(option => orderOptions[option].type === 'checkbox');
+const textOptions = product.options.filter(option => orderOptions[option].type === 'text');
 ---
 
 {unavailable ? (
@@ -26,35 +29,35 @@ const fieldId = (name: string) => `${product.slug}-${name}`;
   </p>
 ) : (
   <form data-basket-add data-id={product.id} data-go={isWheel ? orderPath : undefined} class:list={[!compact && 'space-y-4']}>
-    {!compact && product.options.map(option => (
-      orderOptions[option].type === 'checkbox' ? (
-        <label class="flex items-start gap-2.5 text-[0.9375rem]">
-          <input type="checkbox" name={`opt:${option}`} class="check" />
-          <span>{t(`options.${option}.label`, locale)}</span>
-        </label>
-      ) : (
-        <div>
-          <label class="label" for={fieldId(option)}>{t(`options.${option}.label`, locale)}</label>
-          <input
-            type="text"
-            id={fieldId(option)}
-            name={`opt:${option}`}
-            class="field"
-            maxlength="80"
-            placeholder={t(`options.${option}.placeholder`, locale)}
-          />
+    {!compact && checkboxes.length > 0 && (
+      <fieldset>
+        <legend class="label">{t('product.free_options', locale)}</legend>
+        <div class="space-y-2">
+          {checkboxes.map(option => (
+            <label class="flex items-start gap-2.5 text-[0.9375rem]">
+              <input type="checkbox" name={`opt:${option}`} class="check" />
+              <span>{t(`options.${option}.label`, locale)}</span>
+            </label>
+          ))}
         </div>
-      )
+      </fieldset>
+    )}
+    {!compact && textOptions.map(option => (
+      <div>
+        <label class="label" for={fieldId(option)}>{t(`options.${option}.label`, locale)}</label>
+        <input
+          type="text"
+          id={fieldId(option)}
+          name={`opt:${option}`}
+          class="field"
+          maxlength="80"
+          placeholder={t(`options.${option}.placeholder`, locale)}
+        />
+      </div>
     ))}
 
-    {/* Couleur et personnalisation d'un tour : par téléphone, pas par un champ de saisie.
-        Un tour personnalisé n'ouvre pas de droit de rétractation : le client le lit avant de commander. */}
-    {!compact && isWheel && (
-      <div class="notice" data-customization-note>
-        <p>{getHome(locale).customization_note}</p>
-        <p class="mt-1.5 text-sm text-ink-2" data-no-withdrawal>{t('order.no_withdrawal', locale)}</p>
-      </div>
-    )}
+    {/* Couleur et personnalisation d'un tour : par téléphone, pas par un champ de saisie. */}
+    {!compact && isWheel && <p class="notice" data-customization-note>{getHome(locale).customization_note}</p>}
 
     <div class:list={['flex flex-wrap items-end gap-3', !compact && 'pt-1']}>
       {!compact && (

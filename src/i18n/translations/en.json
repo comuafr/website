@@ -68,19 +68,20 @@
     "warranty": "Warranty",
     "warranty_value": "{years} years",
     "warranty_badge": "{years}-year warranty (France)",
-    "warranty_terms": "View the warranty terms"
+    "warranty_terms": "View the warranty terms",
+    "free_options": "Free options"
   },
   "options": {
     "ergots": {
-      "label": "Wheel head with removable bat pins (free)",
-      "short": "Wheel head with removable bat pins"
+      "label": "Wheel head with bat pins",
+      "short": "Wheel head with bat pins"
     },
     "striage": {
-      "label": "Scoring every centimetre (free)",
-      "short": "Scoring every centimetre"
+      "label": "Scored wheel head",
+      "short": "Scored wheel head"
     },
     "percage": {
-      "label": "Drilling for removable bat pins (free)",
+      "label": "Drilling for removable bat pins",
       "short": "Drilling for removable bat pins"
     },
     "dimensions": {
@@ -137,7 +138,7 @@
     "phone_help": "Required for a wheel: the colour and any customisation are agreed by phone.",
     "delivery_area": "Delivery in France only.",
     "delivery_abroad": "Neighbouring country: contact us before ordering",
-    "no_withdrawal": "Made to your choices, a wheel cannot be returned: the 14-day right of withdrawal does not apply to it (Article L. 221-28 of the French Consumer Code).",
+    "no_withdrawal": "Wheel made to order according to your choices: no returns and no right of withdrawal (Article L. 221-28 of the French Consumer Code).",
     "no_withdrawal_ack": "I acknowledge that the wheel, made to order according to my choices, is not subject to a right of withdrawal"
   },
   "form": {

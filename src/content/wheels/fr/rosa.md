@@ -11,6 +11,7 @@ leadTimeWeeks: 4
 warrantyYears: 5
 weightKg: 45
 options:
+  - striage
   - ergots
 order: 2
 specs:
@@ -19,7 +20,7 @@ specs:
   - label: Variateur
     value: 0–290 tr/min, rotation réversible
   - label: Girelle
-    value: Ø295 mm aluminium (Fonderie de Roanne, France), striée au centimètre
+    value: Ø295 mm aluminium (Fonderie de Roanne, France) ; striée ou à ergots en option gratuite
   - label: Axe
     value: Inox 25 mm, palier bronze fretté
   - label: Alimentation
@@ -41,7 +42,7 @@ specs:
 Rosa reprend l'ensemble des caractéristiques du [tour Louise](/tours-de-potier/louise/) :
 
 - **Moteur-réducteur** 550 W (IMO Jeambrun) piloté par un variateur de 0 à 290 tr/min, avec inverseur de sens de rotation.
-- **Girelle** Ø295 mm en aluminium, coulée par la [Fonderie de Roanne](https://roanne-fonderie.fr/), striée au centimètre.
+- **Girelle** Ø295 mm en aluminium, coulée par la [Fonderie de Roanne](https://roanne-fonderie.fr/) ; striée au centimètre ou à ergots en option gratuite.
 - **Axe** inox 25 mm usiné dans notre atelier.
 - **Bac et girelle démontables** : vis de 8 mm, clé de 13 fournie.
 
@@ -58,5 +59,6 @@ Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. La coule
 ### Options
 
 - Couleur personnalisée (gratuit)
-- Girelle à ergots amovibles (gratuit)
+- Girelle striée (gratuit)
+- Girelle à ergots (gratuit)
 - Rondeaux bois aux dimensions souhaitées (sur demande)

@@ -132,6 +132,13 @@ const structuredData = {
         <Content />
       </section>
     </div>
+
+    {isWheel && (
+      <p class="mt-12 text-sm text-ink-2" data-no-withdrawal>
+        {t('order.no_withdrawal', locale)}
+        <a href={localePath('/politique-retours/', locale)} class="link">{t('footer.returns', locale)}</a>
+      </p>
+    )}
   </Container>
 
   <slot />

@@ -11,6 +11,7 @@ leadTimeWeeks: 4
 warrantyYears: 5
 weightKg: 35
 options:
+  - striage
   - ergots
 plansUrl: https://github.com/comuafr/Louise
 order: 1
@@ -20,7 +21,7 @@ specs:
   - label: Variateur
     value: 0–290 tr/min, rotation réversible
   - label: Girelle
-    value: Ø295 mm aluminium (Fonderie de Roanne, France), striée au centimètre
+    value: Ø295 mm aluminium (Fonderie de Roanne, France) ; striée ou à ergots en option gratuite
   - label: Axe
     value: Inox 25 mm, palier bronze fretté
   - label: Alimentation
@@ -44,7 +45,7 @@ specs:
 ### Conçu pour durer
 
 - **Moteur-réducteur** 550 W (IMO Jeambrun) piloté par un variateur de 0 à 290 tr/min, avec inverseur de sens de rotation.
-- **Girelle** Ø295 mm en aluminium, coulée par la [Fonderie de Roanne](https://roanne-fonderie.fr/), striée au centimètre.
+- **Girelle** Ø295 mm en aluminium, coulée par la [Fonderie de Roanne](https://roanne-fonderie.fr/) ; striée au centimètre ou à ergots en option gratuite.
 - **Axe** inox 25 mm usiné dans notre atelier, monté sur un palier en bague de bronze fretté.
 - **Bac et girelle démontables** : vis de 8 mm, clé de 13 fournie.
 - **Hauteur réglable** grâce à quatre pieds.
@@ -56,5 +57,6 @@ Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. La coule
 ### Options
 
 - Couleur personnalisée (gratuit)
-- Girelle à ergots amovibles (gratuit)
+- Girelle striée (gratuit)
+- Girelle à ergots (gratuit)
 - Rondeaux bois aux dimensions souhaitées (sur demande)

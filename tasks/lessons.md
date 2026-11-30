@@ -20,6 +20,12 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   a répondu « 14 jours sur tout », puis a changé d'avis le lendemain en comprenant qu'il rembourserait
   150 € d'expédition par tour repris. Formuler d'emblée : « si un client renvoie un tour, vous
   remboursez le tour et le port ».
+- **Une mention légale s'écrit sobrement, loin du bouton d'achat.** Correction du 30/11/2026 :
+  l'encadré « pas de rétractation » placé au-dessus de « Commander ce tour » « fait peur ». La preuve
+  de l'information est la case du bon de commande ; sur la fiche, une ligne discrète en bas suffit.
+- **Une option ne doit pas laisser croire que la pièce elle-même est facultative.** Une case seule
+  « Girelle à ergots (gratuit) » se lisait comme « girelle en option » alors qu'elle est toujours
+  livrée : regrouper les variantes sous un titre « Options gratuites ».
 - **Dimensionner l'interface au contenu réel.** Correction du 30/11/2026 : filtres par tour, par type
   et recherche pour quatre pièces, c'était trop. Ranger par catégorie d'abord ; garder les filtres
   derrière un réglage pour le jour où le catalogue les justifie.

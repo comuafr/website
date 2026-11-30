@@ -111,13 +111,13 @@ collections:
       - &options
         name: options
         label: Options proposées à la commande
-        hint: Le client pourra les choisir sur la fiche produit. La couleur et la personnalisation d'un tour se règlent par téléphone.
+        hint: Affichées sur la fiche produit sous « Options gratuites ». La couleur et la personnalisation d'un tour se règlent par téléphone.
         widget: select
         multiple: true
         required: false
         options:
-          - { label: Girelle à ergots amovibles, value: ergots }
-          - { label: Striage au centimètre, value: striage }
+          - { label: Girelle striée, value: striage }
+          - { label: Girelle à ergots, value: ergots }
           - { label: Perçage pour ergots amovibles, value: percage }
           - { label: Diamètre au choix (texte libre), value: dimensions }
       - name: warrantyYears

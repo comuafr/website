@@ -68,19 +68,20 @@
     "warranty": "Garantie",
     "warranty_value": "{years} ans",
     "warranty_badge": "Garantie {years} ans",
-    "warranty_terms": "Voir les conditions de la garantie"
+    "warranty_terms": "Voir les conditions de la garantie",
+    "free_options": "Options gratuites"
   },
   "options": {
     "ergots": {
-      "label": "Girelle à ergots amovibles (gratuit)",
-      "short": "Girelle à ergots amovibles"
+      "label": "Girelle à ergots",
+      "short": "Girelle à ergots"
     },
     "striage": {
-      "label": "Striage au centimètre (gratuit)",
-      "short": "Striage au centimètre"
+      "label": "Girelle striée",
+      "short": "Girelle striée"
     },
     "percage": {
-      "label": "Perçage pour ergots amovibles (gratuit)",
+      "label": "Perçage pour ergots amovibles",
       "short": "Perçage pour ergots amovibles"
     },
     "dimensions": {
@@ -137,7 +138,7 @@
     "phone_help": "Nécessaire pour un tour : la couleur et la personnalisation se règlent par téléphone.",
     "delivery_area": "Livraison en France uniquement.",
     "delivery_abroad": "Pays frontalier : nous contacter avant de commander",
-    "no_withdrawal": "Fabriqué selon vos choix, un tour ne peut pas être repris : le droit de rétractation de 14 jours ne s'y applique pas (article L. 221-28 du Code de la consommation).",
+    "no_withdrawal": "Tour fabriqué sur commande selon vos choix : pas de reprise ni de droit de rétractation (article L. 221-28 du Code de la consommation).",
     "no_withdrawal_ack": "Je reconnais que le tour, fabriqué sur commande selon mes choix, ne peut pas faire l'objet d'un droit de rétractation"
   },
   "form": {

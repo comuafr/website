@@ -62,7 +62,8 @@ Décisions du propriétaire (30/11/2026), toutes intégrées :
 - [x] Garantie 5 ans : France ; moto-réducteur et variateur couverts ; transport à la charge du
       client hors garantie légale. Contrat en page `/garantie/`, prérempli depuis l'e-mail de commande
 - [x] Rétractation : pas de droit de rétractation sur les tours (personnalisés, art. L. 221-28, 3°),
-      annoncé sur la fiche, le bon de commande (case à cocher), les CGV, la page Retours et la FAQ ;
+      annoncé en bas de la fiche (ligne discrète), sur le bon de commande (case à cocher), dans les
+      CGV, la page Retours et la FAQ ;
       14 jours maintenus sur les pièces, retour à la charge du client. Décision revue le 30/11/2026 :
       le propriétaire avait d'abord choisi « 14 jours sur tout », avant de mesurer qu'il rembourserait
       aussi les frais d'expédition d'un tour
