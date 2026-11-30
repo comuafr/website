@@ -28,6 +28,8 @@ const section = isWheel
 const url = `${siteUrl}${product.path}`;
 const [mainImage] = product.images;
 const warrantyYears = product.kind === 'wheel' ? product.warrantyYears : undefined;
+// Une petite pièce peut n'avoir aucune caractéristique : pas de fiche technique vide.
+const rows = specRows(product, locale);
 
 // Valeurs de la liste que Google accepte : « fabriqué sur commande » y correspond à BackOrder.
 const schemaAvailability = {
@@ -134,9 +136,13 @@ const structuredData = {
     </div>
 
     <div class="mt-14 grid gap-12 border-t border-rule pt-12 lg:mt-20 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:pt-16">
-      <section aria-labelledby="fiche-technique">
-        <h2 id="fiche-technique" class="eyebrow mb-4">{t('product.specs', locale)}</h2>
-        <SpecTable rows={specRows(product, locale)} />
+      <section aria-labelledby={rows.length ? 'fiche-technique' : undefined}>
+        {rows.length > 0 && (
+          <Fragment>
+            <h2 id="fiche-technique" class="eyebrow mb-4">{t('product.specs', locale)}</h2>
+            <SpecTable rows={rows} />
+          </Fragment>
+        )}
         {product.drawing && (
           <Photo image={product.drawing} alt={`${t('product.drawing', locale)} — ${product.name}`} ratio="natural" width={520} caption={t('product.drawing', locale)} class="mt-8 [&_.frame]:bg-white" />
         )}

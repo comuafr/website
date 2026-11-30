@@ -75,7 +75,7 @@
       "short": "Splash pan",
       "values": {
         "acier": "Steel",
-        "plastique": "Plastic (RK3D type)"
+        "plastique": "Plastic (RK3E type)"
       }
     },
     "ergots": {
@@ -187,11 +187,11 @@
     "pro_cta": "Ask for a quote"
   },
   "parts": {
-    "meta_title": "Pottery wheel spare parts — wheel head, foot pedal, splash pan, batt — COMUA",
-    "meta_description": "Spare parts and accessories for pottery wheels: wheel heads, foot pedals, splash pans, batts. For COMUA wheels and most wheels on the market. Sold individually.",
+    "meta_title": "Pottery wheel spare parts — wheel head, foot pedal, motor, speed controller — COMUA",
+    "meta_description": "Spare parts for pottery wheels: wheel heads, foot pedals, batts, geared motors, speed controllers, buttons. For COMUA wheels and most wheels on the market. Sold individually.",
     "eyebrow": "Sold individually",
     "title": "Pottery wheel spare parts",
-    "lead": "Replacement parts to repair or maintain a pottery wheel: wheel heads, foot pedals, splash pans and batts, sold individually. For COMUA wheels and most wheels on the market; each part's page lists the compatible wheels."
+    "lead": "Replacement parts to repair or maintain a pottery wheel: wheel heads, foot pedals, batts, geared motors, speed controllers and buttons, sold individually. Each part's page lists the compatible wheels."
   },
   "finder": {
     "search_label": "Search for a part",

@@ -60,10 +60,11 @@ Décisions du propriétaire (30/11/2026), toutes intégrées :
       client hors garantie légale. Contrat en page `/garantie/` (`#remplir` pour le compléter)
 - [x] Rétractation : pas sur les tours (personnalisés, art. L. 221-28, 3°), 14 jours sur les pièces
 - [x] Livraison : France uniquement, pays frontaliers sur demande
-- [x] Bac : le même sur Louise et Rosa
+- [x] Bac vendu en pièce détachée : bac de dépannage, non compatible avec Louise et Rosa
+      (j'avais mal compris « le bac est le même » : corrigé le 30/11/2026)
 - [x] Factures, envoi et liste des clients : dans Qonto. Rien à construire sur le site
 - [x] Options gratuites de girelle (striée, à ergots) ; mention de reprise en bas de fiche
-- [x] Bac en acier ou en plastique (type RK3D), à choisir à l'achat d'un tour : choix obligatoire
+- [x] Bac en acier ou en plastique (type RK3E), à choisir à l'achat d'un tour : choix obligatoire
       sur la fiche, repris sur le bon de commande et dans la fiche technique
 
 Audits du 30/11/2026 (deux agents en lecture seule, constats revérifiés avant correction) :
@@ -88,9 +89,10 @@ Reste à faire, côté propriétaire :
       rétractation sur le devis
 - [x] Photos reçues (44) : 20 sur la page L'atelier (légendes FR/EN), 3 sur la girelle, 3 sur la
       pédale, 1 sur chaque tour ; la bande de l'accueil reprend la première de chaque rubrique
-- [ ] Nouvelles pièces : 9 photos sont prêtes dans la médiathèque (moto-réducteur, variateur,
-      boutonnerie) ; il manque le nom et le prix de chacune pour créer les fiches
-- [ ] Moto-réducteur : confirmer marque et origine pour sa fiche et pour les textes du site
+- [x] Nouvelles pièces en ligne (prix du propriétaire) : moto-réducteur 550 W, variateur IMO SD1,
+      six pièces de boutonnerie à l'unité
+- [x] Moto-réducteur : présenté partout comme un composant d'importation, certification CE
+      industrielle (BER-MAR), fourni par IMO Jeambrun
 - [ ] Faits à fournir pour les fiches : capacité de centrage, niveau sonore, dimensions du rondeau
 - [ ] Avant la bascule : export Search Console (pages et requêtes), fiche Google de l'atelier,
       déclaration du site dans Bing Webmaster Tools

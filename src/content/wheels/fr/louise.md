@@ -21,13 +21,13 @@ plansUrl: https://github.com/comuafr/Louise
 order: 1
 specs:
   - label: Moteur
-    value: 550 W à 1450 tr/min (IMO Jeambrun, France)
+    value: 550 W à 1450 tr/min — importé, certification CE industrielle (BER-MAR), fourni par IMO Jeambrun
   - label: Variateur
     value: 0–290 tr/min, rotation réversible
   - label: Girelle
     value: Ø295 mm aluminium (Fonderie de Roanne, France) ; striée ou à ergots en option gratuite
   - label: Bac
-    value: Acier ou plastique (type RK3D), au choix à la commande
+    value: Acier ou plastique (type RK3E), au choix à la commande
   - label: Axe
     value: Inox 25 mm, palier bronze fretté
   - label: Alimentation
@@ -50,7 +50,7 @@ specs:
 
 ### Conçu pour durer
 
-- **Moteur-réducteur** 550 W (IMO Jeambrun) piloté par un variateur de 0 à 290 tr/min, avec inverseur de sens de rotation.
+- **Moteur-réducteur** 550 W d'importation, certifié CE industrielle (BER-MAR, fourni par IMO Jeambrun), piloté par un variateur de 0 à 290 tr/min, avec inverseur de sens de rotation.
 - **Girelle** Ø295 mm en aluminium, coulée par la [Fonderie de Roanne](https://roanne-fonderie.fr/) ; striée au centimètre ou à ergots en option gratuite.
 - **Axe** inox 25 mm usiné dans notre atelier, monté sur un palier en bague de bronze fretté.
 - **Bac et girelle démontables** : vis de 8 mm, clé de 13 fournie.
@@ -62,7 +62,7 @@ Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. La coule
 
 ### Options
 
-- Bac en acier ou en plastique (type RK3D), au choix
+- Bac en acier ou en plastique (type RK3E), au choix
 - Couleur personnalisée (gratuit)
 - Girelle striée (gratuit)
 - Girelle à ergots (gratuit)

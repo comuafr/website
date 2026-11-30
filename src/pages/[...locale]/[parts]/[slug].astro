@@ -25,7 +25,7 @@ const fitted = wheels.filter(wheel => part.fits.includes(wheel.slug));
     <CompatBadges locale={locale} part={part} wheels={wheels} brands />
   </div>
 
-  <div slot="after-specs" class="mt-8 space-y-2 text-[0.9375rem]">
+  <div slot="after-specs" class="space-y-2 text-[0.9375rem] [&:not(:first-child)]:mt-8">
     {fitted.map(wheel => (
       <p><a href={wheel.path} class="link">{t('product.see_wheel', locale, { name: wheel.name })}</a></p>
     ))}

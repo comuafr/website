@@ -97,8 +97,8 @@
     {
       "title": "Le montage et le contrôle",
       "title_en": "Assembly and inspection",
-      "text": "Chaque tour est assemblé autour d'un moto-réducteur 550 W IMO Jeambrun, fabricant français, puis testé sur nos bancs avant expédition.",
-      "text_en": "Every wheel is assembled around a 550 W geared motor from IMO Jeambrun, a French manufacturer, then tested on our benches before dispatch.",
+      "text": "Chaque tour est assemblé autour d'un moto-réducteur 550 W d'importation, certifié CE industrielle, puis testé sur nos bancs avant expédition.",
+      "text_en": "Every wheel is assembled around an imported 550 W geared motor with industrial CE certification, then tested on our benches before dispatch.",
       "photos": [
         {
           "image": "/src/assets/uploads/montage-moteur-et-variateur.jpg",

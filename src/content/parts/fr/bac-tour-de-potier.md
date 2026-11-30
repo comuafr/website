@@ -1,7 +1,7 @@
 ---
 name: Bac de récupération Ø398 mm
 seoTitle: Bac pour tour de potier Ø398 mm
-summary: Bac de rechange pour tour de potier, en plastique injecté. Recueille l'eau et la barbotine pendant le tournage. Vendu à l'unité.
+summary: Bac de dépannage en plastique injecté pour tour de potier. Recueille l'eau et la barbotine pendant le tournage. Ne se monte pas sur nos tours Louise et Rosa.
 price: 50
 images:
   - /src/assets/uploads/bac.png
@@ -9,9 +9,6 @@ drawing: /src/assets/uploads/bac-plans.png
 availability: en-stock
 weightKg: 0.2
 type: bacs
-fits:
-  - louise
-  - rosa
 order: 3
 specs:
   - label: Matériau
@@ -26,4 +23,4 @@ Le **bac** se positionne autour de la girelle et recueille l'eau et la barbotine
 
 ### Compatibilité
 
-C'est le bac monté sur nos tours Louise et Rosa. Pour un tour d'une autre marque, consultez le plan coté ; en cas de doute, [contactez-nous](/contact/?sujet=piece).
+C'est un bac de dépannage : il ne se monte pas sur nos tours Louise et Rosa, dont le bac est en acier ou en plastique type RK3E. Pour un autre tour, vérifiez les cotes sur le plan ; en cas de doute, [contactez-nous](/contact/?sujet=piece).

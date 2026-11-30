@@ -5,13 +5,13 @@ tagline: The powerful, quiet and fully repairable workshop wheel.
 summary: "Louise professional electric pottery wheel: 550 W motor, Ø295 mm wheel head, reversible rotation. Quiet, dismountable, repairable. Made in France."
 specs:
   - label: Motor
-    value: 550 W at 1450 rpm (IMO Jeambrun, France)
+    value: 550 W at 1450 rpm — imported, industrial CE certification (BER-MAR), supplied by IMO Jeambrun
   - label: Variable-speed controller
     value: 0–290 rpm, reversible rotation
   - label: Wheel head
     value: Ø295 mm aluminium (Fonderie de Roanne, France); scored or with bat pins as a free option
   - label: Splash pan
-    value: Steel or plastic (RK3D type), chosen when ordering
+    value: Steel or plastic (RK3E type), chosen when ordering
   - label: Spindle
     value: Stainless steel 25 mm, shrink-fitted bronze bearing
   - label: Power supply
@@ -34,7 +34,7 @@ specs:
 
 ### Built to last
 
-- **Geared motor** 550 W (IMO Jeambrun) driven by a variable-speed controller from 0 to 290 rpm, with a rotation direction switch.
+- **Geared motor** 550 W, imported with industrial CE certification (BER-MAR, supplied by IMO Jeambrun), driven by a variable-speed controller from 0 to 290 rpm, with a rotation direction switch.
 - **Wheel head** Ø295 mm in aluminium, cast by [Fonderie de Roanne](https://roanne-fonderie.fr/); scored at centimetre intervals or with bat pins as a free option.
 - **Spindle** stainless steel 25 mm, machined in our workshop, mounted on a shrink-fitted bronze bush bearing.
 - **Removable splash pan and wheel head**: 8 mm bolts, 13 mm spanner supplied.
@@ -46,7 +46,7 @@ Each wheel is made to order in our Aucamville workshop. The colour and any custo
 
 ### Options
 
-- Steel or plastic (RK3D type) splash pan, your choice
+- Steel or plastic (RK3E type) splash pan, your choice
 - Custom colour (free)
 - Scored wheel head (free)
 - Wheel head with bat pins (free)

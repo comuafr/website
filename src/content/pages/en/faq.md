@@ -6,11 +6,11 @@ faqs:
   - q: How do I order and pay?
     a: Put your order together on the site (wheel, options, parts) and send it. We reply by email with the shipping costs and the lead time. Payment is then made by bank transfer — no payment is requested on the site.
   - q: Are your pottery wheels really made in France?
-    a: Yes. Louise and Rosa are assembled in our workshop in Aucamville (Tarn-et-Garonne). The 550 W motor is supplied by IMO Jeambrun (France), the Ø295 mm aluminium wheel head is cast by Fonderie de Roanne (France), and the metal structure is machined and welded on site. A few standard components (variable-speed controller, bearings) are off-the-shelf parts from European suppliers.
+    a: Yes. Louise and Rosa are assembled in our workshop in Aucamville (Tarn-et-Garonne). The 550 W geared motor is an imported component with industrial CE certification (BER-MAR), supplied by IMO Jeambrun; the Ø295 mm aluminium wheel head is cast by Fonderie de Roanne (France), and the metal structure is machined and welded on site. A few standard components (variable-speed controller, bearings) are off-the-shelf parts from European suppliers.
   - q: What is the lead time for a Louise or Rosa wheel?
     a: About 4 weeks from payment, which starts manufacture. Every wheel is made to order — we hold no idle stock, which also allows customisation (colour, wheel head options).
   - q: What is the difference between Louise and Rosa?
-    a: Rosa is a Louise wheel fitted with an integrated seat (welded steel frame, varnished wooden seat) for long throwing sessions. The mechanics are identical — same 550 W IMO Jeambrun motor, same Ø295 mm wheel head, same 0–290 rpm variable-speed controller, same stainless-steel spindle. The detailed comparison and the prices can be found on the Pottery wheels page.
+    a: Rosa is a Louise wheel fitted with an integrated seat (welded steel frame, varnished wooden seat) for long throwing sessions. The mechanics are identical — same 550 W geared motor, same Ø295 mm wheel head, same 0–290 rpm variable-speed controller, same stainless-steel spindle. The detailed comparison and the prices can be found on the Pottery wheels page.
   - q: Are the wheels repairable? Do you sell spare parts?
     a: Yes, it is a design choice. The wheels are fully dismountable (standard metric fasteners, 13 mm spanner supplied), the critical components (motor, variable-speed controller, bearings) are off-the-shelf and replaceable, and we sell the parts individually in the Spare parts section.
   - q: Are your parts compatible with wheels from other brands?
@@ -34,7 +34,7 @@ faqs:
   - q: Do you deliver outside France?
     a: We deliver in France. For a neighbouring country, contact us before ordering — delivery is considered on request. The 5-year commercial warranty applies to wheels delivered in France.
   - q: Do you sell replacement motors, speed controllers or buttons?
-    a: Yes, on request. Geared motors, speed controllers, buttons and switches, spindles and bearings, and fasteners are not yet listed online — write to us with your wheel's details and we will get back to you.
+    a: Yes. The geared motor, the speed controller and the buttons of our wheels are for sale in the Spare parts section. Spindles, bearings and fasteners are not yet listed online — write to us with your wheel's details and we will get back to you.
 ---
 
 To go further: [compare Louise and Rosa](/en/pottery-wheels/#comparatif), [spare parts](/en/spare-parts/), [warranty contract](/en/warranty/), [returns and refunds](/en/return-policy/).

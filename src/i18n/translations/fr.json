@@ -75,7 +75,7 @@
       "short": "Bac",
       "values": {
         "acier": "Acier",
-        "plastique": "Plastique (type RK3D)"
+        "plastique": "Plastique (type RK3E)"
       }
     },
     "ergots": {
@@ -187,11 +187,11 @@
     "pro_cta": "Demander un devis"
   },
   "parts": {
-    "meta_title": "Pièces détachées pour tour de potier — girelle, pédale, bac, rondeau — COMUA",
-    "meta_description": "Pièces détachées et accessoires pour tours de potier : girelles, pédales, bacs de récupération, rondeaux. Pour les tours COMUA et la plupart des tours du marché. Vendues à l'unité.",
+    "meta_title": "Pièces détachées pour tour de potier — girelle, pédale, moteur, variateur — COMUA",
+    "meta_description": "Pièces détachées pour tours de potier : girelles, pédales, rondeaux, moto-réducteurs, variateurs, boutonnerie. Pour les tours COMUA et la plupart des tours du marché. Vendues à l'unité.",
     "eyebrow": "Vendues à l'unité",
     "title": "Pièces détachées pour tour de potier",
-    "lead": "Pièces de rechange pour réparer ou entretenir un tour de potier : girelles, pédales, bacs et rondeaux, vendus à l'unité. Pour les tours COMUA et la plupart des tours du marché ; chaque fiche indique les tours compatibles."
+    "lead": "Pièces de rechange pour réparer ou entretenir un tour de potier : girelles, pédales, rondeaux, moto-réducteurs, variateurs et boutonnerie, vendus à l'unité. Chaque fiche indique les tours compatibles."
   },
   "finder": {
     "search_label": "Rechercher une pièce",

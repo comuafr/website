@@ -6,11 +6,11 @@ faqs:
   - q: Comment commander et payer ?
     a: Composez votre commande sur le site (tour, options, pièces) et envoyez-la. Nous vous répondons par e-mail avec les frais de port et le délai. Le paiement se fait ensuite par virement bancaire — aucun paiement n'est demandé sur le site.
   - q: Vos tours de potier sont-ils vraiment fabriqués en France ?
-    a: Oui. Louise et Rosa sont assemblés dans notre atelier à Aucamville (Tarn-et-Garonne). Le moteur 550 W est fourni par IMO Jeambrun (France), la girelle Ø295 mm en aluminium est coulée par la Fonderie de Roanne (France), la structure métallique est usinée et soudée sur place. Quelques composants standards (variateur, paliers) sont du commerce européen.
+    a: Oui. Louise et Rosa sont assemblés dans notre atelier à Aucamville (Tarn-et-Garonne). Le moto-réducteur 550 W est un composant d'importation, certifié CE industrielle (BER-MAR) et fourni par IMO Jeambrun ; la girelle Ø295 mm en aluminium est coulée par la Fonderie de Roanne (France) ; la structure métallique est usinée et soudée sur place. Quelques composants standards (variateur, paliers) sont du commerce européen.
   - q: Quel est le délai de fabrication d'un tour Louise ou Rosa ?
     a: Environ 4 semaines à compter du règlement, qui lance la fabrication. Chaque tour est fabriqué à la demande — nous ne tenons pas de stock dormant, ce qui permet aussi la personnalisation (couleur, options de girelle).
   - q: Quelle est la différence entre Louise et Rosa ?
-    a: Rosa est un tour Louise équipé d'un siège intégré (structure acier mécano-soudé, assise bois verni) pour les longues séances de tournage. La mécanique est identique — même moteur 550 W IMO Jeambrun, même girelle Ø295 mm, même variateur 0–290 tr/min, même axe inox. Le comparatif détaillé et les prix se trouvent sur la page Tours de potier.
+    a: Rosa est un tour Louise équipé d'un siège intégré (structure acier mécano-soudé, assise bois verni) pour les longues séances de tournage. La mécanique est identique — même moto-réducteur 550 W, même girelle Ø295 mm, même variateur 0–290 tr/min, même axe inox. Le comparatif détaillé et les prix se trouvent sur la page Tours de potier.
   - q: Les tours sont-ils réparables ? Vendez-vous des pièces détachées ?
     a: Oui, c'est un choix de conception. Les tours sont entièrement démontables (visserie métrique standard, clé de 13 fournie), les composants critiques (moteur, variateur, paliers) sont du commerce et remplaçables, et nous vendons les pièces à l'unité dans la rubrique Pièces détachées.
   - q: Vos pièces sont-elles compatibles avec les tours d'autres marques ?
@@ -34,7 +34,7 @@ faqs:
   - q: Livrez-vous hors de France ?
     a: Nous livrons en France. Pour un pays frontalier, contactez-nous avant de commander — la livraison s'étudie sur demande. La garantie commerciale de 5 ans s'applique aux tours livrés en France.
   - q: Vendez-vous des moteurs, variateurs ou boutons de rechange ?
-    a: Oui, sur demande. Moto-réducteurs, variateurs, boutonnerie, axes et paliers, visserie ne sont pas encore en ligne — écrivez-nous en précisant votre tour, nous vous répondons.
+    a: Oui. Le moto-réducteur, le variateur et la boutonnerie de nos tours sont en vente dans la rubrique Pièces détachées. Axes, paliers et visserie ne sont pas encore en ligne — écrivez-nous en précisant votre tour, nous vous répondons.
 ---
 
 Pour aller plus loin : [comparer Louise et Rosa](/tours-de-potier/#comparatif), [pièces détachées](/pieces-detachees/), [contrat de garantie](/garantie/), [retours et remboursements](/politique-retours/).

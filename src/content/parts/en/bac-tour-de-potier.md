@@ -1,7 +1,7 @@
 ---
 name: Splash pan Ø398 mm
 seoTitle: Pottery wheel splash pan Ø398 mm
-summary: Replacement splash pan for pottery wheels, in injection-moulded plastic. Collects water and slip during throwing. Sold individually.
+summary: Stopgap splash pan in injection-moulded plastic for pottery wheels. Collects water and slip during throwing. Does not fit our Louise and Rosa wheels.
 specs:
   - label: Material
     value: Injection-moulded plastic
@@ -15,4 +15,4 @@ The **splash pan** sits around the wheel head and collects water and slip during
 
 ### Compatibility
 
-This is the splash pan fitted to our Louise and Rosa wheels. For a wheel from another brand, see the dimensioned drawing; if in doubt, [contact us](/en/contact/?sujet=piece).
+This is a stopgap splash pan: it does not fit our Louise and Rosa wheels, whose splash pan is steel or RK3E-type plastic. For another wheel, check the dimensions on the drawing; if in doubt, [contact us](/en/contact/?sujet=piece).

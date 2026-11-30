@@ -67,6 +67,13 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   d'audience) pour un gain de trois champs à saisir.
 - **Tester en textContent ce qui peut être replié** (`<details>`), et normaliser les espaces
   insécables avant de comparer un texte.
+- **Une réponse courte et ambiguë se reformule avant d'agir.** « Oui le bac est le même » ne voulait
+  pas dire « le bac en pièce détachée va sur Louise et Rosa » : il a été affiché compatible à tort
+  pendant plusieurs heures. Quand une réponse peut se lire de deux façons, écrire ce que j'en ai
+  compris en tête du compte rendu, pas dans une liste.
+- **L'origine d'un composant ne se recopie pas d'un ancien texte.** Le site disait le moteur
+  « fabricant français » ; la plaque photographiée disait autre chose. Toute mention d'origine
+  (France, local, marque) se vérifie auprès du propriétaire.
 - **Une légende décrit ce qu'on voit, pas ce qu'on suppose.** Correction du 30/11/2026 : j'avais
   légendé « Axe usiné » une pièce faite pour une autre application, et « Contrôle d'une girelle »
   le banc de métrologie. Quand l'usage d'une pièce ou d'un poste n'est pas lisible sur l'image,
