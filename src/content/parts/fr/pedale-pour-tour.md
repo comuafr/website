@@ -5,6 +5,9 @@ summary: Pédale de rechange pour tour de potier. Potentiomètre 0–10 V, contr
 price: 79
 images:
   - /src/assets/uploads/pedale.jpg
+  - /src/assets/uploads/pedale-avec-cable.jpg
+  - /src/assets/uploads/pedale-connecteur.jpg
+  - /src/assets/uploads/pedale-interieur.jpg
 availability: en-stock
 weightKg: 0.5
 type: pedales

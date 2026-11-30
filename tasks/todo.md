@@ -78,11 +78,17 @@ Audits du 30/11/2026 (deux agents en lecture seule, constats revérifiés avant 
 - [ ] Migration vers Astro 7 (avis de sécurité restants, sans effet sur un site statique)
 
 Reste à faire, côté propriétaire :
-- [ ] Décider du sort de `tasks/` et de la visibilité du dépôt avant tout push
+- [x] Dépôt public et `tasks/` suivis tels quels (décision du propriétaire, 30/11/2026)
+- [x] Titre de l'accueil : « Fabriqué en France, avec des composants aussi locaux que possible »
+- [x] Admin sur un sous-domaine : non retenu
 - [ ] Relecture juridique : contrat de garantie, page Retours, CGV
 - [ ] Remettre à chaque acheteur de tour son contrat de garantie ; rappeler l'absence de
       rétractation sur le devis
-- [ ] Photos (atelier, usinage, montage, pièces) ; nouvelles pièces (nom, prix, catégorie)
+- [x] Photos reçues (44) : 20 sur la page L'atelier (légendes FR/EN), 3 sur la girelle, 3 sur la
+      pédale, 1 sur chaque tour ; la bande de l'accueil reprend la première de chaque rubrique
+- [ ] Nouvelles pièces : 9 photos sont prêtes dans la médiathèque (moto-réducteur, variateur,
+      boutonnerie) ; il manque le nom et le prix de chacune pour créer les fiches
+- [ ] Moto-réducteur : confirmer marque et origine pour sa fiche et pour les textes du site
 - [ ] Faits à fournir pour les fiches : capacité de centrage, niveau sonore, dimensions du rondeau
 - [ ] Avant la bascule : export Search Console (pages et requêtes), fiche Google de l'atelier,
       déclaration du site dans Bing Webmaster Tools

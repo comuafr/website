@@ -7,6 +7,7 @@ summary: "Tour de potier électrique professionnel Louise : moteur 550 W, girell
 price: 1449
 images:
   - /src/assets/uploads/tour-louise.png
+  - /src/assets/uploads/montage-moteur-et-variateur.jpg
 availability: sur-commande
 leadTimeWeeks: 4
 warrantyYears: 5

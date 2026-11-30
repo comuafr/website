@@ -50,7 +50,7 @@
       "lead": "Girelles, pédales, bacs, rondeaux, vendus à l'unité — pour nos tours et pour la plupart des tours du marché."
     },
     "fabrication": {
-      "title": "100 % fabriqué en France, composants locaux",
+      "title": "Fabriqué en France, avec des composants aussi locaux que possible",
       "lead": "Nos tours de potier sont entièrement fabriqués dans notre atelier, avec des composants aussi locaux que possible. Nous ne sommes pas un revendeur : nous concevons, usinons, assemblons et testons chaque tour nous-mêmes.",
       "image": "/src/assets/uploads/girelle.jpg",
       "image_caption": "Girelle aluminium en sortie d'usinage",
@@ -153,7 +153,7 @@
       "lead": "Wheel heads, foot pedals, splash pans, batts, sold individually — for our wheels and for most wheels on the market."
     },
     "fabrication": {
-      "title": "100% made in France, with local components",
+      "title": "Made in France, with components sourced as locally as possible",
       "lead": "Our pottery wheels are entirely manufactured in our workshop, using components sourced as locally as possible. We are not a reseller: we design, machine, assemble and test every wheel ourselves.",
       "image_caption": "Aluminium wheel head straight after machining",
       "points": [

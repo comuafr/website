@@ -5,28 +5,132 @@
       "title_en": "A manufacturer, not a reseller",
       "text": "COMUA conçoit et fabrique des tours de potier professionnels au 2 route du Burgaud, 82600 Aucamville, dans le Tarn-et-Garonne. Nous ne sommes pas un revendeur : chaque tour Louise ou Rosa est conçu, usiné, soudé, assemblé et testé dans notre atelier.\n\nL'entreprise a été fondée par Régis Portalez, ingénieur.",
       "text_en": "COMUA designs and manufactures professional pottery wheels at 2 route du Burgaud, 82600 Aucamville, in the Tarn-et-Garonne department. We are not a reseller: every Louise or Rosa wheel is designed, machined, welded, assembled and tested in our workshop.\n\nThe company was founded by Régis Portalez, an engineer.",
-      "photos": []
+      "photos": [
+        {
+          "image": "/src/assets/uploads/atelier-tours-en-montage.jpg",
+          "caption": "Tours en cours de montage à l'atelier",
+          "caption_en": "Wheels being assembled in the workshop"
+        },
+        {
+          "image": "/src/assets/uploads/tours-rosa-avec-siege.jpg",
+          "caption": "Deux tours Rosa, avec leur siège intégré",
+          "caption_en": "Two Rosa wheels with their integrated seat"
+        }
+      ]
     },
     {
       "title": "L'usinage",
       "title_en": "Machining",
       "text": "L'axe inox et les pièces mécaniques sont tournés et fraisés sur nos machines françaises : un tour parallèle Ernault-Somua HN350 à visualisation numérique et une fraiseuse Somua Z1C.\n\nLes girelles, coulées en aluminium par la Fonderie de Roanne, sont reprises en usinage à l'atelier.",
       "text_en": "The stainless-steel spindle and the mechanical parts are turned and milled on our French machines: an Ernault-Somua HN350 centre lathe with digital readout and a Somua Z1C milling machine.\n\nThe wheel heads, cast in aluminium by Fonderie de Roanne, are finish-machined in our workshop.",
-      "photos": []
+      "photos": [
+        {
+          "image": "/src/assets/uploads/usinage-girelle-au-tour.jpg",
+          "caption": "Girelle en cours d'usinage sur le tour",
+          "caption_en": "Wheel head being machined on the lathe"
+        },
+        {
+          "image": "/src/assets/uploads/usinage-girelles-brutes-de-fonderie.jpg",
+          "caption": "Girelles brutes de fonderie, avant usinage",
+          "caption_en": "Wheel heads as cast, before machining"
+        },
+        {
+          "image": "/src/assets/uploads/usinage-girelles-en-serie.jpg",
+          "caption": "Girelles usinées, en série",
+          "caption_en": "A batch of machined wheel heads"
+        },
+        {
+          "image": "/src/assets/uploads/usinage-fraiseuse-somua.jpg",
+          "caption": "Fraiseuse Somua",
+          "caption_en": "Somua milling machine"
+        },
+        {
+          "image": "/src/assets/uploads/usinage-axe.jpg",
+          "caption": "Axe usiné",
+          "caption_en": "Machined spindle"
+        },
+        {
+          "image": "/src/assets/uploads/usinage-axes-en-serie.jpg",
+          "caption": "Série d'axes usinés",
+          "caption_en": "A batch of machined spindles"
+        }
+      ]
     },
     {
       "title": "La chaudronnerie et la soudure",
       "title_en": "Sheet-metal work and welding",
       "text": "Les structures acier sont découpées, formées sur une rouleuse Bombled 1000 × 3 mm et soudées sur place (TIG, MIG/MAG).",
       "text_en": "The steel frames are cut, formed on a Bombled 1000 × 3 mm sheet-metal roller and welded on site (TIG, MIG/MAG).",
-      "photos": []
+      "photos": [
+        {
+          "image": "/src/assets/uploads/soudure-carrosserie-et-pietement.jpg",
+          "caption": "Carrosserie et piètement sur la table de soudure",
+          "caption_en": "Body and frame on the welding table"
+        },
+        {
+          "image": "/src/assets/uploads/chaudronnerie-rouleuse-bombled.jpg",
+          "caption": "Rouleuse Bombled",
+          "caption_en": "Bombled plate roller"
+        },
+        {
+          "image": "/src/assets/uploads/chaudronnerie-carrosseries-en-tole.jpg",
+          "caption": "Carrosseries en tôle, avant peinture",
+          "caption_en": "Sheet-metal bodies before painting"
+        },
+        {
+          "image": "/src/assets/uploads/soudure-cadres.jpg",
+          "caption": "Cadres soudés",
+          "caption_en": "Welded frames"
+        },
+        {
+          "image": "/src/assets/uploads/chaudronnerie-scie-a-ruban.jpg",
+          "caption": "Découpe des profilés à la scie à ruban",
+          "caption_en": "Cutting steel sections on the band saw"
+        },
+        {
+          "image": "/src/assets/uploads/soudure-table-et-gabarits.jpg",
+          "caption": "Table de soudure et ses gabarits",
+          "caption_en": "Welding table and its jigs"
+        }
+      ]
     },
     {
       "title": "Le montage et le contrôle",
       "title_en": "Assembly and inspection",
       "text": "Chaque tour est assemblé autour d'un moto-réducteur 550 W IMO Jeambrun, fabricant français, puis testé sur nos bancs avant expédition.",
       "text_en": "Every wheel is assembled around a 550 W geared motor from IMO Jeambrun, a French manufacturer, then tested on our benches before dispatch.",
-      "photos": []
+      "photos": [
+        {
+          "image": "/src/assets/uploads/montage-moteur-et-variateur.jpg",
+          "caption": "Moteur, disjoncteur et variateur câblés dans le tour",
+          "caption_en": "Motor, circuit breaker and speed controller wired inside the wheel"
+        },
+        {
+          "image": "/src/assets/uploads/montage-bague-bronze-a-la-presse.jpg",
+          "caption": "Emmanchement de la bague bronze à la presse",
+          "caption_en": "Pressing the bronze bush into the wheel head"
+        },
+        {
+          "image": "/src/assets/uploads/controle-girelle-au-comparateur.jpg",
+          "caption": "Contrôle d'une girelle au comparateur",
+          "caption_en": "Checking a wheel head with a dial indicator"
+        },
+        {
+          "image": "/src/assets/uploads/montage-raccordement-moteur.jpg",
+          "caption": "Raccordement du moteur",
+          "caption_en": "Motor wiring"
+        },
+        {
+          "image": "/src/assets/uploads/tour-monte-sur-palette.jpg",
+          "caption": "Tour monté, prêt à être emballé",
+          "caption_en": "Assembled wheel, ready for packing"
+        },
+        {
+          "image": "/src/assets/uploads/expedition-tour-emballe.jpg",
+          "caption": "Tour emballé sur palette pour l'expédition",
+          "caption_en": "Wheel wrapped on a pallet for shipping"
+        }
+      ]
     }
   ]
 }

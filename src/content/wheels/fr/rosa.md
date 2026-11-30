@@ -7,6 +7,7 @@ summary: "Tour de potier électrique Rosa : un tour Louise avec siège intégré
 price: 1559
 images:
   - /src/assets/uploads/tour-rosa.png
+  - /src/assets/uploads/tours-rosa-avec-siege.jpg
 availability: sur-commande
 leadTimeWeeks: 4
 warrantyYears: 5

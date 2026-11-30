@@ -5,6 +5,9 @@ summary: Girelle de rechange pour tour de potier, en aluminium usiné Ø295 mm, 
 price: 109
 images:
   - /src/assets/uploads/girelle.jpg
+  - /src/assets/uploads/girelle-dessus.jpg
+  - /src/assets/uploads/girelle-dessous.jpg
+  - /src/assets/uploads/girelle-a-ergots.jpg
 availability: en-stock
 weightKg: 1
 type: girelles

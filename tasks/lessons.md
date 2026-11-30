@@ -67,6 +67,12 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   d'audience) pour un gain de trois champs à saisir.
 - **Tester en textContent ce qui peut être replié** (`<details>`), et normaliser les espaces
   insécables avant de comparer un texte.
+- **Regarder les photos avant de les classer, et lire ce qu'elles montrent.** Planches-contact
+  numérotées, puis agrandissement de celles dont la légende dépend d'un détail (marque d'une
+  machine, plaque d'un composant). Une photo peut contredire un texte du site : le signaler au
+  propriétaire plutôt que publier l'une ou corriger l'autre de son propre chef.
+- **Une capture prise avant le décodage des images montre des cadres vides** : attendre
+  `img.decode()` avant de conclure à un défaut.
 - **Le dossier temporaire de la session peut être vidé** (redémarrage) : scripts de test et
   navigateur piloté sont à réinstaller ; ne rien y laisser d'indispensable.
 - **Un test qui échoue n'est pas forcément un défaut du site** : distinguer l'artefact du test
