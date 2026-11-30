@@ -111,12 +111,11 @@ collections:
       - &options
         name: options
         label: Options proposées à la commande
-        hint: Le client pourra les choisir sur la fiche produit.
+        hint: Le client pourra les choisir sur la fiche produit. La couleur et la personnalisation d'un tour se règlent par téléphone.
         widget: select
         multiple: true
         required: false
         options:
-          - { label: Couleur au choix (texte libre), value: couleur }
           - { label: Girelle à ergots amovibles, value: ergots }
           - { label: Striage au centimètre, value: striage }
           - { label: Perçage pour ergots amovibles, value: percage }
@@ -181,15 +180,18 @@ collections:
       - *leadTimeWeeks
       - *weightKg
       - name: type
-        label: Type de pièce
+        label: Catégorie
+        hint: La page Pièces détachées range les pièces par catégorie, dans cet ordre.
         widget: select
         options:
           - { label: Girelles, value: girelles }
           - { label: Rondeaux, value: rondeaux }
-          - { label: Pédales, value: pedales }
           - { label: Bacs, value: bacs }
-          - { label: Motorisation, value: motorisation }
-          - { label: Électrique, value: electrique }
+          - { label: Pédales, value: pedales }
+          - { label: Moto-réducteurs, value: moto-reducteurs }
+          - { label: Variateurs, value: variateurs }
+          - { label: Boutonnerie, value: boutonnerie }
+          - { label: Axes et paliers, value: axes-paliers }
           - { label: Visserie, value: visserie }
           - { label: Autres pièces, value: autre }
       - name: fits
@@ -204,7 +206,7 @@ collections:
         required: false
       - name: otherBrands
         label: Compatible avec d'autres marques
-        hint: Ex. « Shimpo ». Chaque marque devient un filtre sur la page Pièces détachées.
+        hint: Affichées sur la fiche de la pièce ; les listes indiquent seulement « + autres marques ».
         widget: list
         required: false
         field: { name: brand, label: Marque, widget: string }
@@ -216,7 +218,7 @@ collections:
   - name: pages
     label: Pages
     label_singular: Page
-    description: Textes des pages L'atelier, FAQ, CGV, Mentions légales et Retours.
+    description: Textes des pages L'atelier, FAQ, CGV, Mentions légales et Retours. Les rubriques illustrées de la page L'atelier sont dans « L'atelier en images ».
     folder: src/content/pages
     extension: md
     format: frontmatter
@@ -312,6 +314,40 @@ singletons:
         hint: Affichée sur chaque fiche produit et sur le bon de commande.
         widget: text
         i18n: true
+      - name: customization_note
+        label: Note sur la personnalisation des tours
+        hint: Affichée sur chaque fiche tour, au-dessus du bouton de commande.
+        widget: text
+        i18n: true
+
+  # Une seule liste pour les deux langues : les photos ne sont envoyées qu'une fois,
+  # et chaque texte a sa version anglaise facultative juste en dessous.
+  - name: workshop
+    label: L'atelier en images
+    file: src/content/site/atelier.json
+    fields:
+      - name: sections
+        label: Rubriques de la page L'atelier
+        label_singular: Rubrique
+        hint: Chaque rubrique affiche son texte et ses photos. Les premières photos de chaque rubrique sont reprises sur la page d'accueil.
+        widget: list
+        summary: '{{title}}'
+        fields:
+          - { name: title, label: Titre, widget: string }
+          - { name: title_en, label: Titre en anglais, widget: string, required: false }
+          - { name: text, label: Texte, widget: text, required: false }
+          - { name: text_en, label: Texte en anglais, widget: text, required: false }
+          - name: photos
+            label: Photos
+            label_singular: Photo
+            hint: La première photo est affichée en grand.
+            widget: list
+            required: false
+            summary: '{{caption}}'
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: caption, label: Légende, widget: string, required: false }
+              - { name: caption_en, label: Légende en anglais, widget: string, required: false }
 
   - name: settings
     label: Réglages
@@ -355,6 +391,15 @@ singletons:
             hint: Les demandes de commande et les messages de contact sont envoyés ici.
             widget: string
           - { name: mediator, label: Médiateur de la consommation, hint: Nom et site web du médiateur., widget: string }
+      - name: catalog
+        label: Catalogue
+        widget: object
+        fields:
+          - name: partsFilters
+            label: Afficher les filtres et la recherche sur la page Pièces détachées
+            hint: Utile quand le catalogue compte beaucoup de pièces. Décoché, les pièces sont simplement rangées par catégorie.
+            widget: boolean
+            default: false
       - name: hosting
         label: Hébergeur
         widget: object

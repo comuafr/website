@@ -6,6 +6,7 @@ import PartRow from '../../../components/PartRow.astro';
 import ContactBand from '../../../components/ContactBand.astro';
 import { t, localePath, localizedPaths, type Locale } from '../../../i18n';
 import { getWheels, getParts, partsFor, type Wheel } from '../../../lib/catalog';
+import { settings } from '../../../lib/site';
 
 export async function getStaticPaths() {
   const paths = [];
@@ -39,9 +40,13 @@ const parts = partsFor(await getParts(locale), wheel.slug);
             title={t('product.parts_for', locale, { model: wheel.model })}
             lead={t('product.parts_for_lead', locale)}
           />
-          <a href={localePath(`/pieces-detachees/?tour=${wheel.slug}`, locale)} class="link text-[0.9375rem] font-medium">
-            {t('product.all_parts_for', locale, { model: wheel.model })}
-          </a>
+          {settings.catalog.partsFilters ? (
+            <a href={localePath(`/pieces-detachees/?tour=${wheel.slug}`, locale)} class="link text-[0.9375rem] font-medium">
+              {t('product.all_parts_for', locale, { model: wheel.model })}
+            </a>
+          ) : (
+            <a href={localePath('/pieces-detachees/', locale)} class="link text-[0.9375rem] font-medium">{t('product.back_to_parts', locale)}</a>
+          )}
         </div>
         <ul class="mt-8 border-t border-rule-strong">
           {parts.map(part => <PartRow locale={locale} part={part} wheels={wheels} />)}

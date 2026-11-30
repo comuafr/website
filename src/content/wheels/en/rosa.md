@@ -8,7 +8,7 @@ specs:
   - label: Variable-speed controller
     value: 0–290 rpm, reversible rotation
   - label: Wheel head
-    value: Ø295 mm aluminium (Fonderie de Roanne, France), scored, Shimpo-compatible
+    value: Ø295 mm aluminium (Fonderie de Roanne, France), scored at centimetre intervals
   - label: Spindle
     value: Stainless steel 25 mm, shrink-fitted bronze bearing
   - label: Power supply
@@ -30,7 +30,7 @@ specs:
 Rosa shares all the features of the [Louise wheel](/en/pottery-wheels/louise/):
 
 - **Geared motor** 550 W (IMO Jeambrun) driven by a variable-speed controller from 0 to 290 rpm, with a rotation direction switch.
-- **Wheel head** Ø295 mm in aluminium, cast by [Fonderie de Roanne](https://roanne-fonderie.fr/), scored at centimetre intervals and Shimpo-compatible.
+- **Wheel head** Ø295 mm in aluminium, cast by [Fonderie de Roanne](https://roanne-fonderie.fr/), scored at centimetre intervals.
 - **Spindle** stainless steel 25 mm, machined in our workshop.
 - **Removable splash pan and wheel head**: 8 mm bolts, 13 mm spanner supplied.
 
@@ -42,7 +42,7 @@ Rosa shares all the features of the [Louise wheel](/en/pottery-wheels/louise/):
 
 ### Made to order
 
-Each wheel is made to order in our Aucamville workshop. You choose the colour and the options when ordering, at no extra cost.
+Each wheel is made to order in our Aucamville workshop. The colour and any customisation are agreed with you by phone when you order.
 
 ### Options
 

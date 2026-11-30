@@ -4,7 +4,7 @@ subtitle: Answers to the questions our customers ask most often.
 description: Frequently asked questions about COMUA pottery wheels (Louise, Rosa), spare parts, ordering, delivery, French manufacturing and repairability.
 faqs:
   - q: How do I order and pay?
-    a: Put your order together on the site (wheel, colour, options, parts) and send it. We reply by email with the shipping costs and the lead time. Payment is then made by bank transfer — no payment is requested on the site.
+    a: Put your order together on the site (wheel, options, parts) and send it. We reply by email with the shipping costs and the lead time. Payment is then made by bank transfer — no payment is requested on the site.
   - q: Are your pottery wheels really made in France?
     a: Yes. Louise and Rosa are assembled in our workshop in Aucamville (Tarn-et-Garonne). The 550 W motor is supplied by IMO Jeambrun (France), the Ø295 mm aluminium wheel head is cast by Fonderie de Roanne (France), and the metal structure is machined and welded on site. A few standard components (variable-speed controller, bearings) are off-the-shelf parts from European suppliers.
   - q: What is the lead time for a Louise or Rosa wheel?
@@ -13,10 +13,10 @@ faqs:
     a: Rosa is a Louise wheel fitted with an integrated seat (welded steel frame, varnished wooden seat) for long throwing sessions. The mechanics are identical — same 550 W IMO Jeambrun motor, same Ø295 mm wheel head, same 0–290 rpm variable-speed controller, same stainless-steel spindle. The detailed comparison and the prices can be found on the Pottery wheels page.
   - q: Are the wheels repairable? Do you sell spare parts?
     a: Yes, it is a design choice. The wheels are fully dismountable (standard metric fasteners, 13 mm spanner supplied), the critical components (motor, variable-speed controller, bearings) are off-the-shelf and replaceable, and we sell the parts individually in the Spare parts section.
-  - q: Are your parts compatible with Shimpo wheels?
-    a: Most of them, yes. The Ø295 mm aluminium wheel head is compatible with Shimpo wheels and COMUA wheels. The foot pedal (0–10 V potentiometer) is compatible with most wheels on the market. Each part's page lists the compatible wheels; if in doubt about your model, contact us.
+  - q: Are your parts compatible with wheels from other brands?
+    a: Most of them, yes. The Ø295 mm aluminium wheel head fits our wheels and Shimpo wheels. The foot pedal (0–10 V potentiometer) is compatible with most wheels on the market. Each part's page lists the compatible wheels; if in doubt about your model, contact us.
   - q: Where can I buy a replacement foot pedal, wheel head, splash pan or batt for a pottery wheel?
-    a: In our Spare parts section — the wheel head, foot pedal, splash pan and film-coated wooden batt are sold individually. You do not need to have bought a wheel from us, as these parts work on many pottery wheels (Shimpo in particular). If in doubt about compatibility with your model, contact us before ordering.
+    a: In our Spare parts section — the wheel head, foot pedal, splash pan and film-coated wooden batt are sold individually. You do not need to have bought a wheel from us, as these parts work on many pottery wheels. If in doubt about compatibility with your model, contact us before ordering.
   - q: Are the plans for the Louise wheel really public?
     a: Yes. The complete FreeCAD plans are published on GitHub (github.com/comuafr/Louise). The licence allows personal non-commercial use — building your own wheel for yourself, or sharing the plans for educational purposes.
   - q: Are the wheels suitable for use in schools or for training?
@@ -26,5 +26,5 @@ faqs:
   - q: What warranty do you offer on the wheels?
     a: The legal guarantee of conformity (2 years), plus the availability of spare parts over the whole life of the wheel. The IMO Jeambrun motor and the standard components (variable-speed controller, bearings) have their own manufacturer warranties.
   - q: Can the colour or the options of the wheel be customised?
-    a: Yes, at no extra cost. A custom colour and a wheel head with removable bat pins are offered free of charge, and wooden batts in the dimensions you want are available on request. Indicate your choices on the wheel's product page when ordering.
+    a: Yes, at no extra cost. A custom colour and a wheel head with removable bat pins are offered free of charge, and wooden batts in the dimensions you want are available on request. Tick the bat-pin wheel head on the wheel's product page; the colour and any other customisation are agreed by phone when you order.
 ---

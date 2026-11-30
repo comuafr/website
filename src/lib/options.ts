@@ -1,10 +1,12 @@
+import partTypeIds from './part-types.json';
+
 // Options sélectionnables à la commande. Le propriétaire coche dans l'admin
 // celles qui s'appliquent à chaque produit ; les libellés sont dans
-// src/i18n/translations (clés `options.<id>.label` et `.help`).
+// src/i18n/translations (clés `options.<id>.label` et `.short`).
 // Ajouter une option = l'ajouter ici, dans les traductions et dans public/admin/config.yml.
+// La couleur et la personnalisation d'un tour se règlent par téléphone : pas d'option ici.
 
 export const orderOptions = {
-  couleur: { type: 'text' },
   ergots: { type: 'checkbox' },
   striage: { type: 'checkbox' },
   percage: { type: 'checkbox' },
@@ -13,3 +15,8 @@ export const orderOptions = {
 
 export type OptionId = keyof typeof orderOptions;
 export const optionIds = Object.keys(orderOptions) as [OptionId, ...OptionId[]];
+
+// Catégories de pièces, dans l'ordre d'affichage de la page Pièces détachées.
+// Ajouter une catégorie = l'ajouter dans part-types.json, dans `finder.types` des
+// traductions et dans public/admin/config.yml (`npm run check` vérifie les trois).
+export const partTypes = partTypeIds as [string, ...string[]];

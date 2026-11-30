@@ -5,6 +5,7 @@ import Container from '../../components/ui/Container.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import SpecTable from '../../components/SpecTable.astro';
 import ContactBand from '../../components/ContactBand.astro';
+import Workshop from '../../components/Workshop.astro';
 import { t, localizedPaths, type Locale, type RouteKey } from '../../i18n';
 import { settings } from '../../lib/site';
 
@@ -38,6 +39,8 @@ const identity = [
   { label: t('legal.director', locale), value: company.director },
 ];
 const showIdentity = key === 'mentions-legales' || key === 'cgv';
+// L'atelier alterne textes et photos sur toute la largeur ; les autres pages restent en colonne de lecture.
+const width = key === 'a-propos' ? 'page' : 'text';
 
 const faqSchema = faqs && {
   '@context': 'https://schema.org',
@@ -54,11 +57,11 @@ const faqSchema = faqs && {
 <BaseLayout locale={locale} title={`${title} — COMUA`} description={description} frPath={`/${key}/`}>
   {faqSchema && <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
-  <Container width="text" class="pb-16 pt-6 lg:pb-24 lg:pt-8">
+  <Container width={width} class="pt-6 lg:pt-8">
     <Breadcrumbs locale={locale} items={[{ label: title }]} />
 
     <h1 class="mt-8 text-4xl sm:text-5xl">{title}</h1>
-    {subtitle && <p class="mt-4 text-lg text-ink-2">{subtitle}</p>}
+    {subtitle && <p class="mt-4 max-w-3xl text-lg text-ink-2">{subtitle}</p>}
 
     {showIdentity && (
       <section class="mt-10" aria-labelledby="identite">
@@ -91,8 +94,12 @@ const faqSchema = faqs && {
         ))}
       </div>
     )}
+  </Container>
 
-    <div class="prose mt-10">
+  {key === 'a-propos' && <Workshop locale={locale} />}
+
+  <Container width={width} class="pb-16 lg:pb-24">
+    <div class="prose mt-10 max-w-3xl">
       <Content />
     </div>
 

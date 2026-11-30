@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { frenchSpacing } from './src/lib/typography.js';
 
 // Même table d'adresses que le site (src/i18n/routes.ts) : une seule source.
 const routes = JSON.parse(readFileSync(new URL('./src/i18n/routes.json', import.meta.url), 'utf8'));
@@ -37,6 +38,16 @@ function alternatesFor(urlString) {
   ];
 }
 
+/** Typographie française dans les textes Markdown (descriptions, pages). */
+function remarkFrenchSpacing() {
+  /** @param {{ type: string, value?: string, children?: any[] }} node */
+  const walk = node => {
+    if (node.type === 'text' && node.value) node.value = frenchSpacing(node.value);
+    node.children?.forEach(walk);
+  };
+  return walk;
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://comua.fr',
@@ -44,6 +55,9 @@ export default defineConfig({
     defaultLocale: 'fr',
     locales: ['fr', 'en'],
     routing: { prefixDefaultLocale: false },
+  },
+  markdown: {
+    remarkPlugins: [remarkFrenchSpacing],
   },
   vite: {
     plugins: [tailwindcss()],

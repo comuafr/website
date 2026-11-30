@@ -4,7 +4,7 @@ subtitle: Les réponses aux questions que nos clients nous posent le plus souven
 description: Questions fréquentes sur les tours de potier COMUA (Louise, Rosa), les pièces détachées, la commande, la livraison, la fabrication française et la réparabilité.
 faqs:
   - q: Comment commander et payer ?
-    a: Composez votre commande sur le site (tour, couleur, options, pièces) et envoyez-la. Nous vous répondons par e-mail avec les frais de port et le délai. Le paiement se fait ensuite par virement bancaire — aucun paiement n'est demandé sur le site.
+    a: Composez votre commande sur le site (tour, options, pièces) et envoyez-la. Nous vous répondons par e-mail avec les frais de port et le délai. Le paiement se fait ensuite par virement bancaire — aucun paiement n'est demandé sur le site.
   - q: Vos tours de potier sont-ils vraiment fabriqués en France ?
     a: Oui. Louise et Rosa sont assemblés dans notre atelier à Aucamville (Tarn-et-Garonne). Le moteur 550 W est fourni par IMO Jeambrun (France), la girelle Ø295 mm en aluminium est coulée par la Fonderie de Roanne (France), la structure métallique est usinée et soudée sur place. Quelques composants standards (variateur, paliers) sont du commerce européen.
   - q: Quel est le délai de fabrication d'un tour Louise ou Rosa ?
@@ -13,10 +13,10 @@ faqs:
     a: Rosa est un tour Louise équipé d'un siège intégré (structure acier mécano-soudé, assise bois verni) pour les longues séances de tournage. La mécanique est identique — même moteur 550 W IMO Jeambrun, même girelle Ø295 mm, même variateur 0–290 tr/min, même axe inox. Le comparatif détaillé et les prix se trouvent sur la page Tours de potier.
   - q: Les tours sont-ils réparables ? Vendez-vous des pièces détachées ?
     a: Oui, c'est un choix de conception. Les tours sont entièrement démontables (visserie métrique standard, clé de 13 fournie), les composants critiques (moteur, variateur, paliers) sont du commerce et remplaçables, et nous vendons les pièces à l'unité dans la rubrique Pièces détachées.
-  - q: Vos pièces sont-elles compatibles avec les tours Shimpo ?
-    a: Oui pour la plupart. La girelle Ø295 mm en aluminium est compatible avec les tours Shimpo et les tours COMUA. La pédale (potentiomètre 0–10 V) est compatible avec la plupart des tours du marché. Chaque fiche pièce indique les tours compatibles ; en cas de doute sur votre modèle, contactez-nous.
+  - q: Vos pièces sont-elles compatibles avec les tours d'autres marques ?
+    a: Oui pour la plupart. La girelle Ø295 mm en aluminium se monte sur nos tours et sur les tours Shimpo. La pédale (potentiomètre 0–10 V) est compatible avec la plupart des tours du marché. Chaque fiche pièce indique les tours compatibles ; en cas de doute sur votre modèle, contactez-nous.
   - q: Où acheter une pédale, une girelle, un bac ou un rondeau de rechange pour un tour de potier ?
-    a: Dans notre rubrique Pièces détachées — girelle, pédale, bac de récupération et rondeau bois filmé sont vendus à l'unité. Pas besoin d'avoir acheté un tour chez nous, ces pièces fonctionnent sur de nombreux tours de potier (Shimpo en particulier). En cas de doute sur la compatibilité avec votre modèle, contactez-nous avant de commander.
+    a: Dans notre rubrique Pièces détachées — girelle, pédale, bac de récupération et rondeau bois filmé sont vendus à l'unité. Pas besoin d'avoir acheté un tour chez nous, ces pièces fonctionnent sur de nombreux tours de potier. En cas de doute sur la compatibilité avec votre modèle, contactez-nous avant de commander.
   - q: Les plans du tour Louise sont-ils vraiment publics ?
     a: Oui. Les plans FreeCAD complets sont publiés sur GitHub (github.com/comuafr/Louise). La licence autorise l'usage personnel non commercial — fabriquer son propre tour pour soi-même, ou partager les plans à des fins éducatives.
   - q: Les tours conviennent-ils à un usage en école ou en formation ?
@@ -26,5 +26,5 @@ faqs:
   - q: Quelle garantie offrez-vous sur les tours ?
     a: La garantie légale de conformité (2 ans), à laquelle s'ajoute la disponibilité des pièces détachées sur toute la durée de vie du tour. Le moteur IMO Jeambrun et les composants standards (variateur, paliers) ont leurs propres garanties constructeur.
   - q: Peut-on personnaliser la couleur ou les options du tour ?
-    a: Oui, sans surcoût. Couleur personnalisée et girelle à ergots amovibles sont proposées gratuitement, et des rondeaux bois aux dimensions souhaitées sur demande. Indiquez vos choix sur la fiche du tour au moment de commander.
+    a: Oui, sans surcoût. Couleur personnalisée et girelle à ergots amovibles sont proposées gratuitement, et des rondeaux bois aux dimensions souhaitées sur demande. La girelle à ergots se coche sur la fiche du tour ; la couleur et les autres personnalisations se règlent par téléphone au moment de la commande.
 ---

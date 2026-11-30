@@ -2,6 +2,7 @@
 import { t, localePath, type Locale } from '../i18n';
 import { orderOptions } from '../lib/options';
 import type { Product } from '../lib/catalog';
+import { getHome } from '../lib/site';
 
 interface Props {
   locale: Locale;
@@ -45,6 +46,9 @@ const fieldId = (name: string) => `${product.slug}-${name}`;
         </div>
       )
     ))}
+
+    {/* Couleur et personnalisation d'un tour : par téléphone, pas par un champ de saisie. */}
+    {!compact && isWheel && <p class="notice" data-customization-note>{getHome(locale).customization_note}</p>}
 
     <div class:list={['flex flex-wrap items-end gap-3', !compact && 'pt-1']}>
       {!compact && (

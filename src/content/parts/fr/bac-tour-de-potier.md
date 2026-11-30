@@ -22,4 +22,4 @@ Le **bac** se positionne autour de la girelle et recueille l'eau et la barbotine
 
 ### Compatibilité
 
-Consultez le plan coté pour vérifier la compatibilité avec votre tour de potier (COMUA, Shimpo ou autre marque). En cas de doute, [contactez-nous](/contact/?sujet=piece).
+Consultez le plan coté pour vérifier la compatibilité avec votre tour de potier (COMUA ou autre marque). En cas de doute, [contactez-nous](/contact/?sujet=piece).

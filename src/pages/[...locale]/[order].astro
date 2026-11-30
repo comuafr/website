@@ -21,7 +21,7 @@ const orderData = {
   catalogue: Object.fromEntries(
     products
       .filter(product => product.availability !== 'indisponible')
-      .map(product => [product.id, { name: product.name, price: product.price, path: product.path }]),
+      .map(product => [product.id, { name: product.name, price: product.price, path: product.path, wheel: product.kind === 'wheel' }]),
   ),
   options: Object.fromEntries(optionIds.map(id => [id, t(`options.${id}.short`, locale)])),
   strings: {
@@ -88,10 +88,11 @@ const field = (name: string) => `commande-${name}`;
               <input type="email" id={field('email')} name="email" required autocomplete="email" class="field" />
             </div>
             <div>
-              <label class="label" for={field('telephone')}>{t('form.phone', locale)}</label>
-              <input type="tel" id={field('telephone')} name="telephone" autocomplete="tel" class="field" />
+              <label class="label" for={field('telephone')}>{t('form.phone', locale)} <span data-phone-required hidden>*</span></label>
+              <input type="tel" id={field('telephone')} name="telephone" autocomplete="tel" class="field" aria-describedby={field('telephone-aide')} />
             </div>
           </div>
+          <p id={field('telephone-aide')} data-phone-help hidden class="help !mt-2">{t('order.phone_help', locale)}</p>
 
           <fieldset>
             <legend class="label">{t('order.delivery', locale)} *</legend>
@@ -205,7 +206,7 @@ const field = (name: string) => `commande-${name}`;
 
   interface OrderData {
     lang: string;
-    catalogue: Record<string, { name: string; price: number; path: string }>;
+    catalogue: Record<string, { name: string; price: number; path: string; wheel: boolean }>;
     options: Record<string, string>;
     strings: { subject: string; reference: string; total: string; pickup: string };
   }
@@ -237,11 +238,11 @@ const field = (name: string) => `commande-${name}`;
     return known;
   }
 
+  /** Options de la ligne encore proposées ; celles retirées du site depuis sont ignorées. */
   const optionTexts = (line: BasketLine) =>
-    Object.entries(line.options).map(([id, value]) => {
-      const label = data.options[id] ?? id;
-      return value === true ? label : `${label} : ${value}`;
-    });
+    Object.entries(line.options)
+      .filter(([id]) => id in data.options)
+      .map(([id, value]) => (value === true ? data.options[id] : `${data.options[id]}\u00a0: ${value}`));
 
   const orderTotal = (lines: BasketLine[]) => lines.reduce((sum, line) => sum + data.catalogue[line.id].price * line.qty, 0);
 
@@ -268,6 +269,12 @@ const field = (name: string) => `commande-${name}`;
       }),
     );
     totalView.textContent = money(orderTotal(lines));
+
+    // La couleur et la personnalisation d'un tour se règlent par téléphone : numéro obligatoire.
+    const needsCall = lines.some(line => data.catalogue[line.id].wheel);
+    form.querySelector<HTMLInputElement>('input[name="telephone"]')!.required = needsCall;
+    $('[data-phone-required]').hidden = !needsCall;
+    $('[data-phone-help]').hidden = !needsCall;
   }
 
   /**

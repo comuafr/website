@@ -7,11 +7,11 @@ import WheelCard from '../../components/WheelCard.astro';
 import Reassurance from '../../components/Reassurance.astro';
 import Steps from '../../components/Steps.astro';
 import ContactBand from '../../components/ContactBand.astro';
+import PhotoSlot from '../../components/ui/PhotoSlot.astro';
 import { t, localePath, localizedPaths, formatPrice, type Locale } from '../../i18n';
 import { getWheels, getParts } from '../../lib/catalog';
-import { getHome } from '../../lib/site';
+import { getHome, settings, workshopHighlights } from '../../lib/site';
 import { resolveImage } from '../../lib/images';
-import { normalizeSearch } from '../../lib/normalize';
 
 export function getStaticPaths() {
   return localizedPaths();
@@ -22,9 +22,10 @@ const home = getHome(locale);
 const wheels = await getWheels(locale);
 const parts = await getParts(locale);
 const fromPrice = Math.min(...wheels.map(wheel => wheel.price));
-const brands = [...new Set(parts.flatMap(part => part.otherBrands))];
+const workshopPhotos = workshopHighlights(locale, 4);
 const wheelsPath = localePath('/tours-de-potier/', locale);
 const partsPath = localePath('/pieces-detachees/', locale);
+const workshopPath = localePath('/a-propos/', locale);
 ---
 
 <BaseLayout locale={locale} title={home.meta_title} description={home.meta_description} frPath="/">
@@ -88,21 +89,27 @@ const partsPath = localePath('/pieces-detachees/', locale);
         <div>
           <SectionHeading eyebrow={t('nav.parts', locale)} title={home.parts.title} lead={home.parts.lead} />
 
-          <form action={partsPath} method="get" role="search" class="mt-8 flex max-w-md gap-2">
-            <label class="sr-only" for="recherche-piece">{t('finder.search_label', locale)}</label>
-            <input type="search" id="recherche-piece" name="q" class="field" placeholder={t('finder.search_placeholder', locale)} />
-            <button type="submit" class="btn btn-secondary">{t('finder.search_submit', locale)}</button>
-          </form>
+          {settings.catalog.partsFilters && (
+            <Fragment>
+              <form action={partsPath} method="get" role="search" class="mt-8 flex max-w-md gap-2">
+                <label class="sr-only" for="recherche-piece">{t('finder.search_label', locale)}</label>
+                <input type="search" id="recherche-piece" name="q" class="field" placeholder={t('finder.search_placeholder', locale)} />
+                <button type="submit" class="btn btn-secondary">{t('finder.search_submit', locale)}</button>
+              </form>
 
-          <p class="mt-6 text-sm font-semibold">{t('finder.by_wheel', locale)}</p>
-          <ul class="mt-2.5 flex flex-wrap gap-2">
-            {wheels.map(wheel => (
-              <li><a href={`${partsPath}?tour=${wheel.slug}`} class="btn btn-quiet btn-sm">{wheel.model}</a></li>
-            ))}
-            {brands.map(brand => (
-              <li><a href={`${partsPath}?tour=${normalizeSearch(brand)}`} class="btn btn-quiet btn-sm">{brand}</a></li>
-            ))}
-          </ul>
+              <p class="mt-6 text-sm font-semibold">{t('finder.by_wheel', locale)}</p>
+              <ul class="mt-2.5 flex flex-wrap gap-2">
+                {wheels.map(wheel => (
+                  <li><a href={`${partsPath}?tour=${wheel.slug}`} class="btn btn-quiet btn-sm">{wheel.model}</a></li>
+                ))}
+              </ul>
+            </Fragment>
+          )}
+
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href={partsPath} class="btn btn-secondary">{t('home.all_parts', locale, { count: parts.length })}</a>
+            <a href={localePath('/contact/?sujet=piece', locale)} class="link text-[0.9375rem] font-medium">{t('finder.missing_cta', locale)}</a>
+          </div>
         </div>
 
         <ul class="grid grid-cols-2 gap-4">
@@ -119,9 +126,6 @@ const partsPath = localePath('/pieces-detachees/', locale);
           ))}
         </ul>
       </div>
-      <p class="mt-8">
-        <a href={partsPath} class="link font-medium">{t('home.all_parts', locale, { count: parts.length })}</a>
-      </p>
     </Container>
   </section>
 
@@ -138,7 +142,7 @@ const partsPath = localePath('/pieces-detachees/', locale);
           ))}
         </dl>
         <p class="mt-6 max-w-2xl text-ink-2">{home.fabrication.conclusion}</p>
-        <p class="mt-6"><a href={localePath('/a-propos/', locale)} class="link font-medium">{t('home.workshop_link', locale)}</a></p>
+        <p class="mt-6"><a href={workshopPath} class="link font-medium">{t('home.workshop_link', locale)}</a></p>
       </div>
       <Photo
         image={resolveImage(home.fabrication.image)}
@@ -148,6 +152,23 @@ const partsPath = localePath('/pieces-detachees/', locale);
         width={460}
         sizes="(min-width: 1024px) 460px, 100vw"
       />
+    </Container>
+
+    {/* Photos de l'atelier (rubrique « L'atelier en images » de l'admin) : la bande apparaît dès la première photo. */}
+    <Container class="mt-10 lg:mt-14">
+      {workshopPhotos.length > 0 ? (
+        <ul data-workshop-strip class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {workshopPhotos.map(photo => (
+            <li>
+              <a href={workshopPath} class="block transition-opacity hover:opacity-85">
+                <Photo image={resolveImage(photo.image)} alt={photo.alt} ratio="4/3" width={280} sizes="(min-width: 640px) 25vw, 50vw" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <PhotoSlot label="Accueil — quatre photos reprises de « L'atelier en images »" />
+      )}
     </Container>
   </section>
 

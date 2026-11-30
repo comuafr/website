@@ -1,6 +1,6 @@
 ---
 name: Aluminium wheel head Ø295 mm
-summary: Replacement wheel head in machined aluminium, with a flat and balanced surface. Direct replacement on COMUA and Shimpo wheels.
+summary: Replacement wheel head in machined aluminium, with a flat and balanced surface. Direct replacement on our Louise and Rosa wheels.
 specs:
   - label: Material
     value: Machined aluminium
@@ -8,7 +8,7 @@ specs:
     value: Ø295 mm
 ---
 
-The COMUA **wheel head** is machined from aluminium in our workshop to ensure a perfectly flat surface and optimal balance. Sold individually as a **replacement spare part**: a direct replacement on a **Shimpo** wheel or a COMUA wheel, or a second wheel head to save time between throwing sessions.
+The COMUA **wheel head** is machined from aluminium in our workshop to ensure a perfectly flat surface and optimal balance. Sold individually as a **replacement spare part**: a direct replacement on a COMUA or Shimpo wheel, or a second wheel head to save time between throwing sessions.
 
 ### Free options
 

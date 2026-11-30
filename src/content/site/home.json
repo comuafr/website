@@ -26,7 +26,7 @@
     },
     "parts": {
       "title": "Trouvez votre pièce détachée",
-      "lead": "Girelles, pédales, bacs, rondeaux — pour les tours COMUA, Shimpo et la plupart des tours du marché."
+      "lead": "Girelles, pédales, bacs, rondeaux, vendus à l'unité — pour nos tours et pour la plupart des tours du marché."
     },
     "fabrication": {
       "title": "100 % fabriqué en France, composants locaux",
@@ -45,8 +45,8 @@
       "title": "Commander en quatre étapes",
       "lead": "Aucun paiement en ligne : vous savez exactement ce que vous payez avant de régler.",
       "items": [
-        { "title": "Composez votre commande", "text": "Tour, couleur, options, pièces détachées : ajoutez ce qu'il vous faut et envoyez votre demande." },
-        { "title": "Nous confirmons par e-mail", "text": "Vous recevez le total, les frais de port et le délai de fabrication." },
+        { "title": "Composez votre commande", "text": "Tour, options, pièces détachées : ajoutez ce qu'il vous faut et envoyez votre demande." },
+        { "title": "Nous confirmons", "text": "Pour un tour, la couleur et la personnalisation se règlent par téléphone. Vous recevez ensuite par e-mail le total, les frais de port et le délai." },
         { "title": "Vous réglez par virement", "text": "Le règlement lance la fabrication de votre tour ou l'expédition de vos pièces." },
         { "title": "Livraison ou retrait", "text": "Colis pour les pièces, messagerie spécialisée ou retrait à l'atelier pour les tours." }
       ]
@@ -55,7 +55,8 @@
       "title": "Une question avant de commander ?",
       "lead": "Compatibilité d'une pièce, choix entre Louise et Rosa, commande pour une école : écrivez-nous ou appelez l'atelier."
     },
-    "shipping_note": "Frais de port et délai confirmés par e-mail avant tout paiement. Règlement par virement."
+    "shipping_note": "Frais de port et délai confirmés par e-mail avant tout paiement. Règlement par virement.",
+    "customization_note": "Couleur et personnalisation : nous en convenons avec vous par téléphone au moment de la commande."
   },
   "en": {
     "meta_title": "COMUA — Pottery wheels made in France and spare parts",
@@ -83,7 +84,7 @@
     },
     "parts": {
       "title": "Find your spare part",
-      "lead": "Wheel heads, foot pedals, splash pans, batts — for COMUA wheels, Shimpo wheels and most wheels on the market."
+      "lead": "Wheel heads, foot pedals, splash pans, batts, sold individually — for our wheels and for most wheels on the market."
     },
     "fabrication": {
       "title": "100% made in France, with local components",
@@ -101,8 +102,8 @@
       "title": "Order in four steps",
       "lead": "No online payment: you know exactly what you are paying before you pay.",
       "items": [
-        { "title": "Put your order together", "text": "Wheel, colour, options, spare parts: add what you need and send your request." },
-        { "title": "We confirm by email", "text": "You receive the total, the shipping costs and the manufacturing lead time." },
+        { "title": "Put your order together", "text": "Wheel, options, spare parts: add what you need and send your request." },
+        { "title": "We confirm", "text": "For a wheel, the colour and any customisation are agreed by phone. You then receive the total, the shipping costs and the lead time by email." },
         { "title": "You pay by bank transfer", "text": "Payment starts the manufacture of your wheel or the dispatch of your parts." },
         { "title": "Delivery or collection", "text": "Parcel for parts, specialised freight carrier or collection from the workshop for wheels." }
       ]
@@ -111,6 +112,7 @@
       "title": "A question before ordering?",
       "lead": "Compatibility of a part, choosing between Louise and Rosa, an order for a school: write to us or call the workshop."
     },
-    "shipping_note": "Shipping costs and lead time confirmed by email before any payment. Payment by bank transfer."
+    "shipping_note": "Shipping costs and lead time confirmed by email before any payment. Payment by bank transfer.",
+    "customization_note": "Colour and customisation: we agree them with you by phone when you order."
   }
 }

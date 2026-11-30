@@ -1,0 +1,71 @@
+---
+import Container from './ui/Container.astro';
+import Photo from './ui/Photo.astro';
+import PhotoSlot from './ui/PhotoSlot.astro';
+import { resolveImage } from '../lib/images';
+import { getWorkshop } from '../lib/site';
+import type { Locale } from '../i18n';
+
+// Récit de fabrication de la page L'atelier : une rubrique = un titre, un texte et ses
+// photos (rubrique « L'atelier en images » de l'admin). Sans photo, la rubrique reste
+// un simple texte ; la mosaïque apparaît dès la première photo.
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const sections = getWorkshop(locale).map(section => ({
+  ...section,
+  paragraphs: section.text.split(/\n\s*\n/).filter(Boolean),
+  photos: section.photos.map(photo => ({ ...photo, image: resolveImage(photo.image) })),
+}));
+---
+
+<div class="mt-12 border-y border-rule lg:mt-16">
+  {sections.map((section, index) => {
+    const [first, ...others] = section.photos;
+    const illustrated = Boolean(first) || import.meta.env.DEV;
+    return (
+      <section class="border-rule py-12 lg:py-16 [&:not(:first-child)]:border-t">
+        <Container class={`grid gap-8 ${illustrated ? 'lg:grid-cols-[1fr_1.45fr] lg:gap-14' : ''}`}>
+          <div class="max-w-2xl">
+            <p class="mono text-sm font-medium text-action" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+            <h2 class="mt-2 text-2xl sm:text-3xl">{section.title}</h2>
+            {section.paragraphs.map(paragraph => <p class="mt-4 text-ink-2">{paragraph}</p>)}
+          </div>
+
+          {!first && <PhotoSlot label={`Rubrique « ${section.title} » — une ou plusieurs photos`} />}
+          {first && others.length === 0 && (
+            <Photo
+              image={first.image}
+              alt={first.alt}
+              caption={first.caption || undefined}
+              ratio={first.image.width > first.image.height ? '3/2' : '1/1'}
+              width={660}
+              sizes="(min-width: 1024px) 660px, 100vw"
+            />
+          )}
+          {/* Mosaïque : la première photo en grand, les suivantes en vignettes carrées. */}
+          {others.length > 0 && (
+            <ul class:list={['grid gap-3', others.length === 1 ? 'grid-cols-2' : 'grid-cols-3']}>
+              {section.photos.map((photo, rank) => {
+                const lead = rank === 0 && others.length > 1;
+                return (
+                  <li class:list={[lead && 'col-span-2 row-span-2']}>
+                    <Photo
+                      image={photo.image}
+                      alt={photo.alt}
+                      caption={photo.caption || undefined}
+                      ratio="1/1"
+                      width={lead ? 440 : 320}
+                      sizes={lead ? '(min-width: 1024px) 440px, 66vw' : '(min-width: 1024px) 220px, 50vw'}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Container>
+      </section>
+    );
+  })}
+</div>

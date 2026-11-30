@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from './ui/Container.astro';
 import Breadcrumbs from './ui/Breadcrumbs.astro';
 import Photo from './ui/Photo.astro';
+import Gallery from './Gallery.astro';
 import Availability from './ui/Availability.astro';
 import SpecTable from './SpecTable.astro';
 import AddToOrder from './AddToOrder.astro';
@@ -24,7 +25,7 @@ const section = isWheel
   ? { label: t('nav.wheels', locale), frPath: '/tours-de-potier/' }
   : { label: t('nav.parts', locale), frPath: '/pieces-detachees/' };
 const url = `${siteUrl}${product.path}`;
-const [mainImage, ...moreImages] = product.images;
+const [mainImage] = product.images;
 
 const schemaAvailability = {
   'en-stock': 'https://schema.org/InStock',
@@ -80,16 +81,7 @@ const structuredData = {
     <Breadcrumbs locale={locale} items={[{ label: section.label, href: localePath(section.frPath, locale) }, { label: product.name }]} />
 
     <div class="mt-6 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-      <div class="space-y-4">
-        <Photo image={mainImage} alt={product.name} ratio={isWheel ? '4/3' : '1/1'} width={620} sizes="(min-width: 1024px) 620px, 100vw" priority />
-        {moreImages.length > 0 && (
-          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {moreImages.map((image, index) => (
-              <Photo image={image} alt={`${product.name} — ${t('product.photo', locale)} ${index + 2}`} ratio="1/1" width={300} sizes="(min-width: 640px) 200px, 50vw" />
-            ))}
-          </div>
-        )}
-      </div>
+      <Gallery locale={locale} images={product.images} name={product.name} ratio={isWheel ? '4/3' : '1/1'} />
 
       <div>
         <p class="eyebrow">{isWheel ? t('product.kind_wheel', locale) : t(`finder.types.${product.type}`, locale)}</p>

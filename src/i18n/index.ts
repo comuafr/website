@@ -1,6 +1,7 @@
 import fr from './translations/fr.json';
 import en from './translations/en.json';
 import { routeMap, reverseRouteMap, locales, defaultLocale, type Locale, type RouteKey } from './routes';
+import { frenchSpacing } from '../lib/typography.js';
 
 export { routeMap, reverseRouteMap, locales, defaultLocale };
 export type { Locale, RouteKey };
@@ -31,7 +32,7 @@ function lookup(obj: unknown, path: string): string | undefined {
  */
 export function t(key: string, locale: Locale = defaultLocale, vars: Record<string, string | number> = {}): string {
   const text = lookup(translations[locale], key) ?? lookup(translations.fr, key) ?? key;
-  return text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
+  return frenchSpacing(text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match)));
 }
 
 function splitSuffix(path: string): [string, string] {

@@ -35,10 +35,11 @@ Ouvrir `https://comua.fr/admin/` (en local : `http://localhost:4321/admin/index.
 | Rubrique | Fichiers | Ce qu'on y change |
 |---|---|---|
 | Tours | `src/content/wheels/` | prix, photos, délai, options, fiche technique, description |
-| Pièces détachées | `src/content/parts/` | idem + type, compatibilité, référence, plan coté |
+| Pièces détachées | `src/content/parts/` | idem + catégorie, compatibilité, référence, plan coté |
 | Pages | `src/content/pages/` | L'atelier, FAQ, CGV, mentions légales, retours |
-| Accueil et textes communs | `src/content/site/home.json` | textes et photos d'accueil, note de livraison |
-| Réglages | `src/content/site/settings.json` | coordonnées, identité légale, adresse Formspree |
+| Accueil et textes communs | `src/content/site/home.json` | textes et photos d'accueil, notes de livraison et de personnalisation |
+| L'atelier en images | `src/content/site/atelier.json` | rubriques illustrées de la page L'atelier (titre, texte, photos) |
+| Réglages | `src/content/site/settings.json` | coordonnées, identité légale, adresse Formspree, filtres des pièces |
 
 **Une seule saisie pour les deux langues** : prix, photos, disponibilité, poids, compatibilité ne
 sont que dans le fichier français (`fr/`). Le fichier anglais (`en/`) ne contient que des textes ;
@@ -49,7 +50,23 @@ l'accueil, les données structurées et `llms.txt` le lisent ; ne jamais recopie
 (`npm run check` le signale).
 
 **Photos** : envoyées dans `src/assets/uploads/` (converties en WebP par l'admin), puis déclinées en
-AVIF/WebP aux bonnes tailles au build.
+AVIF/WebP aux bonnes tailles au build. Elles ont trois places :
+
+- **fiche d'un tour ou d'une pièce** — champ Photos : la première est la photo principale, les
+  suivantes forment une galerie à vignettes ;
+- **page L'atelier** — rubrique « L'atelier en images » : chaque rubrique (usinage, montage…) affiche
+  son texte et ses photos ; sans photo, elle reste un simple texte ;
+- **accueil** — la première photo de chaque rubrique de l'atelier y est reprise (quatre au plus).
+
+En aperçu local (`npm run dev`), un cadre en pointillés signale chaque emplacement encore vide ; il
+n'apparaît jamais sur le site en ligne.
+
+**Pièces détachées** : la page range les pièces par catégorie. Les catégories encore vides sont
+annoncées « sur demande » en bas de page. Les filtres et la recherche sont masqués tant que le
+catalogue est court : case « Afficher les filtres » dans Réglages → Catalogue.
+
+**Tours** : la couleur et la personnalisation se règlent par téléphone (note modifiable dans
+« Accueil et textes communs »). Le téléphone est donc obligatoire pour commander un tour.
 
 ## Organisation du code
 
@@ -58,7 +75,9 @@ public/admin/            interface d'administration (index.html + config.yml)
 public/_redirects        redirections 301 des anciennes adresses
 src/content.config.ts    schémas du contenu
 src/lib/catalog.ts       fusion champs partagés + textes traduits → getWheels(), getParts()
-src/lib/options.ts       options proposées à la commande (couleur, ergots, striage…)
+src/lib/options.ts       options proposées à la commande (ergots, striage…) et catégories de pièces
+src/lib/site.ts          réglages, textes d'accueil, rubriques de l'atelier
+src/lib/typography.js    espaces insécables de la typographie française, posées à l'affichage
 src/i18n/                adresses traduites (routes.json) et textes d'interface (translations/)
 src/pages/[...locale]/   un gabarit par page, pour le français (sans préfixe) et l'anglais (/en)
 src/scripts/basket.ts    panier du bon de commande (localStorage)
@@ -69,8 +88,9 @@ scripts/check-site.mjs   contrôles après build
 ### Ajouter…
 
 - **une pièce** : dans l'admin, rubrique Pièces détachées → Nouveau. Rien à coder.
-- **un type de pièce** : `src/content.config.ts` (liste `type`), `public/admin/config.yml` et
-  `finder.types` dans les deux fichiers de traduction.
+- **une catégorie de pièce** : `src/lib/part-types.json` (l'ordre est celui de la page),
+  `public/admin/config.yml` et `finder.types` dans les deux fichiers de traduction
+  (`npm run check` vérifie que les trois listes concordent).
 - **une option de commande** : `src/lib/options.ts`, `public/admin/config.yml` et `options.*` dans
   les traductions.
 - **une page ou une adresse** : `src/i18n/routes.json` ; si une adresse change, ajouter l'ancienne

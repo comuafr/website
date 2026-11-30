@@ -61,14 +61,11 @@
     "parts_for_lead": "Chaque pièce se remplace avec des outils courants. Toutes sont vendues à l'unité.",
     "all_parts_for": "Toutes les pièces pour {model}",
     "see_wheel": "Voir le {name}",
-    "back_to_parts": "Toutes les pièces détachées"
+    "back_to_parts": "Toutes les pièces détachées",
+    "other_brands": "+ autres marques",
+    "show_photo": "Afficher la photo {n}"
   },
   "options": {
-    "couleur": {
-      "label": "Couleur souhaitée (gratuit)",
-      "placeholder": "Ex. rouge RAL 3020, vert d'eau…",
-      "short": "Couleur"
-    },
     "ergots": {
       "label": "Girelle à ergots amovibles (gratuit)",
       "short": "Girelle à ergots amovibles"
@@ -131,7 +128,8 @@
     "print": "Imprimer le récapitulatif",
     "back_home": "Retour à l'accueil",
     "next_steps": "La suite",
-    "mail_subject": "Demande de commande"
+    "mail_subject": "Demande de commande",
+    "phone_help": "Nécessaire pour un tour : la couleur et la personnalisation se règlent par téléphone."
   },
   "form": {
     "required_note": "Les champs marqués d'un * sont obligatoires.",
@@ -171,10 +169,10 @@
   },
   "parts": {
     "meta_title": "Pièces détachées pour tour de potier — girelle, pédale, bac, rondeau — COMUA",
-    "meta_description": "Pièces détachées et accessoires pour tours de potier COMUA, Shimpo et la plupart des tours du marché : girelles, pédales, bacs de récupération, rondeaux. Vendues à l'unité.",
+    "meta_description": "Pièces détachées et accessoires pour tours de potier : girelles, pédales, bacs de récupération, rondeaux. Pour les tours COMUA et la plupart des tours du marché. Vendues à l'unité.",
     "eyebrow": "Vendues à l'unité",
     "title": "Pièces détachées",
-    "lead": "Pour les tours COMUA, Shimpo et la plupart des tours du marché. Filtrez par tour ou par type de pièce, ou cherchez directement."
+    "lead": "Pour les tours COMUA et la plupart des tours du marché. Chaque fiche indique les tours compatibles."
   },
   "finder": {
     "search_label": "Rechercher une pièce",
@@ -187,10 +185,12 @@
     "types": {
       "girelles": "Girelles",
       "rondeaux": "Rondeaux",
-      "pedales": "Pédales",
       "bacs": "Bacs",
-      "motorisation": "Motorisation",
-      "electrique": "Électrique",
+      "pedales": "Pédales",
+      "moto-reducteurs": "Moto-réducteurs",
+      "variateurs": "Variateurs",
+      "boutonnerie": "Boutonnerie",
+      "axes-paliers": "Axes et paliers",
       "visserie": "Visserie",
       "autre": "Autres pièces"
     },
@@ -200,8 +200,9 @@
     "empty_text": "Essayez un autre terme ou retirez un filtre — ou demandez-nous directement.",
     "reset": "Effacer les filtres",
     "missing_title": "Vous ne trouvez pas votre pièce ?",
-    "missing_text": "Moteur, variateur, palier, visserie : dites-nous ce qu'il vous faut et pour quel tour, nous vous répondons.",
-    "missing_cta": "Demander une pièce"
+    "missing_text": "Dites-nous ce qu'il vous faut et pour quel tour, nous vous répondons.",
+    "missing_cta": "Demander une pièce",
+    "on_request": "Pas encore en ligne, disponibles sur demande : {list}."
   },
   "contact": {
     "meta_title": "Contact — COMUA",

@@ -1,0 +1,32 @@
+{
+  "sections": [
+    {
+      "title": "Fabricant, pas revendeur",
+      "title_en": "A manufacturer, not a reseller",
+      "text": "COMUA conçoit et fabrique des tours de potier professionnels au 2 route du Burgaud, 82600 Aucamville, dans le Tarn-et-Garonne. Nous ne sommes pas un revendeur : chaque tour Louise ou Rosa est conçu, usiné, soudé, assemblé et testé dans notre atelier.\n\nL'entreprise a été fondée par Régis Portalez, ingénieur.",
+      "text_en": "COMUA designs and manufactures professional pottery wheels at 2 route du Burgaud, 82600 Aucamville, in the Tarn-et-Garonne department. We are not a reseller: every Louise or Rosa wheel is designed, machined, welded, assembled and tested in our workshop.\n\nThe company was founded by Régis Portalez, an engineer.",
+      "photos": []
+    },
+    {
+      "title": "L'usinage",
+      "title_en": "Machining",
+      "text": "L'axe inox et les pièces mécaniques sont tournés et fraisés sur nos machines françaises : un tour parallèle Ernault-Somua HN350 à visualisation numérique et une fraiseuse Somua Z1C.\n\nLes girelles, coulées en aluminium par la Fonderie de Roanne, sont reprises en usinage à l'atelier.",
+      "text_en": "The stainless-steel spindle and the mechanical parts are turned and milled on our French machines: an Ernault-Somua HN350 centre lathe with digital readout and a Somua Z1C milling machine.\n\nThe wheel heads, cast in aluminium by Fonderie de Roanne, are finish-machined in our workshop.",
+      "photos": []
+    },
+    {
+      "title": "La chaudronnerie et la soudure",
+      "title_en": "Sheet-metal work and welding",
+      "text": "Les structures acier sont découpées, formées sur une rouleuse Bombled 1000 × 3 mm et soudées sur place (TIG, MIG/MAG).",
+      "text_en": "The steel frames are cut, formed on a Bombled 1000 × 3 mm sheet-metal roller and welded on site (TIG, MIG/MAG).",
+      "photos": []
+    },
+    {
+      "title": "Le montage et le contrôle",
+      "title_en": "Assembly and inspection",
+      "text": "Chaque tour est assemblé autour d'un moto-réducteur 550 W IMO Jeambrun, fabricant français, puis testé sur nos bancs avant expédition.",
+      "text_en": "Every wheel is assembled around a 550 W geared motor from IMO Jeambrun, a French manufacturer, then tested on our benches before dispatch.",
+      "photos": []
+    }
+  ]
+}

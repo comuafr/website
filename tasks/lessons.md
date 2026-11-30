@@ -15,6 +15,15 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   robots ; l'API officielle `recherche-entreprises.api.gouv.fr/search?q=…` donne les mêmes données
   (SIREN, SIRET, forme juridique, dirigeant) — mais ni le capital ni le greffe.
 - Ne jamais pousser sans accord explicite (CLAUDE.md).
+- **Dimensionner l'interface au contenu réel.** Correction du 30/11/2026 : filtres par tour, par type
+  et recherche pour quatre pièces, c'était trop. Ranger par catégorie d'abord ; garder les filtres
+  derrière un réglage pour le jour où le catalogue les justifie.
+- **Ne pas faire la publicité d'un concurrent.** Correction du 30/11/2026 : Shimpo, en quasi-monopole,
+  était cité partout (accueil, fiches tour, filtres). Ne nommer une autre marque que là où c'est une
+  information de compatibilité pour une pièce précise.
+- **La personnalisation se règle de vive voix.** Correction du 30/11/2026 : pas de champ libre
+  « couleur » sur la fiche tour ; le propriétaire convient de la couleur par téléphone. Avant
+  d'ajouter un champ de saisie, se demander comment il traite vraiment ce point avec ses clients.
 
 ## Technique
 - **Astro hisse `getStaticPaths` hors du composant** : l'écrire en `export function`, et n'y
@@ -24,5 +33,10 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
 - **Sveltia CMS 5 exige un navigateur récent** (conversion Base64 de `Uint8Array`, Chrome 140+).
   Tester l'admin avec le navigateur réellement installé avant de l'annoncer comme utilisable.
 - **Recherche côté client** : normaliser accents ET tirets (« 0–10 » doit se trouver avec « 0-10 »).
+- **Relire ses captures d'écran jusqu'au détail** : un « : » seul en début de ligne a révélé que le
+  site n'avait aucune espace insécable. Corrigé à l'affichage (`src/lib/typography.js`), pas dans
+  les contenus, pour que l'admin reste simple à saisir.
+- **Le dossier temporaire de la session peut être vidé** (redémarrage) : scripts de test et
+  navigateur piloté sont à réinstaller ; ne rien y laisser d'indispensable.
 - **Un test qui échoue n'est pas forcément un défaut du site** : distinguer l'artefact du test
   (requêtes bloquées, fins de ligne CRLF) du vrai problème avant de corriger.

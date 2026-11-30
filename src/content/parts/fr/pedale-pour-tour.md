@@ -1,6 +1,6 @@
 ---
 name: Pédale de commande 0–10 V
-summary: Pédale de rechange pour tour de potier. Potentiomètre 0–10 V, contrôle progressif de la vitesse. Compatible COMUA, Shimpo et la plupart des tours du marché.
+summary: Pédale de rechange pour tour de potier. Potentiomètre 0–10 V, contrôle progressif de la vitesse. Compatible avec nos tours et la plupart des tours du marché.
 price: 79
 images:
   - /src/assets/uploads/pedale.jpg
@@ -24,6 +24,6 @@ La **pédale pour tour** est un potentiomètre 0–10 V qui permet un contrôle 
 
 ### Compatibilité
 
-Compatible avec nos tours Louise et Rosa, les tours **Shimpo** et la plupart des tours de potier du marché qui utilisent un signal de pilotage 0–10 V. Si la pédale d'origine de votre tour est en panne, c'est généralement le remplacement le plus simple : débrancher l'ancienne, brancher la nouvelle, aucun réglage.
+Compatible avec nos tours Louise et Rosa, les tours Shimpo et la plupart des tours de potier du marché qui utilisent un signal de pilotage 0–10 V. Si la pédale d'origine de votre tour est en panne, c'est généralement le remplacement le plus simple : débrancher l'ancienne, brancher la nouvelle, aucun réglage.
 
 En cas de doute sur la compatibilité avec votre tour, [contactez-nous](/contact/?sujet=piece).

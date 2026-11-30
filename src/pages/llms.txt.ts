@@ -45,7 +45,7 @@ Comparatif des modèles : ${link(localePath('/tours-de-potier/', 'fr'))}
 
 ## Pièces détachées
 
-Vendues à l'unité. Recherche par tour ou par type : ${link(localePath('/pieces-detachees/', 'fr'))}
+Vendues à l'unité : ${link(localePath('/pieces-detachees/', 'fr'))}
 
 ${parts.map(part => `${product(part)} (${compatibility(part.slug)})`).join('\n')}
 

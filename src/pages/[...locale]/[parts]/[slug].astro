@@ -22,7 +22,7 @@ const fitted = wheels.filter(wheel => part.fits.includes(wheel.slug));
 <ProductView locale={locale} product={part}>
   <div slot="badges" class="mt-4">
     <p class="mb-1.5 text-sm font-semibold">{t('product.compatible_with', locale)}</p>
-    <CompatBadges locale={locale} part={part} wheels={wheels} />
+    <CompatBadges locale={locale} part={part} wheels={wheels} brands />
   </div>
 
   <div slot="after-specs" class="mt-8 space-y-2 text-[0.9375rem]">

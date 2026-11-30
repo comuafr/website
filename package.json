@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "js-yaml": "^4.1.1",
     "typescript": "^5.9.3"
   }
 }

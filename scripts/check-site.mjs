@@ -3,10 +3,12 @@
 //  2. chaque redirection de public/_redirects pointe vers une page existante ;
 //  3. chaque clé de traduction utilisée dans le code existe en français et en anglais ;
 //  4. aucun prix n'est recopié en dur dans un texte (source unique : la fiche du produit) ;
-//  5. liste des marqueurs [À COMPLÉTER] restants (avertissement, bloquant avec --strict).
+//  5. liste des marqueurs [À COMPLÉTER] restants (avertissement, bloquant avec --strict) ;
+//  6. les catégories de pièces sont les mêmes dans le schéma, les traductions et l'admin.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import yaml from 'js-yaml';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -106,6 +108,23 @@ for (const { path, price } of prices) {
 for (const file of content) {
   const count = readFileSync(file, 'utf8').split('[À COMPLÉTER]').length - 1;
   if (count) (strict ? errors : warnings).push(`${count} marqueur(s) [À COMPLÉTER] dans ${file.slice(root.length + 1)}`);
+}
+
+// 6. Catégories de pièces
+const readJson = path => JSON.parse(readFileSync(join(root, path), 'utf8'));
+const partTypes = readJson('src/lib/part-types.json');
+const admin = yaml.load(readFileSync(join(root, 'public/admin/config.yml'), 'utf8'));
+const adminTypes = admin.collections
+  .find(collection => collection.name === 'parts')
+  .fields.find(field => field.name === 'type')
+  .options.map(option => option.value);
+const sameList = (a, b) => a.length === b.length && a.every((value, index) => value === b[index]);
+if (!sameList(partTypes, adminTypes)) {
+  errors.push(`Catégories de pièces différentes entre src/lib/part-types.json et public/admin/config.yml : ${partTypes} ≠ ${adminTypes}`);
+}
+for (const locale of ['fr', 'en']) {
+  const labelled = Object.keys(readJson(`src/i18n/translations/${locale}.json`).finder.types);
+  if (!sameList(partTypes, labelled)) errors.push(`Catégories de pièces sans libellé (${locale}) : ${partTypes} ≠ ${labelled}`);
 }
 
 console.log(`${pages.length} pages, ${linkCount} liens internes, ${redirects.length} redirections, ${usedKeys.size} clés de traduction contrôlés.`);

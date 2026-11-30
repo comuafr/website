@@ -61,14 +61,11 @@
     "parts_for_lead": "Every part can be replaced with common tools. All are sold individually.",
     "all_parts_for": "All parts for {model}",
     "see_wheel": "View the {name}",
-    "back_to_parts": "All spare parts"
+    "back_to_parts": "All spare parts",
+    "other_brands": "+ other brands",
+    "show_photo": "Show photo {n}"
   },
   "options": {
-    "couleur": {
-      "label": "Colour of your choice (free)",
-      "placeholder": "E.g. red RAL 3020, sea green…",
-      "short": "Colour"
-    },
     "ergots": {
       "label": "Wheel head with removable bat pins (free)",
       "short": "Wheel head with removable bat pins"
@@ -131,7 +128,8 @@
     "print": "Print this summary",
     "back_home": "Back to home",
     "next_steps": "What happens next",
-    "mail_subject": "Order request"
+    "mail_subject": "Order request",
+    "phone_help": "Required for a wheel: the colour and any customisation are agreed by phone."
   },
   "form": {
     "required_note": "Fields marked with * are required.",
@@ -171,10 +169,10 @@
   },
   "parts": {
     "meta_title": "Pottery wheel spare parts — wheel head, foot pedal, splash pan, batt — COMUA",
-    "meta_description": "Spare parts and accessories for COMUA and Shimpo pottery wheels and most wheels on the market: wheel heads, foot pedals, splash pans, batts. Sold individually.",
+    "meta_description": "Spare parts and accessories for pottery wheels: wheel heads, foot pedals, splash pans, batts. For COMUA wheels and most wheels on the market. Sold individually.",
     "eyebrow": "Sold individually",
     "title": "Spare parts",
-    "lead": "For COMUA wheels, Shimpo wheels and most wheels on the market. Filter by wheel or by type of part, or search directly."
+    "lead": "For COMUA wheels and most wheels on the market. Each part's page lists the compatible wheels."
   },
   "finder": {
     "search_label": "Search for a part",
@@ -187,10 +185,12 @@
     "types": {
       "girelles": "Wheel heads",
       "rondeaux": "Batts",
-      "pedales": "Foot pedals",
       "bacs": "Splash pans",
-      "motorisation": "Drive",
-      "electrique": "Electrical",
+      "pedales": "Foot pedals",
+      "moto-reducteurs": "Geared motors",
+      "variateurs": "Speed controllers",
+      "boutonnerie": "Buttons and switches",
+      "axes-paliers": "Spindles and bearings",
       "visserie": "Fasteners",
       "autre": "Other parts"
     },
@@ -200,8 +200,9 @@
     "empty_text": "Try another term or remove a filter — or simply ask us.",
     "reset": "Clear filters",
     "missing_title": "Can't find your part?",
-    "missing_text": "Motor, speed controller, bearing, fasteners: tell us what you need and for which wheel, and we will get back to you.",
-    "missing_cta": "Ask for a part"
+    "missing_text": "Tell us what you need and for which wheel, and we will get back to you.",
+    "missing_cta": "Ask for a part",
+    "on_request": "Not yet listed online, available on request: {list}."
   },
   "contact": {
     "meta_title": "Contact — COMUA",

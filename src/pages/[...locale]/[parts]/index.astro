@@ -6,6 +6,8 @@ import PartRow from '../../../components/PartRow.astro';
 import { t, localePath, localizedPaths, type Locale } from '../../../i18n';
 import { getWheels, getParts } from '../../../lib/catalog';
 import { normalizeSearch } from '../../../lib/normalize';
+import { partTypes } from '../../../lib/options';
+import { settings } from '../../../lib/site';
 
 export function getStaticPaths() {
   return localizedPaths('parts', 'pieces-detachees');
@@ -14,21 +16,36 @@ export function getStaticPaths() {
 const { locale } = Astro.props as { locale: Locale };
 const wheels = await getWheels(locale);
 const parts = await getParts(locale);
+const typeLabel = (type: string) => t(`finder.types.${type}`, locale);
 
+// La liste est rangée par catégorie. Une catégorie encore vide n'a pas de section :
+// elle est annoncée « sur demande » en bas de page jusqu'à l'arrivée de sa première pièce.
+const groups = partTypes
+  .map(type => ({ type, label: typeLabel(type), parts: parts.filter(part => part.type === type) }))
+  .filter(group => group.parts.length > 0);
+const onRequest = partTypes
+  .filter(type => type !== 'autre' && !parts.some(part => part.type === type))
+  .map(type => typeLabel(type).toLowerCase());
+
+// Filtres et recherche : utiles quand le catalogue grossit, masqués d'ici là
+// (case « Afficher les filtres » dans les Réglages de l'admin).
+const showFilters = settings.catalog.partsFilters;
 const brands = [...new Set(parts.flatMap(part => part.otherBrands))];
-const wheelChoices = [
-  { value: '', label: t('finder.all_wheels', locale) },
-  ...wheels.map(wheel => ({ value: wheel.slug, label: wheel.model })),
-  ...brands.map(brand => ({ value: normalizeSearch(brand), label: brand })),
-];
-const types = [...new Set(parts.map(part => part.type))];
-const typeChoices = [
-  { value: '', label: t('finder.all_types', locale) },
-  ...types.map(type => ({ value: type, label: t(`finder.types.${type}`, locale) })),
-];
-const groups = [
-  { name: 'tour', legend: t('finder.by_wheel', locale), choices: wheelChoices },
-  { name: 'type', legend: t('finder.by_type', locale), choices: typeChoices },
+const filters = [
+  {
+    name: 'tour',
+    legend: t('finder.by_wheel', locale),
+    choices: [
+      { value: '', label: t('finder.all_wheels', locale) },
+      ...wheels.map(wheel => ({ value: wheel.slug, label: wheel.model })),
+      ...brands.map(brand => ({ value: normalizeSearch(brand), label: brand })),
+    ],
+  },
+  {
+    name: 'type',
+    legend: t('finder.by_type', locale),
+    choices: [{ value: '', label: t('finder.all_types', locale) }, ...groups.map(group => ({ value: group.type, label: group.label }))],
+  },
 ];
 ---
 
@@ -48,53 +65,74 @@ const groups = [
       <p class="mt-4 text-lg text-ink-2">{t('parts.lead', locale)}</p>
     </div>
 
-    <!-- Les filtres n'ont d'effet qu'avec JavaScript : ils restent masqués sinon, et la liste complète s'affiche. -->
-    <form data-finder hidden role="search" class="mt-10 grid gap-6 rounded-sm border border-rule bg-surface p-4 sm:p-6 lg:grid-cols-[1fr_1fr_1.1fr]">
-      {groups.map(group => (
-        <fieldset>
-          <legend class="label">{group.legend}</legend>
-          <div class="flex flex-wrap gap-2">
-            {group.choices.map((choice, index) => (
-              <label class="cursor-pointer">
-                <input type="radio" name={group.name} value={choice.value} checked={index === 0} class="peer sr-only" />
-                <span class="btn btn-quiet btn-sm peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-action">
-                  {choice.label}
-                </span>
-              </label>
-            ))}
+    {showFilters && (
+      <Fragment>
+        {/* Les filtres n'ont d'effet qu'avec JavaScript : ils restent masqués sinon, et la liste complète s'affiche. */}
+        <form data-finder hidden role="search" class="mt-10 grid gap-6 rounded-sm border border-rule bg-surface p-4 sm:p-6 lg:grid-cols-[1fr_1fr_1.1fr]">
+          {filters.map(filter => (
+            <fieldset>
+              <legend class="label">{filter.legend}</legend>
+              <div class="flex flex-wrap gap-2">
+                {filter.choices.map((choice, index) => (
+                  <label class="cursor-pointer">
+                    <input type="radio" name={filter.name} value={choice.value} checked={index === 0} class="peer sr-only" />
+                    <span class="btn btn-quiet btn-sm peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-action">
+                      {choice.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <div>
+            <label class="label" for="recherche">{t('finder.search_label', locale)}</label>
+            <input type="search" id="recherche" name="q" class="field" placeholder={t('finder.search_placeholder', locale)} autocomplete="off" />
           </div>
-        </fieldset>
+        </form>
+
+        <p
+          class="mono mt-8 text-xs uppercase tracking-[0.08em] text-ink-2"
+          role="status"
+          data-finder-count
+          data-one={t('finder.count_one', locale)}
+          data-many={t('finder.count_many', locale)}
+        >
+          {parts.length === 1 ? t('finder.count_one', locale) : t('finder.count_many', locale, { count: parts.length })}
+        </p>
+      </Fragment>
+    )}
+
+    <div class:list={['border-t border-rule-strong', showFilters ? 'mt-3' : 'mt-10']}>
+      {groups.map(group => (
+        <section
+          id={group.type}
+          data-part-group
+          aria-labelledby={`categorie-${group.type}`}
+          class="grid scroll-mt-24 border-b border-rule-strong lg:grid-cols-[12rem_1fr] lg:gap-x-10"
+        >
+          <h2 id={`categorie-${group.type}`} class="eyebrow self-start pt-6">{group.label}</h2>
+          <ul class="[&>li:last-child]:border-b-0">
+            {group.parts.map(part => <PartRow locale={locale} part={part} wheels={wheels} />)}
+          </ul>
+        </section>
       ))}
-      <div>
-        <label class="label" for="recherche">{t('finder.search_label', locale)}</label>
-        <input type="search" id="recherche" name="q" class="field" placeholder={t('finder.search_placeholder', locale)} autocomplete="off" />
-      </div>
-    </form>
-
-    <p
-      class="mono mt-8 text-xs uppercase tracking-[0.08em] text-ink-2"
-      role="status"
-      data-finder-count
-      data-one={t('finder.count_one', locale)}
-      data-many={t('finder.count_many', locale)}
-    >
-      {parts.length === 1 ? t('finder.count_one', locale) : t('finder.count_many', locale, { count: parts.length })}
-    </p>
-
-    <ul class="mt-3 border-t border-rule-strong">
-      {parts.map(part => <PartRow locale={locale} part={part} wheels={wheels} />)}
-    </ul>
-
-    <div data-finder-empty hidden class="border-b border-rule py-10">
-      <p class="text-lg font-semibold">{t('finder.empty_title', locale)}</p>
-      <p class="mt-1 text-ink-2">{t('finder.empty_text', locale)}</p>
-      <button type="button" data-finder-reset class="btn btn-secondary btn-sm mt-4">{t('finder.reset', locale)}</button>
     </div>
+
+    {showFilters && (
+      <div data-finder-empty hidden class="border-b border-rule py-10">
+        <p class="text-lg font-semibold">{t('finder.empty_title', locale)}</p>
+        <p class="mt-1 text-ink-2">{t('finder.empty_text', locale)}</p>
+        <button type="button" data-finder-reset class="btn btn-secondary btn-sm mt-4">{t('finder.reset', locale)}</button>
+      </div>
+    )}
 
     <aside class="notice mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p class="font-semibold">{t('finder.missing_title', locale)}</p>
         <p class="mt-1 text-ink-2">{t('finder.missing_text', locale)}</p>
+        {onRequest.length > 0 && (
+          <p class="mt-1 text-ink-2" data-on-request>{t('finder.on_request', locale, { list: onRequest.join(', ') })}</p>
+        )}
       </div>
       <a href={localePath('/contact/?sujet=piece', locale)} class="btn btn-primary shrink-0">{t('finder.missing_cta', locale)}</a>
     </aside>
@@ -106,6 +144,7 @@ const groups = [
 
   const form = document.querySelector<HTMLFormElement>('form[data-finder]');
   const items = [...document.querySelectorAll<HTMLElement>('[data-part]')];
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-part-group]')];
   const count = document.querySelector<HTMLElement>('[data-finder-count]');
   const empty = document.querySelector<HTMLElement>('[data-finder-empty]');
 
@@ -127,6 +166,7 @@ const groups = [
         item.hidden = !matches;
         if (matches) visible += 1;
       }
+      for (const section of sections) section.hidden = !section.querySelector('[data-part]:not([hidden])');
 
       empty.hidden = visible > 0;
       count.textContent = visible === 1 ? count.dataset.one! : count.dataset.many!.replace('{count}', String(visible));

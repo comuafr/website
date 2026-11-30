@@ -1,0 +1,20 @@
+---
+// Emplacement réservé à des photos pas encore envoyées. Il ne s'affiche qu'en aperçu
+// local (`npm run dev`) : le site en ligne ne montre jamais de cadre vide.
+interface Props {
+  label: string;
+  class?: string;
+}
+const { label, class: className = '' } = Astro.props;
+---
+
+{import.meta.env.DEV && (
+  <div
+    data-photo-slot
+    class:list={['flex min-h-44 flex-col items-center justify-center gap-1.5 rounded-sm border border-dashed border-rule-strong bg-surface p-6 text-center', className]}
+  >
+    <p class="mono text-xs font-medium uppercase tracking-[0.08em]">Emplacement photos</p>
+    <p class="text-sm text-ink-2">{label}</p>
+    <p class="mono text-[0.6875rem] text-ink-2">Repère visible en aperçu local uniquement</p>
+  </div>
+)}

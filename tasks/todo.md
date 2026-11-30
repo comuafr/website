@@ -32,6 +32,23 @@ Plan validé le 29/11/2026. Branche de travail : `refonte`. Les phases précéde
 - [x] Panier, options (couleur, ergots, striage, perçage, diamètre), bon de commande
 - [x] Envoi Formspree en AJAX, confirmation sur place, repli par e-mail en cas d'échec
 
+## Retours du propriétaire sur l'aperçu (30/11/2026)
+- [x] Pièces détachées : filtres et recherche masqués (réglage `catalog.partsFilters` pour les
+      réafficher), liste rangée par catégorie
+- [x] Catégories prêtes pour les prochaines pièces : moto-réducteurs, variateurs, boutonnerie,
+      axes et paliers ; les catégories encore vides sont annoncées « sur demande »
+- [x] Fiche tour : champ « Couleur souhaitée » supprimé, remplacé par une note « personnalisation
+      par téléphone » (modifiable dans l'admin) ; téléphone obligatoire pour commander un tour
+- [x] Shimpo : retiré de l'accueil, des fiches tour, de L'atelier et des titres ; gardé seulement
+      sur les fiches des pièces compatibles et dans une réponse de la FAQ
+- [x] Place pour les photos : galerie sur les fiches produit, page L'atelier en rubriques
+      illustrées (rubrique « L'atelier en images » de l'admin), bande de photos sur l'accueil
+- [x] Typographie française : espaces insécables avant « : ; ! ? » posées à l'affichage
+- [x] Vérification : `npm run check`, 55 contrôles dans Chrome (site réel + copie d'essai avec
+      photos factices et filtres activés), captures d'écran
+- [ ] Recevoir les photos du propriétaire (atelier, usinage, montage, pièces) et les placer
+- [ ] Ajouter les moto-réducteurs, variateurs et la boutonnerie quand prix et photos sont connus
+
 ## Phase 5 — Mise en ligne (en attente du retour du propriétaire sur l'aperçu local)
 - [ ] Compléter `[À COMPLÉTER]` : capital social, médiateur de la consommation (Réglages de l'admin)
 - [ ] Vérifier RCS « Montauban » et n° de TVA (calculé depuis le SIREN) dans les Réglages
@@ -49,3 +66,14 @@ Plan validé le 29/11/2026. Branche de travail : `refonte`. Les phases précéde
   repli e-mail, filtres, contact, anglais, mobile 390 px, sans JavaScript) : tous passent.
 - Changer un prix : 1 fichier (10 auparavant pour 2 prix).
 - Non vérifiable en local : redirections Netlify, envoi réel Formspree, connexion GitHub de l'admin.
+
+## Bilan des retours (30/11/2026)
+
+- Vérifié : `npm run check` (0 erreur, 33 pages, 1 257 liens, catégories cohérentes entre schéma,
+  traductions et admin) ; 55 contrôles dans Chrome, tous réussis.
+- Les mosaïques de l'atelier, la galerie et la bande de l'accueil ont été vérifiées avec les six
+  photos existantes dans une copie d'essai : à revoir avec les vraies photos (cadrage carré des
+  vignettes, photos en portrait).
+- Choix faits sans consigne explicite, à confirmer : option « girelle à ergots » conservée sur la
+  fiche tour ; téléphone obligatoire pour un tour ; Shimpo encore cité sur les fiches girelle,
+  pédale et rondeau, et une fois dans la FAQ.

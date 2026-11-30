@@ -6,10 +6,12 @@ interface Props {
   locale: Locale;
   part: Part;
   wheels: Wheel[];
+  /** Nommer les autres marques compatibles (fiche de la pièce) ; sinon une simple mention (listes). */
+  brands?: boolean;
 }
-const { locale, part, wheels } = Astro.props;
+const { locale, part, wheels, brands = false } = Astro.props;
 const models = wheels.filter(wheel => part.fits.includes(wheel.slug)).map(wheel => wheel.model);
-const labels = [...models, ...part.otherBrands];
+const others = brands ? part.otherBrands : part.otherBrands.length ? [t('product.other_brands', locale)] : [];
 ---
 
 <p class="flex flex-wrap items-center gap-1.5">
@@ -17,6 +19,9 @@ const labels = [...models, ...part.otherBrands];
   {isUniversal(part) ? (
     <span class="tag tag-muted">{t('product.compat_check', locale)}</span>
   ) : (
-    labels.map(label => <span class="tag">{label}</span>)
+    <Fragment>
+      {models.map(model => <span class="tag">{model}</span>)}
+      {others.map(label => <span class:list={['tag', !brands && 'tag-muted']}>{label}</span>)}
+    </Fragment>
   )}
 </p>

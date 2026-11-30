@@ -28,6 +28,9 @@
     "formEndpoint": "https://formspree.io/f/mqeybeqe",
     "mediator": "[À COMPLÉTER]"
   },
+  "catalog": {
+    "partsFilters": false
+  },
   "hosting": {
     "name": "Netlify, Inc.",
     "address": "44 Montgomery Street, Suite 300, San Francisco, California 94104, États-Unis"

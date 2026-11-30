@@ -1,7 +1,8 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
-import { optionIds } from './lib/options';
+import { optionIds, partTypes } from './lib/options';
+import { frenchSpacing } from './lib/typography.js';
 
 // Chaque produit a un fichier français (champs partagés + textes) et, en option,
 // un fichier anglais qui ne contient que les textes. Voir src/lib/catalog.ts.
@@ -9,14 +10,17 @@ const slugFromPath = ({ entry }: { entry: string }) => entry.replace(/^.*\//, ''
 
 // L'admin peut écrire un champ facultatif vide (`''` ou `null`) : on le traite comme absent.
 const optionalText = z.string().nullish().transform(value => value || undefined);
+// Textes affichés : typographie française appliquée à la lecture (voir src/lib/typography.js).
+const display = z.string().transform(frenchSpacing);
+const optionalDisplay = optionalText.transform(value => value && frenchSpacing(value));
 const optionalNumber = z.number().positive().nullish().transform(value => value ?? undefined);
 const list = <T extends z.ZodType>(item: T) => z.array(item).nullish().transform(value => value ?? []);
 
-const spec = z.object({ label: z.string(), value: z.string() });
+const spec = z.object({ label: display, value: display });
 
 const text = {
   name: z.string(),
-  summary: z.string(),
+  summary: display,
   specs: list(spec),
 };
 
@@ -31,13 +35,13 @@ const shared = {
   order: z.number().default(0),
 };
 
-const wheelText = { ...text, tagline: z.string() };
+const wheelText = { ...text, tagline: display };
 // `model` est le nom court (« Louise ») : badges de compatibilité, filtres, colonnes du comparatif.
 const wheelShared = { ...shared, model: z.string(), plansUrl: optionalText };
 const partShared = {
   ...shared,
   reference: optionalText,
-  type: z.enum(['girelles', 'rondeaux', 'pedales', 'bacs', 'motorisation', 'electrique', 'visserie', 'autre']),
+  type: z.enum(partTypes),
   fits: list(z.string()),
   otherBrands: list(z.string()),
 };
@@ -65,10 +69,10 @@ export const collections = {
   pages: defineCollection({
     loader: glob({ pattern: '{fr,en}/*.md', base: './src/content/pages' }),
     schema: z.object({
-      title: z.string(),
-      subtitle: optionalText,
-      description: z.string(),
-      faqs: z.array(z.object({ q: z.string(), a: z.string() })).nullish().transform(value => (value?.length ? value : undefined)),
+      title: display,
+      subtitle: optionalDisplay,
+      description: display,
+      faqs: z.array(z.object({ q: display, a: display })).nullish().transform(value => (value?.length ? value : undefined)),
     }),
   }),
 };

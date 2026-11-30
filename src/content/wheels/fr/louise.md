@@ -10,7 +10,6 @@ availability: sur-commande
 leadTimeWeeks: 4
 weightKg: 35
 options:
-  - couleur
   - ergots
 plansUrl: https://github.com/comuafr/Louise
 order: 1
@@ -20,7 +19,7 @@ specs:
   - label: Variateur
     value: 0–290 tr/min, rotation réversible
   - label: Girelle
-    value: Ø295 mm aluminium (Fonderie de Roanne, France), striée, compatible Shimpo
+    value: Ø295 mm aluminium (Fonderie de Roanne, France), striée au centimètre
   - label: Axe
     value: Inox 25 mm, palier bronze fretté
   - label: Alimentation
@@ -44,14 +43,14 @@ specs:
 ### Conçu pour durer
 
 - **Moteur-réducteur** 550 W (IMO Jeambrun) piloté par un variateur de 0 à 290 tr/min, avec inverseur de sens de rotation.
-- **Girelle** Ø295 mm en aluminium, coulée par la [Fonderie de Roanne](https://roanne-fonderie.fr/), striée au centimètre et compatible Shimpo.
+- **Girelle** Ø295 mm en aluminium, coulée par la [Fonderie de Roanne](https://roanne-fonderie.fr/), striée au centimètre.
 - **Axe** inox 25 mm usiné dans notre atelier, monté sur un palier en bague de bronze fretté.
 - **Bac et girelle démontables** : vis de 8 mm, clé de 13 fournie.
 - **Hauteur réglable** grâce à quatre pieds.
 
 ### Fabriqué à la demande
 
-Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. Vous choisissez la couleur et les options au moment de commander, sans surcoût.
+Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. La couleur et la personnalisation se décident avec vous par téléphone au moment de la commande.
 
 ### Options
 
