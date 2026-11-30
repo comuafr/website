@@ -115,7 +115,7 @@ Mise en ligne :
 - [x] Devise de l'atelier rétablie : bandeau sur l'accueil, exergue de la page L'atelier, pied de
       page de toutes les pages ; modifiable dans l'admin (« Accueil et textes communs »)
 - [x] `/sitemap.xml` sert le plan du site (l'adresse réelle reste `/sitemap-index.xml`)
-- [ ] Pousser ces deux correctifs sur `main` (accord du propriétaire attendu)
+- [x] Devise et plan du site poussés sur `main` et vérifiés en production le 30/11/2026
 - [ ] Créer le jeton GitHub de l'admin (voir README) ; `backend.branch` reste `main`
 - [ ] Fermer le compte Snipcart ; resoumettre le sitemap dans Search Console
 
