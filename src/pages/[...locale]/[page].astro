@@ -6,12 +6,14 @@ import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import SpecTable from '../../components/SpecTable.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import Workshop from '../../components/Workshop.astro';
+import WarrantyFields from '../../components/WarrantyFields.astro';
+import GuaranteeNotice from '../../components/GuaranteeNotice.astro';
 import { t, localizedPaths, type Locale, type RouteKey } from '../../i18n';
 import { settings } from '../../lib/site';
 
 // Pages de texte gérées dans l'admin (rubrique « Pages »). Le nom du fichier est la clé de route.
 export async function getStaticPaths() {
-  const pageKeys: RouteKey[] = ['a-propos', 'faq', 'cgv', 'mentions-legales', 'politique-retours'];
+  const pageKeys: RouteKey[] = ['a-propos', 'faq', 'cgv', 'garantie', 'mentions-legales', 'politique-retours'];
   const pages = await getCollection('pages');
   return pageKeys.flatMap(key =>
     localizedPaths('page', key).map(({ params, props }) => ({
@@ -27,7 +29,8 @@ const { title, subtitle, description, faqs } = entry.data;
 const { Content } = await render(entry);
 const { company, hosting, orders } = settings;
 
-// Identité légale : une seule source (Réglages de l'admin), affichée sur les mentions légales et les CGV.
+// Identité légale : une seule source (Réglages de l'admin), affichée sur les mentions légales, les CGV
+// et le contrat de garantie, avec le rôle que COMUA y tient.
 const identity = [
   { label: t('legal.company', locale), value: `${company.legalName} (${company.name})` },
   { label: t('legal.form', locale), value: t('legal.form_value', locale, { form: company.legalForm, capital: company.capital.replaceAll(' ', '\u00a0') }) },
@@ -36,9 +39,11 @@ const identity = [
   { label: 'SIRET', value: company.siret },
   { label: 'RCS', value: company.rcs },
   { label: t('legal.vat', locale), value: company.vat },
-  { label: t('legal.director', locale), value: company.director },
+  { label: key === 'mentions-legales' ? t('legal.director', locale) : t('legal.manager', locale), value: company.director },
 ];
-const showIdentity = key === 'mentions-legales' || key === 'cgv';
+const identityTitle = { 'mentions-legales': t('legal.publisher', locale), cgv: t('legal.seller', locale), garantie: t('legal.guarantor', locale) }[key as string];
+// Encadré obligatoire des garanties légales : dans les CGV et dans le contrat de garantie commerciale.
+const showGuarantees = key === 'cgv' || key === 'garantie';
 // L'atelier alterne textes et photos sur toute la largeur ; les autres pages restent en colonne de lecture.
 const width = key === 'a-propos' ? 'page' : 'text';
 
@@ -63,9 +68,9 @@ const faqSchema = faqs && {
     <h1 class="mt-8 text-4xl sm:text-5xl">{title}</h1>
     {subtitle && <p class="mt-4 max-w-3xl text-lg text-ink-2">{subtitle}</p>}
 
-    {showIdentity && (
+    {identityTitle && (
       <section class="mt-10" aria-labelledby="identite">
-        <h2 id="identite" class="eyebrow mb-4">{key === 'cgv' ? t('legal.seller', locale) : t('legal.publisher', locale)}</h2>
+        <h2 id="identite" class="eyebrow mb-4">{identityTitle}</h2>
         <SpecTable rows={identity} />
         <p class="mt-4 text-[0.9375rem] text-ink-2">
           {t('legal.contact', locale)}
@@ -79,6 +84,8 @@ const faqSchema = faqs && {
         )}
       </section>
     )}
+
+    {key === 'garantie' && <WarrantyFields locale={locale} />}
 
     {faqs && (
       <div class="mt-10 border-t border-rule-strong">
@@ -99,7 +106,7 @@ const faqSchema = faqs && {
   {key === 'a-propos' && <Workshop locale={locale} />}
 
   <Container width={width} class="pb-16 lg:pb-24">
-    <div class="prose mt-10 max-w-3xl">
+    <div class="prose mt-10 max-w-3xl print:max-w-none">
       <Content />
     </div>
 
@@ -108,6 +115,8 @@ const faqSchema = faqs && {
         <strong class="text-ink">{t('legal.mediator', locale)}</strong> — {orders.mediator}
       </p>
     )}
+
+    {showGuarantees && <div class="max-w-3xl print:max-w-none"><GuaranteeNotice locale={locale} /></div>}
   </Container>
 
   {(key === 'faq' || key === 'a-propos') && <ContactBand locale={locale} />}

@@ -30,7 +30,8 @@
     "legal": "Mentions légales",
     "baseline": "Tours de potier conçus, usinés et assemblés en France. Pièces détachées à l'unité.",
     "phone": "Téléphone",
-    "email": "E-mail"
+    "email": "E-mail",
+    "warranty": "Garantie des tours"
   },
   "availability": {
     "sur-commande": "Fabriqué sur commande",
@@ -66,7 +67,8 @@
     "show_photo": "Afficher la photo {n}",
     "warranty": "Garantie",
     "warranty_value": "{years} ans",
-    "warranty_badge": "Garantie {years} ans"
+    "warranty_badge": "Garantie {years} ans",
+    "warranty_terms": "Voir les conditions de la garantie"
   },
   "options": {
     "ergots": {
@@ -249,11 +251,26 @@
     "director": "Directeur de la publication",
     "contact": "Contact :",
     "hosting": "Hébergement",
-    "mediator": "Médiateur de la consommation"
+    "mediator": "Médiateur de la consommation",
+    "guarantor": "Garant",
+    "guarantees": "Garanties légales",
+    "manager": "Gérant"
   },
   "error404": {
     "meta_title": "Page introuvable — COMUA",
     "title": "Page introuvable",
     "text": "La page que vous cherchez n'existe pas ou a été déplacée."
+  },
+  "warranty": {
+    "holder": "Bénéficiaire et tour garanti",
+    "per_wheel": "Le contrat remis avec chaque tour précise le nom du client, le modèle, le numéro de facture et la date de livraison.",
+    "client": "Client",
+    "adresse": "Adresse",
+    "tour": "Tour",
+    "facture": "N° de facture",
+    "livraison": "Date de livraison",
+    "print": "Imprimer ou enregistrer en PDF",
+    "fill_help": "Complétez les champs, puis imprimez : le contrat se remet avec le tour.",
+    "date_format": "jj/mm/aaaa"
   }
 }

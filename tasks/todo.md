@@ -54,15 +54,20 @@ Plan validé le 29/11/2026. Branche de travail : `refonte`. Les phases précéde
 ## Phase 5 — Mise en ligne (en attente du retour du propriétaire sur l'aperçu local)
 - [x] Capital social : 10 000 € (donné par le propriétaire le 30/11/2026)
 - [ ] Compléter `[À COMPLÉTER]` : médiateur de la consommation (Réglages de l'admin)
-- [ ] Vérifier RCS « Montauban » et n° de TVA (calculé depuis le SIREN) dans les Réglages
+- [x] N° de TVA FR65914806468 et capital de 10 000 € confirmés par l'annuaire officiel des entreprises
+- [ ] Confirmer le greffe (« RCS Montauban », déduit du département ; l'annuaire ne l'indique pas)
 - [ ] Relecture des CGV ; décider de l'exception de rétractation pour les tours personnalisés
-- [ ] Garantie 5 ans des tours (art. 9 des CGV, rédigé par moi) — à valider par le propriétaire :
-      étendue territoriale (`[À COMPLÉTER]`), ce qui est couvert et exclu, moteur et variateur
-      couverts 5 ans ou non, frais de transport. À faire vérifier : un fabricant qui garantit plus
-      de 2 ans relève de la « garantie commerciale de durabilité » (art. L. 217-23), à honorer
-      dans les mêmes conditions que la garantie légale
-- [ ] Remettre à chaque acheteur de tour un « contrat de garantie commerciale » écrit, au plus
-      tard à la livraison (art. L. 217-22 et D. 217-2/3) — document à préparer
+- [x] Garantie 5 ans : décisions du propriétaire (30/11/2026) — France ; moto-réducteur et
+      variateur couverts ; transport à la charge du client (hors garantie légale, où la loi
+      l'interdit). Contrat de garantie commerciale en page `/garantie/`, imprimable, prérempli
+      depuis l'e-mail de commande
+- [ ] Faire relire le contrat de garantie par un juriste ou la CCI : un fabricant qui garantit
+      plus de 2 ans relève de la « garantie commerciale de durabilité » (art. L. 217-23), à honorer
+      dans les mêmes conditions que la garantie légale — la clause « transport à la charge du
+      client » est le point à vérifier
+- [ ] Factures et liste des clients : décision du propriétaire attendue (logiciel de facturation
+      recommandé ; un outil maison demanderait serveur, stockage privé et service d'e-mail, et la
+      facturation électronique devient obligatoire à l'émission le 1er septembre 2027)
 - [ ] Compatibilité du bac (aujourd'hui « à vérifier ») ; dimensions du tour Rosa
 - [ ] Push de la branche → aperçu Netlify → test des redirections 301 en conditions réelles
 - [ ] `backend.branch` reste `main` ; créer le jeton GitHub de l'admin

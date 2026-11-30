@@ -57,6 +57,7 @@ ${home.steps.items.map((step, index) => `${index + 1}. ${step.title} — ${step.
 
 - [Bon de commande](${link(localePath('/commande/', 'fr'))})
 - [Conditions générales de vente](${link(localePath('/cgv/', 'fr'))})
+- [Contrat de garantie commerciale des tours](${link(localePath('/garantie/', 'fr'))})
 - [Retours et remboursements](${link(localePath('/politique-retours/', 'fr'))})
 - [Contact](${link(localePath('/contact/', 'fr'))})
 

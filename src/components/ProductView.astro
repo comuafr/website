@@ -99,7 +99,11 @@ const structuredData = {
           </p>
           <p class="flex flex-col items-start gap-1">
             <Availability locale={locale} availability={product.availability} leadTimeWeeks={product.leadTimeWeeks} />
-            {warrantyYears && <span class="status status-ok" data-warranty>{t('product.warranty_badge', locale, { years: warrantyYears })}</span>}
+            {warrantyYears && (
+              <a href={localePath('/garantie/', locale)} class="status status-ok underline decoration-rule-strong underline-offset-4 hover:decoration-ink" title={t('product.warranty_terms', locale)} data-warranty>
+                {t('product.warranty_badge', locale, { years: warrantyYears })}
+              </a>
+            )}
           </p>
         </div>
 

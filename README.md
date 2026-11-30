@@ -68,8 +68,18 @@ catalogue est court : case « Afficher les filtres » dans Réglages → Catalog
 **Tours** : la couleur et la personnalisation se règlent par téléphone (note modifiable dans
 « Accueil et textes communs »). Le téléphone est donc obligatoire pour commander un tour.
 La durée de garantie (champ « Garantie (années) » du tour) s'affiche près du prix, dans la fiche
-technique et le comparatif ; ses conditions sont à l'article 9 des CGV, avec l'encadré légal
-obligatoire (annexe à l'article D. 211-2 du Code de la consommation), à ne pas reformuler.
+technique et le comparatif.
+
+**Contrat de garantie commerciale** (`/garantie/`, rubrique Pages) : ses conditions se modifient
+dans l'admin. L'encadré légal sur les garanties (annexe à l'article D. 211-2 du Code de la
+consommation) est dans `src/components/GuaranteeNotice.astro`, hors de l'admin : il ne doit pas être
+reformulé. Il s'affiche à la fin des CGV et du contrat.
+
+Pour établir le contrat d'un client : chaque e-mail de commande d'un tour contient un lien
+« contrat_garantie » qui ouvre la page avec le nom, l'adresse et le tour déjà remplis ; compléter
+le n° de facture et la date de livraison, puis « Imprimer ou enregistrer en PDF ». Sans commande,
+ouvrir `/garantie/#remplir`. Les coordonnées passent par le fragment d'adresse (`#…`) : elles ne
+sont envoyées ni au serveur ni à la mesure d'audience.
 
 ## Organisation du code
 

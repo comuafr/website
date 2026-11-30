@@ -24,7 +24,7 @@ faqs:
   - q: How is a 35 kg or 45 kg wheel delivered?
     a: Light parts (wheel head, foot pedal, splash pan, batts) are sent as standard parcels. For the Louise (35 kg) and Rosa (45 kg) wheels, the weight and size exceed the limits of parcel pick-up points — delivery is by specialised freight carrier, or by collection from the workshop. The shipping costs are confirmed to you by email before any payment.
   - q: What warranty do you offer on the wheels?
-    a: Louise and Rosa wheels come with a 5-year warranty. It applies in addition to the legal guarantee of conformity (2 years) and the warranty against hidden defects, and spare parts remain available over the whole life of the wheel. The IMO Jeambrun motor and the standard components (variable-speed controller, bearings) have their own manufacturer warranties.
+    a: Louise and Rosa wheels delivered in France come with a 5-year warranty, including the geared motor and the speed controller. It applies in addition to the legal guarantee of conformity (2 years) and the warranty against hidden defects; its terms are set out in the commercial warranty contract supplied with every wheel. Spare parts remain available over the whole life of the wheel.
   - q: Can the colour or the options of the wheel be customised?
     a: Yes, at no extra cost. A custom colour and a wheel head with removable bat pins are offered free of charge, and wooden batts in the dimensions you want are available on request. Tick the bat-pin wheel head on the wheel's product page; the colour and any other customisation are agreed by phone when you order.
 ---

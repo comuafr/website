@@ -30,7 +30,8 @@
     "legal": "Legal notice",
     "baseline": "Pottery wheels designed, machined and assembled in France. Spare parts sold individually.",
     "phone": "Phone",
-    "email": "Email"
+    "email": "Email",
+    "warranty": "Wheel warranty"
   },
   "availability": {
     "sur-commande": "Made to order",
@@ -66,7 +67,8 @@
     "show_photo": "Show photo {n}",
     "warranty": "Warranty",
     "warranty_value": "{years} years",
-    "warranty_badge": "{years}-year warranty"
+    "warranty_badge": "{years}-year warranty (France)",
+    "warranty_terms": "View the warranty terms"
   },
   "options": {
     "ergots": {
@@ -249,11 +251,26 @@
     "director": "Publication director",
     "contact": "Contact:",
     "hosting": "Hosting",
-    "mediator": "Consumer mediator"
+    "mediator": "Consumer mediator",
+    "guarantor": "Guarantor",
+    "guarantees": "Legal guarantees",
+    "manager": "Managing director"
   },
   "error404": {
     "meta_title": "Page not found — COMUA",
     "title": "Page not found",
     "text": "The page you are looking for does not exist or has been moved."
+  },
+  "warranty": {
+    "holder": "Beneficiary and wheel covered",
+    "per_wheel": "The contract supplied with each wheel states the customer's name, the model, the invoice number and the delivery date.",
+    "client": "Customer",
+    "adresse": "Address",
+    "tour": "Wheel",
+    "facture": "Invoice no.",
+    "livraison": "Delivery date",
+    "print": "Print or save as PDF",
+    "fill_help": "Fill in the fields, then print: the contract is supplied with the wheel.",
+    "date_format": "dd/mm/yyyy"
   }
 }
