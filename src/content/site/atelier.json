@@ -45,9 +45,9 @@
           "caption_en": "Somua milling machine"
         },
         {
-          "image": "/src/assets/uploads/usinage-axe.jpg",
-          "caption": "Axe usiné",
-          "caption_en": "Machined spindle"
+          "image": "/src/assets/uploads/usinage-piece-de-precision.jpg",
+          "caption": "Pièce mécanique de précision, usinée pour une autre application",
+          "caption_en": "Precision mechanical part, machined for another application"
         },
         {
           "image": "/src/assets/uploads/usinage-axes-en-serie.jpg",
@@ -111,9 +111,9 @@
           "caption_en": "Pressing the bronze bush into the wheel head"
         },
         {
-          "image": "/src/assets/uploads/controle-girelle-au-comparateur.jpg",
-          "caption": "Contrôle d'une girelle au comparateur",
-          "caption_en": "Checking a wheel head with a dial indicator"
+          "image": "/src/assets/uploads/controle-banc-de-metrologie.jpg",
+          "caption": "Banc de métrologie : marbre, comparateurs, équerre, micromètres et pied à coulisse pour contrôler les pièces usinées",
+          "caption_en": "Metrology bench: surface plate, dial indicators, square, micrometers and calipers for checking machined parts"
         },
         {
           "image": "/src/assets/uploads/montage-raccordement-moteur.jpg",
@@ -121,9 +121,9 @@
           "caption_en": "Motor wiring"
         },
         {
-          "image": "/src/assets/uploads/tour-monte-sur-palette.jpg",
-          "caption": "Tour monté, prêt à être emballé",
-          "caption_en": "Assembled wheel, ready for packing"
+          "image": "/src/assets/uploads/tour-louise-bac-plastique.jpg",
+          "caption": "Tour Louise avec bac plastique, prêt à être emballé",
+          "caption_en": "Louise wheel with plastic splash pan, ready for packing"
         },
         {
           "image": "/src/assets/uploads/expedition-tour-emballe.jpg",

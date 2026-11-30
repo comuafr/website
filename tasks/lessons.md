@@ -67,6 +67,10 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   d'audience) pour un gain de trois champs à saisir.
 - **Tester en textContent ce qui peut être replié** (`<details>`), et normaliser les espaces
   insécables avant de comparer un texte.
+- **Une légende décrit ce qu'on voit, pas ce qu'on suppose.** Correction du 30/11/2026 : j'avais
+  légendé « Axe usiné » une pièce faite pour une autre application, et « Contrôle d'une girelle »
+  le banc de métrologie. Quand l'usage d'une pièce ou d'un poste n'est pas lisible sur l'image,
+  demander au propriétaire avant d'écrire.
 - **Regarder les photos avant de les classer, et lire ce qu'elles montrent.** Planches-contact
   numérotées, puis agrandissement de celles dont la légende dépend d'un détail (marque d'une
   machine, plaque d'un composant). Une photo peut contredire un texte du site : le signaler au

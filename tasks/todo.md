@@ -63,6 +63,8 @@ Décisions du propriétaire (30/11/2026), toutes intégrées :
 - [x] Bac : le même sur Louise et Rosa
 - [x] Factures, envoi et liste des clients : dans Qonto. Rien à construire sur le site
 - [x] Options gratuites de girelle (striée, à ergots) ; mention de reprise en bas de fiche
+- [x] Bac en acier ou en plastique (type RK3D), à choisir à l'achat d'un tour : choix obligatoire
+      sur la fiche, repris sur le bon de commande et dans la fiche technique
 
 Audits du 30/11/2026 (deux agents en lecture seule, constats revérifiés avant correction) :
 - [x] Sécurité : aucun script tiers sur les pages publiques (mesure d'audience hébergée sur le

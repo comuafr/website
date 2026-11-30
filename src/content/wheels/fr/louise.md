@@ -7,12 +7,14 @@ summary: "Tour de potier électrique professionnel Louise : moteur 550 W, girell
 price: 1449
 images:
   - /src/assets/uploads/tour-louise.png
+  - /src/assets/uploads/tour-louise-bac-plastique.jpg
   - /src/assets/uploads/montage-moteur-et-variateur.jpg
 availability: sur-commande
 leadTimeWeeks: 4
 warrantyYears: 5
 weightKg: 35
 options:
+  - bac
   - striage
   - ergots
 plansUrl: https://github.com/comuafr/Louise
@@ -24,6 +26,8 @@ specs:
     value: 0–290 tr/min, rotation réversible
   - label: Girelle
     value: Ø295 mm aluminium (Fonderie de Roanne, France) ; striée ou à ergots en option gratuite
+  - label: Bac
+    value: Acier ou plastique (type RK3D), au choix à la commande
   - label: Axe
     value: Inox 25 mm, palier bronze fretté
   - label: Alimentation
@@ -58,6 +62,7 @@ Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. La coule
 
 ### Options
 
+- Bac en acier ou en plastique (type RK3D), au choix
 - Couleur personnalisée (gratuit)
 - Girelle striée (gratuit)
 - Girelle à ergots (gratuit)

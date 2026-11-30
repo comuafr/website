@@ -15,7 +15,12 @@ const orderPath = localePath('/commande/', locale);
 const isWheel = product.kind === 'wheel';
 const unavailable = product.availability === 'indisponible';
 const fieldId = (name: string) => `${product.slug}-${name}`;
-// Les cases à cocher sont des options gratuites ; les champs libres (diamètre…) viennent ensuite.
+// D'abord les choix à faire (bac acier ou plastique), puis les options gratuites à cocher,
+// enfin les champs libres (diamètre…).
+const choices = product.options.flatMap(option => {
+  const definition = orderOptions[option];
+  return definition.type === 'choice' ? [{ option, values: definition.values }] : [];
+});
 const checkboxes = product.options.filter(option => orderOptions[option].type === 'checkbox');
 const textOptions = product.options.filter(option => orderOptions[option].type === 'text');
 ---
@@ -29,8 +34,21 @@ const textOptions = product.options.filter(option => orderOptions[option].type =
   </p>
 ) : (
   <form data-basket-add data-id={product.id} data-go={isWheel ? orderPath : undefined} class:list={[!compact && 'space-y-4']}>
+    {!compact && choices.map(({ option, values }) => (
+      <fieldset data-choice={option}>
+        <legend class="label">{t(`options.${option}.label`, locale)} *</legend>
+        <div class="flex flex-wrap gap-x-6 gap-y-2">
+          {values.map(value => (
+            <label class="flex items-start gap-2.5 text-[0.9375rem]">
+              <input type="radio" name={`opt:${option}`} value={value} required class="check" />
+              <span>{t(`options.${option}.values.${value}`, locale)}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
     {!compact && checkboxes.length > 0 && (
-      <fieldset>
+      <fieldset data-free-options>
         <legend class="label">{t('product.free_options', locale)}</legend>
         <div class="space-y-2">
           {checkboxes.map(option => (

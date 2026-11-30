@@ -123,6 +123,7 @@ collections:
         multiple: true
         required: false
         options:
+          - { label: Bac en acier ou en plastique (à choisir à l'achat), value: bac }
           - { label: Girelle striée, value: striage }
           - { label: Girelle à ergots, value: ergots }
           - { label: Perçage pour ergots amovibles, value: percage }

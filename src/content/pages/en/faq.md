@@ -28,7 +28,7 @@ faqs:
   - q: What warranty do you offer on the wheels?
     a: Louise and Rosa wheels delivered in France come with a 5-year warranty, including the geared motor and the speed controller. It applies in addition to the legal guarantee of conformity (2 years) and the warranty against hidden defects; its terms are set out in the commercial warranty contract supplied with every wheel. Spare parts remain available over the whole life of the wheel.
   - q: Can the colour or the options of the wheel be customised?
-    a: Yes, at no extra cost. A custom colour, a scored wheel head and a wheel head with bat pins are offered free of charge, and wooden batts in the dimensions you want are available on request. Tick the wheel head options on the wheel's product page; the colour and any other customisation are agreed by phone when you order.
+    a: Yes, at no extra cost. A custom colour, a scored wheel head and a wheel head with bat pins are offered free of charge, and wooden batts in the dimensions you want are available on request. Choose a steel or plastic splash pan and tick the wheel head options on the wheel's product page; the colour and any other customisation are agreed by phone when you order.
   - q: Are your pottery wheels electric? What power supply do they need?
     a: Yes. Louise and Rosa are electric pottery wheels — 550 W motor, 220 V single-phase supply, speed adjustable from 0 to 290 rpm with the foot pedal, reversible rotation.
   - q: Do you deliver outside France?

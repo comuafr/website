@@ -10,6 +10,8 @@ specs:
     value: 0–290 rpm, reversible rotation
   - label: Wheel head
     value: Ø295 mm aluminium (Fonderie de Roanne, France); scored or with bat pins as a free option
+  - label: Splash pan
+    value: Steel or plastic (RK3D type), chosen when ordering
   - label: Spindle
     value: Stainless steel 25 mm, shrink-fitted bronze bearing
   - label: Power supply
@@ -44,6 +46,7 @@ Each wheel is made to order in our Aucamville workshop. The colour and any custo
 
 ### Options
 
+- Steel or plastic (RK3D type) splash pan, your choice
 - Custom colour (free)
 - Scored wheel head (free)
 - Wheel head with bat pins (free)

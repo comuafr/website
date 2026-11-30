@@ -99,6 +99,8 @@ export function readOptions(form: HTMLFormElement): OptionValues {
     const id = field.name.slice(4);
     if (field.type === 'checkbox') {
       if (field.checked) options[id] = true;
+    } else if (field.type === 'radio') {
+      if (field.checked) options[id] = field.value;
     } else if (field.value.trim()) {
       options[id] = field.value.trim();
     }

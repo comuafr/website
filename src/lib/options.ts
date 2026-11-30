@@ -3,10 +3,13 @@ import partTypeIds from './part-types.json';
 // Options sélectionnables à la commande. Le propriétaire coche dans l'admin
 // celles qui s'appliquent à chaque produit ; les libellés sont dans
 // src/i18n/translations (clés `options.<id>.label` et `.short`).
+// Trois formes : `choice` (à choisir à l'achat), `checkbox` (option gratuite), `text` (champ libre).
 // Ajouter une option = l'ajouter ici, dans les traductions et dans public/admin/config.yml.
 // La couleur et la personnalisation d'un tour se règlent par téléphone : pas d'option ici.
 
 export const orderOptions = {
+  // Choix obligatoire entre plusieurs valeurs (libellés : `options.<id>.values.<valeur>`).
+  bac: { type: 'choice', values: ['acier', 'plastique'] },
   ergots: { type: 'checkbox' },
   striage: { type: 'checkbox' },
   percage: { type: 'checkbox' },

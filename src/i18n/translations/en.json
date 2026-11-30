@@ -70,6 +70,14 @@
     "free_options": "Free options"
   },
   "options": {
+    "bac": {
+      "label": "Splash pan",
+      "short": "Splash pan",
+      "values": {
+        "acier": "Steel",
+        "plastique": "Plastic (RK3D type)"
+      }
+    },
     "ergots": {
       "label": "Wheel head with bat pins",
       "short": "Wheel head with bat pins"

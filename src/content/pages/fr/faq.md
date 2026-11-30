@@ -28,7 +28,7 @@ faqs:
   - q: Quelle garantie offrez-vous sur les tours ?
     a: Les tours Louise et Rosa livrés en France sont garantis 5 ans, moto-réducteur et variateur compris. Cette garantie s'ajoute à la garantie légale de conformité (2 ans) et à la garantie des vices cachés ; ses conditions figurent dans le contrat de garantie commerciale, remis avec chaque tour. Les pièces détachées restent disponibles sur toute la durée de vie du tour.
   - q: Peut-on personnaliser la couleur ou les options du tour ?
-    a: Oui, sans surcoût. Couleur personnalisée, girelle striée et girelle à ergots sont proposées gratuitement, et des rondeaux bois aux dimensions souhaitées sur demande. Les options de girelle se cochent sur la fiche du tour ; la couleur et les autres personnalisations se règlent par téléphone au moment de la commande.
+    a: Oui, sans surcoût. Couleur personnalisée, girelle striée et girelle à ergots sont proposées gratuitement, et des rondeaux bois aux dimensions souhaitées sur demande. Le bac se choisit en acier ou en plastique, et les options de girelle se cochent sur la fiche du tour ; la couleur et les autres personnalisations se règlent par téléphone au moment de la commande.
   - q: Vos tours de potier sont-ils électriques ? Quelle alimentation faut-il ?
     a: Oui. Louise et Rosa sont des tours de potier électriques — moteur de 550 W, alimentation 220 V monophasé, vitesse réglable de 0 à 290 tr/min à la pédale, sens de rotation réversible.
   - q: Livrez-vous hors de France ?

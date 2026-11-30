@@ -70,6 +70,14 @@
     "free_options": "Options gratuites"
   },
   "options": {
+    "bac": {
+      "label": "Bac",
+      "short": "Bac",
+      "values": {
+        "acier": "Acier",
+        "plastique": "Plastique (type RK3D)"
+      }
+    },
     "ergots": {
       "label": "Girelle à ergots",
       "short": "Girelle à ergots"

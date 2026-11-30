@@ -124,7 +124,8 @@ scripts/check-site.mjs   contrôles après build
   `public/admin/config.yml` et `finder.types` dans les deux fichiers de traduction
   (`npm run check` vérifie que les trois listes concordent).
 - **une option de commande** : `src/lib/options.ts`, `public/admin/config.yml` et `options.*` dans
-  les traductions.
+  les traductions. Trois formes : choix obligatoire (bac acier ou plastique), case à cocher
+  (option gratuite), champ libre (diamètre).
 - **une page ou une adresse** : `src/i18n/routes.json` ; si une adresse change, ajouter l'ancienne
   dans `public/_redirects`.
 

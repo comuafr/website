@@ -5,7 +5,7 @@ import Steps from '../../components/Steps.astro';
 import { t, localePath, localizedPaths, type Locale } from '../../i18n';
 import { getWheels, getParts } from '../../lib/catalog';
 import { getHome, settings } from '../../lib/site';
-import { optionIds } from '../../lib/options';
+import { optionIds, orderOptions } from '../../lib/options';
 import { jsonForScript } from '../../lib/normalize';
 
 export function getStaticPaths() {
@@ -26,6 +26,13 @@ const orderData = {
       .map(product => [product.id, { name: product.name, price: product.price, path: product.path, wheel: product.kind === 'wheel' }]),
   ),
   options: Object.fromEntries(optionIds.map(id => [id, t(`options.${id}.short`, locale)])),
+  // Options à valeurs fixes (bac acier ou plastique) : libellé de chaque valeur.
+  choices: Object.fromEntries(
+    optionIds.flatMap(id => {
+      const definition = orderOptions[id];
+      return definition.type === 'choice' ? [[id, Object.fromEntries(definition.values.map(value => [value, t(`options.${id}.values.${value}`, locale)]))]] : [];
+    }),
+  ),
   strings: {
     subject: t('order.mail_subject', locale),
     reference: t('order.reference', locale),
@@ -217,6 +224,7 @@ const field = (name: string) => `commande-${name}`;
     email: string;
     catalogue: Record<string, { name: string; price: number; path: string; wheel: boolean }>;
     options: Record<string, string>;
+    choices: Record<string, Record<string, string>>;
     strings: { subject: string; reference: string; total: string; pickup: string };
   }
 
@@ -249,9 +257,13 @@ const field = (name: string) => `commande-${name}`;
 
   /** Options de la ligne encore proposées ; celles retirées du site depuis sont ignorées. */
   const optionTexts = (line: BasketLine) =>
-    Object.entries(line.options)
-      .filter(([id]) => Object.hasOwn(data.options, id))
-      .map(([id, value]) => (value === true ? data.options[id] : `${data.options[id]}\u00a0: ${value}`));
+    Object.entries(line.options).flatMap(([id, value]) => {
+      if (!Object.hasOwn(data.options, id)) return [];
+      if (typeof value !== 'string') return value ? [data.options[id]] : [];
+      const choice = data.choices[id];
+      if (choice && !Object.hasOwn(choice, value)) return [];
+      return [`${data.options[id]}\u00a0: ${choice ? choice[value] : value}`];
+    });
 
   const orderTotal = (lines: BasketLine[]) => lines.reduce((sum, line) => sum + data.catalogue[line.id].price * line.qty, 0);
 
