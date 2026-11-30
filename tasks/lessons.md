@@ -40,6 +40,13 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   schéma (`warrantyYears`) apparaissait dans le build mais pas sur `localhost:4321` : le cache de
   contenu du serveur de dev avait gardé les fiches lues avec l'ancien schéma. Après un changement
   de `src/content.config.ts`, relancer avec `npx astro dev --force`.
+- **Une restriction décidée par le propriétaire doit suivre la promesse partout.** Garantie limitée
+  à la France (30/11/2026) : la mention « Garantie 5 ans » a dû être précisée sur l'accueil, la FAQ et
+  les pages anglaises, car une publicité plus large que le contrat engage le garant (art. L. 217-21).
+- **Données personnelles dans une adresse : utiliser le fragment (`#…`)**, jamais la requête (`?…`)
+  qui part dans les journaux du serveur et la mesure d'audience ; nettoyer l'adresse après lecture.
+- **Un script de retouches qui échoue en route laisse un état partiel** : enchaîner le commit avec
+  `&&`, et relire `git status` avant de committer.
 - **Un texte légal obligatoire se copie depuis la source officielle** (Journal officiel), jamais de
   mémoire : l'encadré des CGV sur les garanties légales vient du décret n° 2022-946.
 - **Le dossier temporaire de la session peut être vidé** (redémarrage) : scripts de test et

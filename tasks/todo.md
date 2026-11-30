@@ -65,6 +65,8 @@ Plan validé le 29/11/2026. Branche de travail : `refonte`. Les phases précéde
       plus de 2 ans relève de la « garantie commerciale de durabilité » (art. L. 217-23), à honorer
       dans les mêmes conditions que la garantie légale — la clause « transport à la charge du
       client » est le point à vérifier
+- [ ] Remettre à chaque acheteur de tour son contrat de garantie, au plus tard à la livraison
+      (art. L. 217-22) : PDF établi depuis `/garantie/`
 - [ ] Factures et liste des clients : décision du propriétaire attendue (logiciel de facturation
       recommandé ; un outil maison demanderait serveur, stockage privé et service d'e-mail, et la
       facturation électronique devient obligatoire à l'émission le 1er septembre 2027)
