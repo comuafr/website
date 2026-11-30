@@ -1,0 +1,63 @@
+---
+import { t, formatPrice, type Locale } from '../i18n';
+import { specRows, type Wheel } from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+  wheels: Wheel[];
+}
+const { locale, wheels } = Astro.props;
+
+// Les lignes sont l'union des libellés saisis dans l'admin, dans l'ordre de première
+// apparition : deux tours qui partagent un libellé s'alignent automatiquement.
+const sheets = wheels.map(wheel => new Map(specRows(wheel, locale).map(row => [row.label, row.value])));
+const labels = [...new Set(sheets.flatMap(sheet => [...sheet.keys()]))];
+const rows = labels.map(label => {
+  const values = sheets.map(sheet => sheet.get(label) ?? '—');
+  return { label, values, differs: new Set(values).size > 1 };
+});
+---
+
+<div class="overflow-x-auto rounded-sm border border-rule">
+  <table class="w-full min-w-[36rem] border-collapse text-left text-[0.9375rem]">
+    <caption class="sr-only">{t('compare.caption', locale)}</caption>
+    <thead>
+      <tr class="border-b border-rule-strong bg-surface">
+        <th scope="col" class="mono w-[26%] px-4 py-3 text-xs font-medium uppercase tracking-[0.08em] text-ink-2">
+          {t('compare.feature', locale)}
+        </th>
+        {wheels.map(wheel => (
+          <th scope="col" class="px-4 py-3 text-base font-semibold">
+            <a href={wheel.path} class="hover:underline">{wheel.model}</a>
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-rule">
+        <th scope="row" class="px-4 py-3 font-normal text-ink-2">{t('compare.price', locale)}</th>
+        {wheels.map(wheel => <td class="px-4 py-3 text-lg font-bold tabular-nums">{formatPrice(wheel.price, locale)}</td>)}
+      </tr>
+      {rows.map(row => (
+        <tr class="border-b border-rule">
+          <th scope="row" class="px-4 py-3 align-top font-normal text-ink-2">
+            <span class:list={[row.differs && 'border-l-2 border-brand pl-2 -ml-2.5 font-medium text-ink']}>{row.label}</span>
+          </th>
+          {row.values.map(value => <td class="mono px-4 py-3 align-top">{value}</td>)}
+        </tr>
+      ))}
+      <tr>
+        <td class="px-4 py-4"></td>
+        {wheels.map(wheel => (
+          <td class="px-4 py-4">
+            <a href={wheel.path} class="btn btn-secondary btn-sm">{t('compare.view', locale, { model: wheel.model })}</a>
+          </td>
+        ))}
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="caption flex items-center gap-2">
+  <span class="inline-block h-3 border-l-2 border-brand" aria-hidden="true"></span>
+  {t('compare.legend', locale)}
+</p>

@@ -1,0 +1,26 @@
+{
+  "fr": {
+    "tours-de-potier": "tours-de-potier",
+    "pieces-detachees": "pieces-detachees",
+    "commande": "commande",
+    "contact": "contact",
+    "a-propos": "a-propos",
+    "faq": "faq",
+    "cgv": "cgv",
+    "mentions-legales": "mentions-legales",
+    "politique-retours": "politique-retours",
+    "garantie": "garantie"
+  },
+  "en": {
+    "tours-de-potier": "pottery-wheels",
+    "pieces-detachees": "spare-parts",
+    "commande": "order",
+    "contact": "contact",
+    "a-propos": "about",
+    "faq": "faq",
+    "cgv": "terms-of-sale",
+    "mentions-legales": "legal-notice",
+    "politique-retours": "return-policy",
+    "garantie": "warranty"
+  }
+}

@@ -1,51 +1,82 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
+import { optionIds, partTypes } from './lib/options';
+import { frenchSpacing } from './lib/typography.js';
 
-const activities = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/activities' }),
-  schema: z.object({
-    title: z.string(),
-    subtitle: z.string(),
-    description: z.string(),
-    accentColor: z.string(),
-    icon: z.string(),
-    capabilities: z.array(z.object({
-      title: z.string(),
-      description: z.string(),
-    })),
-    order: z.number().default(0),
-    locale: z.string().default('fr'),
-    slug: z.string().optional(),
+// Chaque produit a un fichier français (champs partagés + textes) et, en option,
+// un fichier anglais qui ne contient que les textes. Voir src/lib/catalog.ts.
+const slugFromPath = ({ entry }: { entry: string }) => entry.replace(/^.*\//, '').replace(/\.md$/, '');
+
+// L'admin peut écrire un champ facultatif vide (`''` ou `null`) : on le traite comme absent.
+const optionalText = z.string().nullish().transform(value => value || undefined);
+// Textes affichés : typographie française appliquée à la lecture (voir src/lib/typography.js).
+const display = z.string().transform(frenchSpacing);
+const optionalDisplay = optionalText.transform(value => value && frenchSpacing(value));
+const optionalNumber = z.number().positive().nullish().transform(value => value ?? undefined);
+const list = <T extends z.ZodType>(item: T) => z.array(item).nullish().transform(value => value ?? []);
+
+const spec = z.object({ label: display, value: display });
+
+const text = {
+  name: z.string(),
+  // Titre de l'onglet et des résultats de recherche ; à défaut, le nom du produit.
+  seoTitle: optionalText,
+  summary: display,
+  specs: list(spec),
+};
+
+const shared = {
+  price: z.number().nonnegative(),
+  images: z.array(z.string()).min(1),
+  drawing: optionalText,
+  // Notice à télécharger : fichier de public/notices (« /notices/… ») ou adresse d'une notice en ligne.
+  manual: optionalText,
+  availability: z.enum(['sur-commande', 'en-stock', 'indisponible']),
+  leadTimeWeeks: optionalNumber,
+  weightKg: optionalNumber,
+  options: list(z.enum(optionIds)),
+  order: z.number().default(0),
+};
+
+const wheelText = { ...text, tagline: display };
+// `model` est le nom court (« Louise ») : badges de compatibilité, filtres, colonnes du comparatif.
+const wheelShared = { ...shared, model: z.string(), plansUrl: optionalText, warrantyYears: optionalNumber };
+const partShared = {
+  ...shared,
+  reference: optionalText,
+  type: z.enum(partTypes),
+  fits: list(z.string()),
+  otherBrands: list(z.string()),
+};
+
+// Fichier anglais : uniquement des textes, tous facultatifs (repli sur le français).
+const translation = (fields: z.ZodRawShape) => z.object(fields).partial();
+
+export const collections = {
+  wheels: defineCollection({
+    loader: glob({ pattern: 'fr/*.md', base: './src/content/wheels', generateId: slugFromPath }),
+    schema: z.object({ ...wheelText, ...wheelShared }),
   }),
-});
-
-const products = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/products' }),
-  schema: z.object({
-    name: z.string(),
-    price: z.number(),
-    category: z.enum(['tours', 'accessoires']),
-    image: z.string(),
-    description: z.string(),
-    specs: z.record(z.string(), z.string()).optional(),
-    weight: z.number().optional(),
-    inStock: z.boolean().default(true),
-    order: z.number().default(0),
-    locale: z.string().default('fr'),
-    slug: z.string().optional(),
+  wheelsEn: defineCollection({
+    loader: glob({ pattern: 'en/*.md', base: './src/content/wheels', generateId: slugFromPath }),
+    schema: translation(wheelText),
   }),
-});
-
-const pages = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
-  schema: z.object({
-    locale: z.string().default('fr'),
-    type: z.enum(['about', 'faq']),
-    title: z.string(),
-    subtitle: z.string().optional(),
-    description: z.string(),
-    faqs: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+  parts: defineCollection({
+    loader: glob({ pattern: 'fr/*.md', base: './src/content/parts', generateId: slugFromPath }),
+    schema: z.object({ ...text, ...partShared }),
   }),
-});
-
-export const collections = { activities, products, pages };
+  partsEn: defineCollection({
+    loader: glob({ pattern: 'en/*.md', base: './src/content/parts', generateId: slugFromPath }),
+    schema: translation(text),
+  }),
+  pages: defineCollection({
+    loader: glob({ pattern: '{fr,en}/*.md', base: './src/content/pages' }),
+    schema: z.object({
+      title: display,
+      subtitle: optionalDisplay,
+      description: display,
+      faqs: z.array(z.object({ q: display, a: display })).nullish().transform(value => (value?.length ? value : undefined)),
+    }),
+  }),
+};

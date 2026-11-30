@@ -1,0 +1,118 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import Workshop from '../../components/Workshop.astro';
+import WarrantyFields from '../../components/WarrantyFields.astro';
+import GuaranteeNotice from '../../components/GuaranteeNotice.astro';
+import { t, localizedPaths, type Locale, type RouteKey } from '../../i18n';
+import { settings } from '../../lib/site';
+import { jsonForScript } from '../../lib/normalize';
+
+// Pages de texte gérées dans l'admin (rubrique « Pages »). Le nom du fichier est la clé de route.
+export async function getStaticPaths() {
+  const pageKeys: RouteKey[] = ['a-propos', 'faq', 'cgv', 'garantie', 'mentions-legales', 'politique-retours'];
+  const pages = await getCollection('pages');
+  return pageKeys.flatMap(key =>
+    localizedPaths('page', key).map(({ params, props }) => ({
+      params,
+      // Repli sur le français tant que la traduction n'existe pas.
+      props: { ...props, key, entry: pages.find(p => p.id === `${props.locale}/${key}`) ?? pages.find(p => p.id === `fr/${key}`)! },
+    })),
+  );
+}
+
+const { locale, key, entry } = Astro.props as { locale: Locale; key: RouteKey; entry: CollectionEntry<'pages'> };
+const { title, subtitle, description, faqs } = entry.data;
+const { Content } = await render(entry);
+const { company, contact, hosting } = settings;
+
+// Identité légale : une seule source (Réglages de l'admin), affichée sur les mentions légales, les CGV
+// et le contrat de garantie, avec le rôle que COMUA y tient.
+const identity = [
+  { label: t('legal.company', locale), value: `${company.legalName} (${company.name})` },
+  { label: t('legal.form', locale), value: t('legal.form_value', locale, { form: company.legalForm, capital: company.capital.replaceAll(' ', '\u00a0') }) },
+  { label: t('legal.office', locale), value: `${company.street}, ${company.postalCode} ${company.city}, ${company.country}` },
+  { label: 'SIREN', value: company.siren },
+  { label: 'SIRET', value: company.siret },
+  { label: 'RCS', value: company.rcs },
+  { label: t('legal.vat', locale), value: company.vat },
+  { label: key === 'mentions-legales' ? t('legal.director', locale) : t('legal.manager', locale), value: company.director },
+];
+const identityTitle = { 'mentions-legales': t('legal.publisher', locale), cgv: t('legal.seller', locale), garantie: t('legal.guarantor', locale) }[key as string];
+// Encadré obligatoire des garanties légales : dans les CGV et dans le contrat de garantie commerciale.
+const showGuarantees = key === 'cgv' || key === 'garantie';
+// L'atelier alterne textes et photos sur toute la largeur ; les autres pages restent en colonne de lecture.
+const width = key === 'a-propos' ? 'page' : 'text';
+
+const faqSchema = faqs && {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: locale,
+  mainEntity: faqs.map(faq => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<BaseLayout locale={locale} title={`${title} — COMUA`} description={description} frPath={`/${key}/`}>
+  {faqSchema && <script slot="head" type="application/ld+json" set:html={jsonForScript(faqSchema)} />}
+
+  <Container width={width} class="pt-6 lg:pt-8">
+    <Breadcrumbs locale={locale} items={[{ label: title }]} />
+
+    <h1 class="mt-8 text-4xl sm:text-5xl">{title}</h1>
+    {subtitle && <p class="mt-4 max-w-3xl text-lg text-ink-2">{subtitle}</p>}
+
+    {identityTitle && (
+      <section class="mt-10" aria-labelledby="identite">
+        <h2 id="identite" class="eyebrow mb-4">{identityTitle}</h2>
+        <SpecTable rows={identity} />
+        <p class="mt-4 text-[0.9375rem] text-ink-2">
+          {t('legal.contact', locale)}
+          <a href={`mailto:${contact.email}`} class="link">{contact.email}</a> ·
+          <a href={`tel:${contact.phone}`} class="link mono">{contact.phoneDisplay}</a>
+        </p>
+        {key === 'mentions-legales' && (
+          <p class="mt-4 text-[0.9375rem] text-ink-2">
+            <strong class="text-ink">{t('legal.hosting', locale)}</strong> — {hosting.name}, {hosting.address}.
+          </p>
+        )}
+      </section>
+    )}
+
+    {key === 'garantie' && <WarrantyFields locale={locale} />}
+
+    {faqs && (
+      <div class="mt-10 border-t border-rule-strong">
+        {faqs.map(faq => (
+          <details class="group border-b border-rule">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 py-4 font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
+              <h2 class="text-base sm:text-lg">{faq.q}</h2>
+              <span class="mono mt-0.5 text-lg leading-none text-action group-open:hidden" aria-hidden="true">+</span>
+              <span class="mono mt-0.5 hidden text-lg leading-none text-action group-open:inline" aria-hidden="true">−</span>
+            </summary>
+            <p class="pb-5 pr-8 text-ink-2">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    )}
+  </Container>
+
+  {key === 'a-propos' && <Workshop locale={locale} />}
+
+  <Container width={width} class="pb-16 lg:pb-24">
+    <div class="prose mt-10 max-w-3xl print:max-w-none">
+      <Content />
+    </div>
+
+    {showGuarantees && <div class="max-w-3xl print:max-w-none"><GuaranteeNotice locale={locale} /></div>}
+  </Container>
+
+  {(key === 'faq' || key === 'a-propos') && <ContactBand locale={locale} />}
+</BaseLayout>

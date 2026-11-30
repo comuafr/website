@@ -1,0 +1,27 @@
+---
+import { t, type Locale } from '../i18n';
+import { isUniversal, type Part, type Wheel } from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+  part: Part;
+  wheels: Wheel[];
+  /** Nommer les autres marques compatibles (fiche de la pièce) ; sinon une simple mention (listes). */
+  brands?: boolean;
+}
+const { locale, part, wheels, brands = false } = Astro.props;
+const models = wheels.filter(wheel => part.fits.includes(wheel.slug)).map(wheel => wheel.model);
+const others = brands ? part.otherBrands : part.otherBrands.length ? [t('product.other_brands', locale)] : [];
+---
+
+<p class="flex flex-wrap items-center gap-1.5">
+  <span class="sr-only">{t('product.compatible_with', locale)} :</span>
+  {isUniversal(part) ? (
+    <span class="tag tag-muted">{t('product.compat_check', locale)}</span>
+  ) : (
+    <Fragment>
+      {models.map(model => <span class="tag">{model}</span>)}
+      {others.map(label => <span class:list={['tag', !brands && 'tag-muted']}>{label}</span>)}
+    </Fragment>
+  )}
+</p>

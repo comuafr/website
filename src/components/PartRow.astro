@@ -1,0 +1,53 @@
+---
+import Photo from './ui/Photo.astro';
+import Availability from './ui/Availability.astro';
+import CompatBadges from './CompatBadges.astro';
+import AddToOrder from './AddToOrder.astro';
+import { t, formatPrice, type Locale } from '../i18n';
+import { isUniversal, type Part, type Wheel } from '../lib/catalog';
+import { normalizeSearch } from '../lib/normalize';
+
+interface Props {
+  locale: Locale;
+  part: Part;
+  wheels: Wheel[];
+}
+const { locale, part, wheels } = Astro.props;
+
+// Données lues par le filtre de la page Pièces détachées.
+const compat = isUniversal(part) ? '*' : [...part.fits, ...part.otherBrands.map(normalizeSearch)].join(' ');
+const search = normalizeSearch([part.name, part.reference, part.summary, t(`finder.types.${part.type}`, locale), ...part.otherBrands].join(' '));
+---
+
+<li
+  data-part
+  data-type={part.type}
+  data-compat={compat}
+  data-search={search}
+  class="grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-3 border-b border-rule py-5 sm:grid-cols-[7.5rem_1fr_auto] sm:gap-x-6"
+>
+  <a href={part.path} tabindex="-1" aria-hidden="true">
+    <Photo image={part.images[0]} alt="" ratio="1/1" width={120} sizes="120px" />
+  </a>
+  <div class="min-w-0">
+    <h3 class="text-lg font-semibold tracking-tight">
+      <a href={part.path} class="hover:underline">{part.name}</a>
+    </h3>
+    {part.reference && <p class="mono mt-0.5 text-xs text-ink-2">{t('product.reference_short', locale)} {part.reference}</p>}
+    <p class="mt-1.5 line-clamp-2 text-sm text-ink-2">{part.summary}</p>
+    <div class="mt-2.5"><CompatBadges locale={locale} part={part} wheels={wheels} /></div>
+  </div>
+  <div class="col-span-2 flex items-center justify-between gap-4 sm:col-span-1 sm:flex-col sm:items-end sm:justify-start sm:text-right">
+    <div>
+      <p class="text-xl font-bold tabular-nums">
+        {formatPrice(part.price, locale)} <span class="text-xs font-medium text-ink-2">{t('product.incl_tax', locale)}</span>
+      </p>
+      <Availability locale={locale} availability={part.availability} leadTimeWeeks={part.leadTimeWeeks} />
+    </div>
+    {part.options.length > 0 || part.availability === 'indisponible' ? (
+      <a href={part.path} class="btn btn-quiet btn-sm">{t('product.choose_options', locale)}</a>
+    ) : (
+      <AddToOrder locale={locale} product={part} compact />
+    )}
+  </div>
+</li>

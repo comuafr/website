@@ -1,0 +1,46 @@
+---
+import Photo from './ui/Photo.astro';
+import Availability from './ui/Availability.astro';
+import { t, formatPrice, type Locale } from '../i18n';
+import type { Wheel } from '../lib/catalog';
+
+interface Props {
+  locale: Locale;
+  wheel: Wheel;
+  /** Nombre de caractéristiques affichées sous la photo. */
+  specCount?: number;
+}
+const { locale, wheel, specCount = 4 } = Astro.props;
+---
+
+<article class="group relative flex flex-col rounded-sm border border-rule bg-white transition-colors hover:border-ink">
+  <Photo image={wheel.images[0]} alt={wheel.name} ratio="4/3" width={560} sizes="(min-width: 768px) 50vw, 100vw" class="[&_.frame]:rounded-none [&_.frame]:border-0 [&_.frame]:border-b" />
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <h3 class="text-xl sm:text-2xl">
+      <a href={wheel.path} class="after:absolute after:inset-0">{wheel.name}</a>
+    </h3>
+    <p class="mt-2 text-ink-2">{wheel.tagline}</p>
+
+    <dl class="mt-5 space-y-1.5 border-t border-rule pt-4 text-sm">
+      {wheel.specs.slice(0, specCount).map(spec => (
+        <div class="grid grid-cols-[6.5rem_1fr] gap-3">
+          <dt class="text-ink-2">{spec.label}</dt>
+          <dd class="mono">{spec.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="mt-auto flex flex-wrap items-end justify-between gap-3 pt-6">
+      <div>
+        <p class="text-2xl font-bold tabular-nums">
+          {formatPrice(wheel.price, locale)} <span class="text-sm font-medium text-ink-2">{t('product.incl_tax', locale)}</span>
+        </p>
+        <p class="mt-0.5 flex flex-col items-start gap-0.5">
+          <Availability locale={locale} availability={wheel.availability} leadTimeWeeks={wheel.leadTimeWeeks} />
+          {wheel.warrantyYears && <span class="status status-ok">{t('product.warranty_badge', locale, { years: wheel.warrantyYears })}</span>}
+        </p>
+      </div>
+      <span class="btn btn-secondary btn-sm" aria-hidden="true">{t('product.view_sheet', locale)}</span>
+    </div>
+  </div>
+</article>

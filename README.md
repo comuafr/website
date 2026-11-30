@@ -1,36 +1,152 @@
-# COMUA — comua.fr
+# comua.fr
 
-Website for COMUA — Usinage, Soudure, Tours de potier, Ingénierie informatique.
+Site de COMUA — tours de potier fabriqués en France et pièces détachées.
+Français et anglais, statique, sans paiement en ligne : les clients envoient un **bon de commande**.
 
-## Stack
+- **Astro 6** (site statique) + **Tailwind CSS 4**
+- **Sveltia CMS** sur `/admin` pour modifier prix, photos et textes sans toucher au code
+- **Netlify** pour l'hébergement (reconstruction automatique à chaque modification)
+- **Formspree** pour recevoir les demandes de commande et les messages de contact
+- **Umami** pour la mesure d'audience (sans cookie)
 
-- [Astro 6](https://astro.build) — static site generator
-- [Tailwind CSS 4](https://tailwindcss.com) — utility-first CSS
-- [Snipcart](https://snipcart.com) — e-commerce (cart + checkout)
-- Hosted on VPS OVH
+## Commandes
 
-## Commands
+```bash
+npm install
+npm run dev        # serveur local sur http://localhost:4321
+npm run build      # site de production dans dist/
+npm run check      # types + build + liens, redirections, traductions, prix en double
+```
 
-| Command | Action |
-|---|---|
-| `npm install` | Install dependencies |
-| `npm run dev` | Start dev server at `localhost:4321` |
-| `npm run build` | Build production site to `./dist/` |
-| `npm run preview` | Preview production build locally |
+`npm run check` doit passer avant toute mise en ligne. Avec `node scripts/check-site.mjs --strict`,
+les marqueurs `[À COMPLÉTER]` restants deviennent bloquants.
 
-## Content
+## Modifier le contenu : l'admin
 
-Products and activity descriptions are managed as Markdown files in `src/content/`:
+Ouvrir `https://comua.fr/admin/` (en local : `http://localhost:4321/admin/index.html`).
 
-- `src/content/activities/` — Activity page content (usinage, soudure, poterie, ingénierie)
-- `src/content/products/` — Product catalog (potter's wheels and accessories)
+- **Connexion** : « Sign In Using Access Token », avec un jeton GitHub *fine-grained* limité à ce
+  dépôt, permission *Contents : Read and write*. Sur téléphone : menu du compte → « Sign In with Mobile ».
+- **Enregistrer** garde la modification sans la mettre en ligne ; **Enregistrer et publier**
+  (flèche à côté du bouton) déclenche la reconstruction : en ligne en 1 à 2 minutes.
+- **En local**, « Work with Local Repository » écrit directement dans ce dossier (navigateur Chromium récent).
+- Navigateur récent requis (Chrome/Edge 140+, Firefox 133+, Safari 18.2+).
 
-## Deployment
+| Rubrique | Fichiers | Ce qu'on y change |
+|---|---|---|
+| Tours | `src/content/wheels/` | prix, photos, délai, garantie, notice, options, fiche technique, description |
+| Pièces détachées | `src/content/parts/` | idem + catégorie, compatibilité, référence, plan coté |
+| Pages | `src/content/pages/` | L'atelier, FAQ, CGV, mentions légales, retours |
+| Accueil et textes communs | `src/content/site/home.json` | textes et photos d'accueil, notes de livraison et de personnalisation |
+| L'atelier en images | `src/content/site/atelier.json` | rubriques illustrées de la page L'atelier (titre, texte, photos) |
+| Réglages | `src/content/site/settings.json` | coordonnées, identité légale, adresse Formspree, filtres des pièces |
 
-Build with `npm run build`, then copy `dist/` to your web server. The site is fully static — no Node required in production.
+Le champ « Notice à télécharger » d'un tour ou d'une pièce accepte un PDF (rangé dans
+`public/notices/`) ou l'adresse d'une notice en ligne ; la notice des tours pointe vers le PDF du
+dépôt `comuafr/Louise`, pour suivre ses mises à jour.
 
-## Configuration
+**Une seule saisie pour les deux langues** : prix, photos, disponibilité, poids, compatibilité ne
+sont que dans le fichier français (`fr/`). Le fichier anglais (`en/`) ne contient que des textes ;
+un texte anglais manquant est remplacé par le français.
 
-- Snipcart API key is configured in `src/layouts/BaseLayout.astro`
-- Product catalog managed in `src/content/products/` (Markdown)
-- Contact form requires a backend endpoint (not included — configure on your server)
+**Un prix n'est écrit qu'à un endroit** : la fiche du produit. Le comparatif, le « dès … € » de
+l'accueil, les données structurées et `llms.txt` le lisent ; ne jamais recopier un prix dans un texte
+(`npm run check` le signale).
+
+**Photos** : envoyées dans `src/assets/uploads/` (converties en WebP par l'admin), puis déclinées en
+AVIF/WebP aux bonnes tailles au build. Elles ont trois places :
+
+- **fiche d'un tour ou d'une pièce** — champ Photos : la première est la photo principale, les
+  suivantes forment une galerie à vignettes ;
+- **page L'atelier** — rubrique « L'atelier en images » : chaque rubrique (usinage, montage…) affiche
+  son texte et ses photos ; sans photo, elle reste un simple texte ;
+- **accueil** — la première photo de chaque rubrique de l'atelier y est reprise (quatre au plus).
+
+En aperçu local (`npm run dev`), un cadre en pointillés signale chaque emplacement encore vide ; il
+n'apparaît jamais sur le site en ligne.
+
+**Pièces détachées** : la page range les pièces par catégorie. Les catégories encore vides sont
+annoncées « sur demande » en bas de page. Les filtres et la recherche sont masqués tant que le
+catalogue est court : case « Afficher les filtres » dans Réglages → Catalogue.
+
+**Tours** : la couleur et la personnalisation se règlent par téléphone (note modifiable dans
+« Accueil et textes communs »). Le téléphone est donc obligatoire pour commander un tour.
+Un tour personnalisé n'ouvre pas de droit de rétractation (art. L. 221-28, 3° du Code de la
+consommation) : la fiche le rappelle en bas de page et le bon de commande le fait
+reconnaître par une case à cocher, reprise dans l'e-mail reçu par l'atelier.
+La durée de garantie (champ « Garantie (années) » du tour) s'affiche près du prix, dans la fiche
+technique et le comparatif.
+
+**Contrat de garantie commerciale** (`/garantie/`, rubrique Pages) : ses conditions se modifient
+dans l'admin. L'encadré légal sur les garanties (annexe à l'article D. 211-2 du Code de la
+consommation) est dans `src/components/GuaranteeNotice.astro`, hors de l'admin : il ne doit pas être
+reformulé. Il s'affiche à la fin des CGV et du contrat.
+
+**Après une commande** : la facture, son envoi et la liste des clients se gèrent dans Qonto (devis
+puis facture) ; le site ne stocke aucune donnée de client. Livraison en France uniquement, pays
+frontaliers sur demande : le bon de commande fixe le pays à « France ».
+
+Pour établir le contrat d'un client : ouvrir `/garantie/#remplir` (à garder en favori), saisir le
+client, le tour, le n° de facture et la date de livraison, puis « Imprimer ou enregistrer en PDF ».
+Rien n'est enregistré ni transmis.
+
+**Sécurité, à savoir :**
+
+- L'e-mail d'une commande est rédigé par le navigateur de l'expéditeur : chiffrer la facture depuis
+  le catalogue, jamais depuis l'e-mail, et ne pas suivre un lien reçu dans une commande.
+- L'admin partage le domaine du site : son jeton GitHub est lisible par tout script qui s'y
+  exécute. C'est pourquoi aucun script tiers n'est chargé sur les pages publiques.
+- Jeton de l'admin : *fine-grained*, limité à ce dépôt, *Contents : Read and write* uniquement,
+  avec une date d'expiration ; « Sign Out » en fin de session. Ne pas utiliser « Sign In with
+  GitHub » (accès à tous les dépôts).
+- Mesure d'audience : `public/js/umami.js` est une copie du script d'Umami. Pour la mettre à jour,
+  télécharger `https://cloud.umami.is/script.js`, le relire, remplacer le fichier.
+- `netlify.toml` porte une politique de sécurité pour `/admin/` en mode observation ; la passer en
+  application après un essai complet de l'admin.
+
+## Organisation du code
+
+```
+public/admin/            interface d'administration (index.html + config.yml)
+public/_redirects        redirections 301 des anciennes adresses
+src/content.config.ts    schémas du contenu
+src/lib/catalog.ts       fusion champs partagés + textes traduits → getWheels(), getParts()
+src/lib/options.ts       options proposées à la commande (ergots, striage…) et catégories de pièces
+src/lib/site.ts          réglages, textes d'accueil, rubriques de l'atelier
+src/lib/typography.js    espaces insécables de la typographie française, posées à l'affichage
+src/i18n/                adresses traduites (routes.json) et textes d'interface (translations/)
+src/pages/[...locale]/   un gabarit par page, pour le français (sans préfixe) et l'anglais (/en)
+src/scripts/basket.ts    panier du bon de commande (localStorage)
+src/layouts/BaseLayout.astro   en-tête HTML, SEO, politique de sécurité (CSP)
+scripts/check-site.mjs   contrôles après build
+scripts/anciennes-adresses.txt   adresses de l'ancien site : chacune doit rester servie ou redirigée
+public/images/products/  anciennes adresses d'images, conservées pour le référencement (ne rien y ajouter)
+```
+
+### Ajouter…
+
+- **une pièce** : dans l'admin, rubrique Pièces détachées → Nouveau. Rien à coder.
+- **une catégorie de pièce** : `src/lib/part-types.json` (l'ordre est celui de la page),
+  `public/admin/config.yml` et `finder.types` dans les deux fichiers de traduction
+  (`npm run check` vérifie que les trois listes concordent).
+- **une option de commande** : `src/lib/options.ts`, `public/admin/config.yml` et `options.*` dans
+  les traductions. Trois formes : choix obligatoire (bac acier ou plastique), case à cocher
+  (option gratuite), champ libre (diamètre).
+- **une page ou une adresse** : `src/i18n/routes.json` ; si une adresse change, ajouter l'ancienne
+  dans `public/_redirects`.
+
+### Mettre à jour l'admin (Sveltia CMS)
+
+La version est épinglée dans `public/admin/index.html` avec son empreinte, car ce script reçoit un
+jeton capable d'écrire dans le dépôt. Pour passer à la version `X.Y.Z` :
+
+```bash
+curl -sL https://unpkg.com/@sveltia/cms@X.Y.Z/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A
+```
+
+puis remplacer le numéro de version et la valeur `integrity="sha384-…"`.
+
+## Mise en ligne
+
+Netlify construit la branche `main` (`netlify.toml`). Les en-têtes de sécurité y sont définis ; la
+CSP du site est dans `BaseLayout.astro` pour ne pas s'appliquer à `/admin`.

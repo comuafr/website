@@ -1,6 +1,7 @@
 # Default: allow all crawlers
 User-agent: *
 Allow: /
+Disallow: /admin/
 
 # Explicit allowlist for AI / LLM crawlers
 # (kept here so intent is unambiguous if the default rule ever changes)
@@ -16,10 +17,10 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-User-agent: Claude-Web
+User-agent: Claude-User
 Allow: /
 
-User-agent: anthropic-ai
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: PerplexityBot

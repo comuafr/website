@@ -1,98 +1,133 @@
-# COMUA.fr Website Redesign — Task Tracker
+# Refonte comua.fr — tours de potier et pièces détachées
 
-## Phase 1: Foundation
-- [x] Initialize Astro 6 project with Tailwind CSS v4 + TypeScript
-- [x] Create global.css with design system (CSS custom properties, colors, typography)
-- [x] Create BaseLayout.astro (HTML shell, head, fonts, Snipcart script)
-- [x] Create Header.astro (logo, navigation, mobile hamburger)
-- [x] Create Footer.astro (contact info, social links, legal links)
-- [x] Create UI primitives: Button, Container, SectionHeading
+Plan validé le 29/11/2026. Branche de travail : `refonte`. Les phases précédentes du site
+(multi-activités, Snipcart, 5 langues) sont dans l'historique git.
 
-## Phase 2: Home Page
-- [x] Create Hero.astro (background, logo, tagline, CTA)
-- [x] Create ActivityCard.astro + ActivityGrid.astro (4 activities)
-- [x] Create QuoteSection.astro
-- [x] Create ContactCTA.astro
-- [x] Assemble index.astro
+## Phase 0 — Préparation
+- [x] `git pull --ff-only` (la copie locale avait 14 commits de retard sur `origin/main`)
+- [x] Build de référence (82 pages) ; branche `refonte`
+- [x] Routage à gabarit unique `src/pages/[...locale]/` validé (build et serveur de dev)
+- [x] Identité légale récupérée dans l'annuaire officiel des entreprises (Pappers refuse les robots)
 
-## Phase 3: Activity Pages
-- [x] Define content collection schemas (content.config.ts)
-- [x] Write Markdown content for 4 activities
-- [x] Create ActivityLayout.astro (shared layout)
-- [x] Create CapabilitiesList.astro
-- [x] Build /usinage, /soudure, /ingenierie pages
+## Phase 1 — Recentrage
+- [x] Suppression usinage / soudure / ingénierie, langues de/es/it, Snipcart
+- [x] Modèle de contenu : `wheels`, `parts`, `pages`, `site/home.json`, `site/settings.json`
+- [x] Prix, photos, disponibilité, compatibilité saisis une seule fois (fichier français)
+- [x] Nouvelles adresses + `public/_redirects` (63 redirections)
 
-## Phase 4: Product Catalog + E-commerce
-- [x] Write Markdown for 6 products
-- [x] Create ProductCard, ProductGrid, ProductDetail
-- [x] Build /poterie catalog + /poterie/[slug] pages
-- [x] Integrate Snipcart (cart button, cart widget in header/footer, buy buttons on product pages)
-- [x] Product JSON-LD structured data on each product page
+## Phase 2 — Administration
+- [x] Sveltia CMS 5.0.6 épinglé avec empreinte, `public/admin/config.yml`
+- [x] Cohérence champs de l'admin ↔ fichiers de contenu vérifiée par script
+- [ ] Aller-retour réel dans l'admin (changer un prix, envoyer une photo) — à faire par le propriétaire :
+      demande un navigateur récent, le Chrome de cette machine (v136) est trop ancien
 
-## Phase 5: Contact + Legal
-- [x] Build /contact page (Netlify Forms + contact info sidebar)
-- [x] Build /mentions-legales page
-- [x] Build /politique-retours page
-- [x] 404 error page
+## Phase 3 — Design et pages
+- [x] Charte « clair et technique » (jetons, Inter + IBM Plex Mono auto-hébergées)
+- [x] Accueil, Tours + comparatif, fiche tour, Pièces détachées, fiche pièce, Commande, Contact,
+      L'atelier, FAQ, CGV, Mentions légales, Retours, 404
+- [x] Images AVIF/WebP par astro:assets
 
-## Phase 6: Polish
-- [x] Mobile navigation (hamburger + Escape key + focus management)
-- [x] Scroll animations (CSS + IntersectionObserver)
-- [x] SEO (meta tags, OG tags, theme-color)
-- [x] JSON-LD structured data (Organization + Product schemas)
-- [x] Sitemap + robots.txt
-- [x] Accessibility: skip-to-content, aria-labels, nav landmarks, breadcrumbs, contrast fix, prefers-reduced-motion
-- [x] Performance: deferred Snipcart CSS/JS, font preloading, image dimensions
-- [x] Netlify config (netlify.toml: headers, cache, Node version)
+## Phase 4 — Pièces et commande
+- [x] Filtres par tour et par type, recherche sans accents, état dans l'adresse
+- [x] Panier, options (couleur, ergots, striage, perçage, diamètre), bon de commande
+- [x] Envoi Formspree en AJAX, confirmation sur place, repli par e-mail en cas d'échec
 
-## Completed (owner input)
-- [x] Snipcart API key configured in BaseLayout.astro
-- [x] Physical address added (2 route du Burgaud, 82600 Aucamville)
-- [x] Real product images fetched from comua.fr
-- [x] Real logo fetched from comua.fr
-- [x] Usinage page updated with real equipment (Ernault-Somua HN350, Somua Z1C)
-- [x] Soudure page updated (no aluminium, rouleuse Bombled 1000x3mm)
-- [x] Ingénierie page updated with CV profile + AI agents
-- [x] Tour Louise enriched with full specs, plans GitHub, Roanne Fonderie
-- [x] Tour Rosa enriched with full specs + integrated seat
-- [x] Product weights added for Snipcart shipping
-- [x] Email/phone obfuscated against bots
-- [x] Favicon replaced with real COMUA logo
+## Retours du propriétaire sur l'aperçu (30/11/2026)
+- [x] Pièces détachées : filtres et recherche masqués (réglage `catalog.partsFilters` pour les
+      réafficher), liste rangée par catégorie
+- [x] Catégories prêtes pour les prochaines pièces : moto-réducteurs, variateurs, boutonnerie,
+      axes et paliers ; les catégories encore vides sont annoncées « sur demande »
+- [x] Fiche tour : champ « Couleur souhaitée » supprimé, remplacé par une note « personnalisation
+      par téléphone » (modifiable dans l'admin) ; téléphone obligatoire pour commander un tour
+- [x] Shimpo : retiré de l'accueil, des fiches tour, de L'atelier et des titres ; gardé seulement
+      sur les fiches des pièces compatibles et dans une réponse de la FAQ
+- [x] Place pour les photos : galerie sur les fiches produit, page L'atelier en rubriques
+      illustrées (rubrique « L'atelier en images » de l'admin), bande de photos sur l'accueil
+- [x] Typographie française : espaces insécables avant « : ; ! ? » posées à l'affichage
+- [x] Vérification : `npm run check`, 55 contrôles dans Chrome (site réel + copie d'essai avec
+      photos factices et filtres activés), captures d'écran
+- [x] Garantie 5 ans des tours affichée (fiche, comparatif, accueil, FAQ, CGV) ; encadré légal
+      obligatoire ajouté aux CGV (texte du décret n° 2022-946, repris mot pour mot)
+- [ ] Recevoir les photos du propriétaire (atelier, usinage, montage, pièces) et les placer
+- [ ] Ajouter les moto-réducteurs, variateurs et la boutonnerie quand prix et photos sont connus
 
-## Remaining
-- [ ] Deploy to production VPS (comua.fr)
-- [ ] Switch Snipcart from test to live mode
-- [ ] Contact form backend on VPS
+## Phase 5 — Mise en ligne (en attente de l'accord du propriétaire pour pousser)
 
-## Build Status
-- 15 pages + sitemap built in 1.90s
-- Zero build errors
-- All accessibility audit items addressed
+Décisions du propriétaire (30/11/2026), toutes intégrées :
+- [x] Capital 10 000 € ; RCS Montauban ; TVA facturée (prix TTC)
+- [x] Médiateur de la consommation : mention retirée (décision du propriétaire)
+- [x] Garantie 5 ans : France ; moto-réducteur et variateur couverts ; transport à la charge du
+      client hors garantie légale. Contrat en page `/garantie/` (`#remplir` pour le compléter)
+- [x] Rétractation : pas sur les tours (personnalisés, art. L. 221-28, 3°), 14 jours sur les pièces
+- [x] Livraison : France uniquement, pays frontaliers sur demande
+- [x] Bac vendu en pièce détachée : bac de dépannage, non compatible avec Louise et Rosa
+      (j'avais mal compris « le bac est le même » : corrigé le 30/11/2026)
+- [x] Factures, envoi et liste des clients : dans Qonto. Rien à construire sur le site
+- [x] Options gratuites de girelle (striée, à ergots) ; mention de reprise en bas de fiche
+- [x] Bac en acier ou en plastique (type RK3E), à choisir à l'achat d'un tour : choix obligatoire
+      sur la fiche, repris sur le bon de commande et dans la fiche technique
 
-## Phase 7 — SEO for LLMs / GEO
+Audits du 30/11/2026 (deux agents en lecture seule, constats revérifiés avant correction) :
+- [x] Sécurité : aucun script tiers sur les pages publiques (mesure d'audience hébergée sur le
+      site), politique de sécurité resserrée, plus de donnée de client dans une adresse, contenu de
+      l'admin échappé dans les données structurées, panier borné, dépendances mises à jour
+      (Astro 6.4), prestataires nommés dans les mentions légales
+- [x] SEO/GEO : « électrique » et « tour de potier » dans les titres, titre de recherche par
+      produit, bloc ateliers/écoles, faits « en bref », trois questions de FAQ, `llms.txt` enrichi,
+      coordonnées en clair, données structurées conformes à la liste de Google, coordonnées GPS et
+      date de création issues de l'annuaire officiel
+- [ ] Passer la politique de sécurité de `/admin/` d'observation à application (netlify.toml)
+      après un vrai aller-retour dans l'admin
+- [ ] Migration vers Astro 7 (avis de sécurité restants, sans effet sur un site statique)
 
-Plan file: `~/.claude/plans/federated-swinging-ripple.md`
+Reste à faire, côté propriétaire :
+- [x] Dépôt public et `tasks/` suivis tels quels (décision du propriétaire, 30/11/2026)
+- [x] Titre de l'accueil : « Fabriqué en France, avec des composants aussi locaux que possible »
+- [x] Admin sur un sous-domaine : non retenu
+- [ ] Relecture juridique : contrat de garantie, page Retours, CGV
+- [ ] Remettre à chaque acheteur de tour son contrat de garantie ; rappeler l'absence de
+      rétractation sur le devis
+- [x] Photos reçues (44) : 20 sur la page L'atelier (légendes FR/EN), 3 sur la girelle, 3 sur la
+      pédale, 1 sur chaque tour ; la bande de l'accueil reprend la première de chaque rubrique
+- [x] Nouvelles pièces en ligne (prix du propriétaire) : moto-réducteur 550 W, variateur IMO SD1,
+      six pièces de boutonnerie à l'unité
+- [x] Boutonnerie à 2,50 € pièce (prix revu par le propriétaire)
+- [x] Anciennes adresses : les 192 adresses relevées sur le site en ligne (81 pages du sitemap,
+      liens internes, images) sont servies ou redirigées ; 21 images de `/images/products/`
+      rétablies ; contrôle permanent dans `npm run check` (`scripts/anciennes-adresses.txt`)
+- [x] Notices à télécharger : bouton sur Louise et Rosa (PDF du dépôt `comuafr/Louise`) et sur le
+      variateur IMO SD1 (lien vers la notice officielle chez IMO) ; champ « Notice » dans l'admin
+- [x] Moto-réducteur : présenté partout comme un composant d'importation, certification CE
+      industrielle (BER-MAR), fourni par IMO Jeambrun
+- [ ] Faits à fournir pour les fiches : capacité de centrage, niveau sonore, dimensions du rondeau
+- [ ] Avant la bascule : export Search Console (pages et requêtes), fiche Google de l'atelier,
+      déclaration du site dans Bing Webmaster Tools
+- [ ] Chrome à mettre à jour sur ce poste pour essayer l'admin
 
-### Phase 1 — Foundations (done)
-- [x] `public/robots.txt`: explicit allowlist for GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-Web, anthropic-ai, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended, CCBot, Bytespider, Meta-ExternalAgent, cohere-ai, DuckAssistBot, MistralAI-User
-- [x] `public/llms.txt` — llmstxt.org curated site index with activities, products with prices/specs, partners, open-source links
-- [x] `src/layouts/BaseLayout.astro` — JSON-LD expanded to `@graph` with Organization (description, knowsAbout, areaServed, sameAs GitHub+LinkedIn) + LocalBusiness (address, geo, priceRange)
+Mise en ligne :
+- [x] Push de la branche et aperçu Netlify (demande de fusion n° 1) : les 192 anciennes adresses
+      testées en conditions réelles, pages, bon de commande et en-têtes vérifiés
+- [x] Premier enregistrement réel dans l'admin (prix de la girelle : 120 €), en mode dépôt local
+- [ ] Fusion sur `main`, puis contrôle du site en ligne
+- [ ] Créer le jeton GitHub de l'admin (voir README) ; `backend.branch` reste `main`
+- [ ] Fermer le compte Snipcart ; resoumettre le sitemap dans Search Console
 
-### Phase 2 — Per-page structured data (done)
-- [x] `BreadcrumbList` JSON-LD on activity pages (ActivityLayout) + product pages (both FR and i18n variants)
-- [x] `Service` JSON-LD on `/usinage`, `/soudure`, `/ingenierie` (via ActivityLayout — auto-applies to locale variants too)
-- [x] Expanded `Product` JSON-LD: added sku, category, countryOfOrigin (FR), weight (QuantitativeValue grams), manufacturer (Organization @id ref), offer seller, trailing-slash canonical URL
+## Bilan (29/11/2026)
 
-### Phase 3 — Content density (done)
-- [x] `/a-propos` page (FR) — métier, fondateur (Régis Portalez, Polytechnique X2006, Microsoft / Altimesh / Qwant), atelier (Ernault-Somua HN350, Somua Z1C, rouleuse Bombled), partenaires (Fonderie de Roanne, IMO Jeambrun), engagements. Emits Person + BreadcrumbList JSON-LD; Person also wired into BaseLayout @graph as Organization.founder.
-- [x] `/faq` page (FR) — 12 question-style H2s with FAQPage JSON-LD (4877 chars serialized).
-- [x] Louise vs Rosa comparison table inserted into `/poterie/index.astro` — 13-row factual matrix (FR).
-- [x] Comparison table ported to `[locale]/[shop]/index.astro` with `shop.compare.*` translations in en/de/es/it (FR also available via locale fallback).
-- [x] Footer updated: nav links to /a-propos and /faq for all 5 locales via `localePath`.
-- [x] llms.txt updated to surface the three new entry points.
-- [x] Translated /a-propos and /faq to EN / DE / ES / IT via a new `pages` content collection with `type: 'about' | 'faq'` schema. Routes served by `src/pages/[locale]/[about].astro` and `src/pages/[locale]/[faq].astro`. Slugs: about/ueber-uns/sobre-nosotros/chi-siamo and faq/faq/preguntas-frecuentes/faq.
+- 33 pages (82 avant) ; 2 langues ; 0 erreur `astro check` ; `npm run check` passe
+  (1 261 liens internes, 63 redirections, 178 clés de traduction, aucun prix en double).
+- 56 contrôles de bout en bout dans Chrome (parcours de commande complet avec Formspree simulé,
+  repli e-mail, filtres, contact, anglais, mobile 390 px, sans JavaScript) : tous passent.
+- Changer un prix : 1 fichier (10 auparavant pour 2 prix).
+- Non vérifiable en local : redirections Netlify, envoi réel Formspree, connexion GitHub de l'admin.
 
-### Phase 4 — Verify & monitor (manual, owner)
-- [ ] Validate JSON-LD: paste home + /a-propos + /faq + /poterie/tour-de-potier-louise into `https://search.google.com/test/rich-results` and `https://validator.schema.org/` after deploy.
-- [ ] Submit `https://comua.fr/sitemap-index.xml` to Google Search Console + Bing Webmaster Tools (Bing feeds ChatGPT/Copilot).
-- [ ] Test queries in ChatGPT/Claude/Perplexity ("tour de potier fabriqué en France", "atelier usinage Tarn-et-Garonne", "potter's wheel made in France open source plans") about a week post-deploy.
+## Bilan des retours (30/11/2026)
+
+- Vérifié : `npm run check` (0 erreur, 33 pages, 1 257 liens, catégories cohérentes entre schéma,
+  traductions et admin) ; 55 contrôles dans Chrome, tous réussis.
+- Les mosaïques de l'atelier, la galerie et la bande de l'accueil ont été vérifiées avec les six
+  photos existantes dans une copie d'essai : à revoir avec les vraies photos (cadrage carré des
+  vignettes, photos en portrait).
+- Choix faits sans consigne explicite, à confirmer : option « girelle à ergots » conservée sur la
+  fiche tour ; téléphone obligatoire pour un tour ; Shimpo encore cité sur les fiches girelle,
+  pédale et rondeau, et une fois dans la FAQ.

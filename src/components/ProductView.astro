@@ -1,0 +1,175 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from './ui/Container.astro';
+import Breadcrumbs from './ui/Breadcrumbs.astro';
+import Photo from './ui/Photo.astro';
+import Gallery from './Gallery.astro';
+import Availability from './ui/Availability.astro';
+import SpecTable from './SpecTable.astro';
+import AddToOrder from './AddToOrder.astro';
+import { t, localePath, formatPrice, type Locale } from '../i18n';
+import { specRows, type Product } from '../lib/catalog';
+import { getHome, settings, siteUrl } from '../lib/site';
+import { jsonForScript } from '../lib/normalize';
+
+// Vue commune aux fiches tour et aux fiches pièce. Les blocs propres à chaque
+// famille (badges de compatibilité, pièces associées…) arrivent par les slots.
+interface Props {
+  locale: Locale;
+  product: Product;
+}
+const { locale, product } = Astro.props;
+const { Content } = await render(product.entry);
+const isWheel = product.kind === 'wheel';
+const section = isWheel
+  ? { label: t('nav.wheels', locale), frPath: '/tours-de-potier/' }
+  : { label: t('nav.parts', locale), frPath: '/pieces-detachees/' };
+const url = `${siteUrl}${product.path}`;
+const [mainImage] = product.images;
+const warrantyYears = product.kind === 'wheel' ? product.warrantyYears : undefined;
+// Une petite pièce peut n'avoir aucune caractéristique : pas de fiche technique vide.
+const rows = specRows(product, locale);
+
+// Valeurs de la liste que Google accepte : « fabriqué sur commande » y correspond à BackOrder.
+const schemaAvailability = {
+  'en-stock': 'https://schema.org/InStock',
+  'sur-commande': 'https://schema.org/BackOrder',
+  indisponible: 'https://schema.org/OutOfStock',
+}[product.availability];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Product',
+      name: product.name,
+      description: product.summary,
+      image: `${siteUrl}${mainImage.src}`,
+      sku: product.kind === 'part' && product.reference ? product.reference : product.slug,
+      category: section.label,
+      countryOfOrigin: { '@type': 'Country', name: 'FR' },
+      ...(product.weightKg && { weight: { '@type': 'QuantitativeValue', value: product.weightKg, unitCode: 'KGM' } }),
+      brand: { '@type': 'Brand', name: settings.company.name },
+      manufacturer: { '@id': `${siteUrl}/#organization` },
+      offers: {
+        '@type': 'Offer',
+        price: product.price,
+        priceCurrency: 'EUR',
+        itemCondition: 'https://schema.org/NewCondition',
+        availability: schemaAvailability,
+        url,
+        seller: { '@id': `${siteUrl}/#organization` },
+        // Pièces : 14 jours, retour aux frais du client (page Retours). Les tours ne sont pas repris.
+        ...(!isWheel && {
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'FR',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays: 14,
+            returnMethod: 'https://schema.org/ReturnByMail',
+            returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+          },
+        }),
+        ...(warrantyYears && {
+          warranty: { '@type': 'WarrantyPromise', durationOfWarranty: { '@type': 'QuantitativeValue', value: warrantyYears, unitCode: 'ANN' } },
+        }),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { name: t('nav.home', locale), item: `${siteUrl}${localePath('/', locale)}` },
+        { name: section.label, item: `${siteUrl}${localePath(section.frPath, locale)}` },
+        { name: product.name, item: url },
+      ].map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${product.seoTitle ?? product.name} — COMUA`}
+  description={product.summary}
+  frPath={product.frPath}
+  ogImage={mainImage}
+>
+  <script slot="head" type="application/ld+json" set:html={jsonForScript(structuredData)} />
+
+  <Container class="pb-16 pt-6 lg:pb-24 lg:pt-8">
+    <Breadcrumbs locale={locale} items={[{ label: section.label, href: localePath(section.frPath, locale) }, { label: product.name }]} />
+
+    <div class="mt-6 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+      <Gallery locale={locale} images={product.images} name={product.name} ratio={isWheel ? '4/3' : '1/1'} />
+
+      <div>
+        <p class="eyebrow">{isWheel ? t('product.kind_wheel', locale) : t(`finder.types.${product.type}`, locale)}</p>
+        <h1 class="mt-3 text-3xl sm:text-4xl">{product.name}</h1>
+        <p class="mt-3 text-lg text-ink-2">{isWheel ? product.tagline : product.summary}</p>
+        <slot name="badges" />
+
+        <div class="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-y border-rule py-5">
+          <p class="text-3xl font-bold tabular-nums sm:text-4xl">
+            {formatPrice(product.price, locale)} <span class="text-sm font-medium text-ink-2">{t('product.incl_tax', locale)}</span>
+          </p>
+          <p class="flex flex-col items-start gap-1">
+            <Availability locale={locale} availability={product.availability} leadTimeWeeks={product.leadTimeWeeks} />
+            {warrantyYears && (
+              <a href={localePath('/garantie/', locale)} class="status status-ok underline decoration-rule-strong underline-offset-4 hover:decoration-ink" title={t('product.warranty_terms', locale)} data-warranty>
+                {t('product.warranty_badge', locale, { years: warrantyYears })}
+              </a>
+            )}
+          </p>
+        </div>
+
+        <div class="mt-6">
+          <AddToOrder locale={locale} product={product} />
+        </div>
+        <p class="help mt-4">{getHome(locale).shipping_note}</p>
+        <p class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+          {product.manual && (
+            <a
+              href={product.manual}
+              class="btn btn-secondary btn-sm"
+              data-manual
+              {...(product.manual.startsWith('/') ? { download: '' } : { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+              {t('product.manual', locale)}
+            </a>
+          )}
+          <a class="link" href={localePath(`/contact/?sujet=${isWheel ? 'tour' : 'piece'}&produit=${encodeURIComponent(product.name)}`, locale)}>
+            {t('product.ask', locale)}
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-14 grid gap-12 border-t border-rule pt-12 lg:mt-20 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:pt-16">
+      <section aria-labelledby={rows.length ? 'fiche-technique' : undefined}>
+        {rows.length > 0 && (
+          <Fragment>
+            <h2 id="fiche-technique" class="eyebrow mb-4">{t('product.specs', locale)}</h2>
+            <SpecTable rows={rows} />
+          </Fragment>
+        )}
+        {product.drawing && (
+          <Photo image={product.drawing} alt={`${t('product.drawing', locale)} — ${product.name}`} ratio="natural" width={520} caption={t('product.drawing', locale)} class="mt-8 [&_.frame]:bg-white" />
+        )}
+        <slot name="after-specs" />
+      </section>
+      <section class="prose">
+        <Content />
+      </section>
+    </div>
+
+    {isWheel && (
+      <p class="mt-12 text-sm text-ink-2" data-no-withdrawal>
+        {t('order.no_withdrawal', locale)}
+        <a href={localePath('/politique-retours/', locale)} class="link">{t('footer.returns', locale)}</a>
+      </p>
+    )}
+  </Container>
+
+  <slot />
+</BaseLayout>

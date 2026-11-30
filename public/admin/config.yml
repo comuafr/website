@@ -1,0 +1,433 @@
+# Administration du site COMUA — Sveltia CMS (https://sveltiacms.app/docs)
+#
+# Chaque rubrique ci-dessous correspond à un dossier de fichiers dans src/content/.
+# Enregistrer dans l'admin crée un commit sur GitHub ; Netlify reconstruit alors le site.
+#
+# Règle des langues : un champ marqué `i18n: true` existe en français et en anglais ;
+# les autres (prix, photos, disponibilité…) ne sont saisis qu'une fois, en français,
+# et valent pour les deux langues. L'anglais est facultatif : sans traduction, le site
+# anglais affiche le texte français.
+
+backend:
+  name: github
+  repo: comuafr/website
+  branch: main
+  # « Enregistrer » ne déclenche pas de mise en ligne (utile pour enchaîner plusieurs
+  # modifications) ; « Enregistrer et publier » la déclenche. Retirer cette ligne pour
+  # que chaque enregistrement publie.
+  skip_ci: true
+
+site_url: https://comua.fr
+
+# Toutes les images envoyées vont dans ce dossier ; le site les redimensionne au build.
+media_folder: /src/assets/uploads
+public_folder: /src/assets/uploads
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2400
+          height: 2400
+
+i18n:
+  structure: multiple_folders
+  locales: [fr, en]
+  default_locale: fr
+  initial_locales: default
+
+collections:
+  - name: wheels
+    label: Tours
+    label_singular: Tour
+    description: Les tours de potier. Deux tours qui partagent un même libellé de caractéristique s'alignent dans le comparatif.
+    folder: src/content/wheels
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{fields.model}}'
+    identifier_field: name
+    summary: '{{name}} — {{price}} €'
+    sortable_fields: [order, name, price]
+    i18n: true
+    fields:
+      - name: model
+        label: Modèle (nom court)
+        hint: Ex. « Louise ». Utilisé dans le comparatif, les filtres et les badges de compatibilité.
+        widget: string
+      - &name
+        name: name
+        label: Nom
+        widget: string
+        i18n: true
+        required: [fr]
+      - &seoTitle
+        name: seoTitle
+        label: Titre pour Google
+        hint: Titre de l'onglet et des résultats de recherche. Vide, c'est le nom qui sert. À remplir dans les deux langues.
+        widget: string
+        i18n: true
+        required: false
+      - { name: tagline, label: Accroche, widget: string, i18n: true, required: [fr] }
+      - &summary
+        name: summary
+        label: Résumé
+        hint: Une ou deux phrases — affichées dans les listes et dans Google.
+        widget: text
+        i18n: true
+        required: [fr]
+      - &price
+        name: price
+        label: Prix TTC (€)
+        widget: number
+        value_type: float
+        min: 0
+      - &images
+        name: images
+        label: Photos
+        hint: La première photo est la photo principale.
+        widget: list
+        min: 1
+        field: { name: image, label: Photo, widget: image }
+      - name: availability
+        label: Disponibilité
+        widget: select
+        default: sur-commande
+        options: &availability_options
+          - { label: En stock, value: en-stock }
+          - { label: Fabriqué sur commande, value: sur-commande }
+          - { label: Indisponible (ne peut pas être commandé), value: indisponible }
+      - &leadTimeWeeks
+        name: leadTimeWeeks
+        label: Délai de fabrication (semaines)
+        hint: Affiché quand le produit est « Fabriqué sur commande ».
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+      - &weightKg
+        name: weightKg
+        label: Poids (kg)
+        widget: number
+        value_type: float
+        min: 0
+        required: false
+      - &options
+        name: options
+        label: Options proposées à la commande
+        hint: Affichées sur la fiche produit sous « Options gratuites ». La couleur et la personnalisation d'un tour se règlent par téléphone.
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: Bac en acier ou en plastique (à choisir à l'achat), value: bac }
+          - { label: Girelle striée, value: striage }
+          - { label: Girelle à ergots, value: ergots }
+          - { label: Perçage pour ergots amovibles, value: percage }
+          - { label: Diamètre au choix (texte libre), value: dimensions }
+      - name: warrantyYears
+        label: Garantie (années)
+        hint: Affichée à côté du prix, dans la fiche technique et dans le comparatif. Les conditions sont dans la page « Contrat de garantie commerciale » (rubrique Pages).
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+      - &manual
+        name: manual
+        label: Notice à télécharger
+        hint: Fichier PDF (il est rangé dans public/notices), ou adresse d'une notice en ligne. Un bouton « Télécharger la notice » apparaît sur la fiche.
+        widget: file
+        media_folder: /public/notices
+        public_folder: /notices
+        required: false
+      - name: plansUrl
+        label: Lien vers les plans publics
+        widget: string
+        required: false
+      - &order
+        name: order
+        label: Ordre d'affichage
+        hint: Les plus petits nombres apparaissent en premier.
+        widget: number
+        value_type: int
+        default: 10
+      - &specs
+        name: specs
+        label: Fiche technique
+        hint: Une ligne par caractéristique. Le poids et le délai sont ajoutés automatiquement.
+        widget: list
+        i18n: true
+        required: false
+        summary: '{{label}} : {{value}}'
+        fields:
+          - { name: label, label: Caractéristique, widget: string, i18n: true }
+          - { name: value, label: Valeur, widget: string, i18n: true }
+      # Pas d'insertion d'image dans le texte : les photos passent par le champ Photos.
+      - &body
+        name: body
+        label: Description
+        widget: richtext
+        buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list]
+        editor_components: []
+        i18n: true
+        required: false
+
+  - name: parts
+    label: Pièces détachées
+    label_singular: Pièce
+    description: Pièces et accessoires vendus à l'unité.
+    folder: src/content/parts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{fields.name}}'
+    identifier_field: name
+    summary: '{{name}} — {{price}} €'
+    sortable_fields: [order, name, price]
+    i18n: true
+    fields:
+      - *name
+      - *seoTitle
+      - *summary
+      - { name: reference, label: Référence, widget: string, required: false }
+      - *price
+      - *images
+      - { name: drawing, label: Plan coté, widget: image, required: false }
+      - *manual
+      - name: availability
+        label: Disponibilité
+        widget: select
+        default: en-stock
+        options: *availability_options
+      - *leadTimeWeeks
+      - *weightKg
+      - name: type
+        label: Catégorie
+        hint: La page Pièces détachées range les pièces par catégorie, dans cet ordre.
+        widget: select
+        options:
+          - { label: Girelles, value: girelles }
+          - { label: Rondeaux, value: rondeaux }
+          - { label: Bacs, value: bacs }
+          - { label: Pédales, value: pedales }
+          - { label: Moto-réducteurs, value: moto-reducteurs }
+          - { label: Variateurs, value: variateurs }
+          - { label: Boutonnerie, value: boutonnerie }
+          - { label: Axes et paliers, value: axes-paliers }
+          - { label: Visserie, value: visserie }
+          - { label: Autres pièces, value: autre }
+      - name: fits
+        label: Compatible avec nos tours
+        hint: Laisser vide ET ne citer aucune autre marque affiche « Compatibilité à vérifier ».
+        widget: relation
+        collection: wheels
+        value_field: '{{slug}}'
+        display_fields: [model]
+        search_fields: [model, name]
+        multiple: true
+        required: false
+      - name: otherBrands
+        label: Compatible avec d'autres marques
+        hint: Affichées sur la fiche de la pièce ; les listes indiquent seulement « + autres marques ».
+        widget: list
+        required: false
+        field: { name: brand, label: Marque, widget: string }
+      - *options
+      - *order
+      - *specs
+      - *body
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    description: Textes des pages L'atelier, FAQ, CGV, Contrat de garantie, Mentions légales et Retours. Les rubriques illustrées de la page L'atelier sont dans « L'atelier en images ».
+    folder: src/content/pages
+    extension: md
+    format: frontmatter
+    create: false
+    delete: false
+    identifier_field: title
+    i18n: true
+    fields:
+      - { name: title, label: Titre, widget: string, i18n: true }
+      - { name: subtitle, label: Sous-titre, widget: text, i18n: true, required: false }
+      - name: description
+        label: Description pour Google
+        widget: text
+        i18n: true
+      - name: faqs
+        label: Questions et réponses
+        hint: Uniquement pour la page FAQ.
+        widget: list
+        i18n: true
+        required: false
+        summary: '{{q}}'
+        fields:
+          - { name: q, label: Question, widget: string, i18n: true }
+          - { name: a, label: Réponse, widget: text, i18n: true }
+      - *body
+
+singletons:
+  - name: home
+    label: Accueil et textes communs
+    file: src/content/site/home.json
+    i18n: true
+    fields:
+      - { name: meta_title, label: Titre pour Google, widget: string, i18n: true }
+      - { name: meta_description, label: Description pour Google, widget: text, i18n: true }
+      - name: hero
+        label: Haut de page
+        widget: object
+        i18n: true
+        fields:
+          - { name: overline, label: Surtitre, widget: string, i18n: true }
+          - { name: title, label: Titre, widget: string, i18n: true }
+          - { name: lead, label: Texte, widget: text, i18n: true }
+          - { name: image, label: Photo, widget: image }
+          - { name: image_caption, label: Légende de la photo, widget: string, i18n: true }
+          - name: figures
+            label: Chiffres clés
+            widget: list
+            i18n: true
+            max: 3
+            summary: '{{value}} {{label}}'
+            fields:
+              - { name: value, label: Valeur, widget: string, i18n: true }
+              - { name: label, label: Libellé, widget: string, i18n: true }
+      - name: reassurance
+        label: Bandeau de réassurance
+        widget: list
+        i18n: true
+        max: 4
+        summary: '{{title}}'
+        fields: &title_text
+          - { name: title, label: Titre, widget: string, i18n: true }
+          - { name: text, label: Texte, widget: text, i18n: true }
+      - name: wheels
+        label: Bloc « Tours »
+        widget: object
+        i18n: true
+        fields: &title_lead
+          - { name: title, label: Titre, widget: string, i18n: true }
+          - { name: lead, label: Texte, widget: text, i18n: true }
+      - { name: parts, label: Bloc « Pièces détachées », widget: object, i18n: true, fields: *title_lead }
+      - name: fabrication
+        label: Bloc « Fabrication »
+        widget: object
+        i18n: true
+        fields:
+          - { name: title, label: Titre, widget: string, i18n: true }
+          - { name: lead, label: Texte, widget: text, i18n: true }
+          - { name: image, label: Photo, widget: image }
+          - { name: image_caption, label: Légende de la photo, widget: string, i18n: true }
+          - { name: points, label: Points forts, widget: list, i18n: true, max: 4, summary: '{{title}}', fields: *title_text }
+          - { name: conclusion, label: Conclusion, widget: text, i18n: true }
+      - name: steps
+        label: Bloc « Commander en quatre étapes »
+        widget: object
+        i18n: true
+        fields:
+          - { name: title, label: Titre, widget: string, i18n: true }
+          - { name: lead, label: Texte, widget: text, i18n: true }
+          - { name: items, label: Étapes, widget: list, i18n: true, max: 4, summary: '{{title}}', fields: *title_text }
+      - { name: contact, label: Bandeau « Contact », widget: object, i18n: true, fields: *title_lead }
+      - name: shipping_note
+        label: Note sur la livraison et le paiement
+        hint: Affichée sur chaque fiche produit et sur le bon de commande.
+        widget: text
+        i18n: true
+      - name: customization_note
+        label: Note sur la personnalisation des tours
+        hint: Affichée sur chaque fiche tour, au-dessus du bouton de commande.
+        widget: text
+        i18n: true
+
+  # Une seule liste pour les deux langues : les photos ne sont envoyées qu'une fois,
+  # et chaque texte a sa version anglaise facultative juste en dessous.
+  - name: workshop
+    label: L'atelier en images
+    file: src/content/site/atelier.json
+    fields:
+      - name: sections
+        label: Rubriques de la page L'atelier
+        label_singular: Rubrique
+        hint: Chaque rubrique affiche son texte et ses photos. Les premières photos de chaque rubrique sont reprises sur la page d'accueil.
+        widget: list
+        summary: '{{title}}'
+        fields:
+          - { name: title, label: Titre, widget: string }
+          - { name: title_en, label: Titre en anglais, widget: string, required: false }
+          - { name: text, label: Texte, widget: text, required: false }
+          - { name: text_en, label: Texte en anglais, widget: text, required: false }
+          - name: photos
+            label: Photos
+            label_singular: Photo
+            hint: La première photo est affichée en grand.
+            widget: list
+            required: false
+            summary: '{{caption}}'
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: caption, label: Légende, widget: string, required: false }
+              - { name: caption_en, label: Légende en anglais, widget: string, required: false }
+
+  - name: settings
+    label: Réglages
+    file: src/content/site/settings.json
+    fields:
+      - name: company
+        label: Société
+        widget: object
+        fields:
+          - { name: name, label: Nom commercial, widget: string }
+          - { name: legalName, label: Dénomination sociale, widget: string }
+          - { name: legalForm, label: Forme juridique, widget: string }
+          - { name: capital, label: Capital social, hint: 'Ex. « 10 000 € »', widget: string }
+          - { name: siren, label: SIREN, widget: string }
+          - { name: siret, label: SIRET du siège, widget: string }
+          - { name: rcs, label: RCS, widget: string }
+          - { name: vat, label: TVA intracommunautaire, widget: string }
+          - { name: director, label: Gérant et directeur de la publication, widget: string }
+          - { name: founded, label: Date de création, hint: 'Format AAAA-MM-JJ.', widget: string }
+          - { name: street, label: Adresse, widget: string }
+          - { name: postalCode, label: Code postal, widget: string }
+          - { name: city, label: Ville, widget: string }
+          - { name: region, label: Département, widget: string }
+          - { name: country, label: Pays, widget: string }
+          - { name: latitude, label: Latitude, widget: number, value_type: float }
+          - { name: longitude, label: Longitude, widget: number, value_type: float }
+      - name: contact
+        label: Coordonnées
+        widget: object
+        fields:
+          - { name: email, label: E-mail, widget: string }
+          - { name: phone, label: Téléphone (format international), hint: 'Ex. +33645872339', widget: string }
+          - { name: phoneDisplay, label: Téléphone (affiché), hint: 'Ex. +33 6 45 87 23 39', widget: string }
+          - { name: linkedin, label: LinkedIn, widget: string }
+          - { name: github, label: GitHub, widget: string }
+      - name: orders
+        label: Commandes
+        widget: object
+        fields:
+          - name: formEndpoint
+            label: Adresse d'envoi des formulaires (Formspree)
+            hint: Les demandes de commande et les messages de contact sont envoyés ici.
+            widget: string
+      - name: catalog
+        label: Catalogue
+        widget: object
+        fields:
+          - name: partsFilters
+            label: Afficher les filtres et la recherche sur la page Pièces détachées
+            hint: Utile quand le catalogue compte beaucoup de pièces. Décoché, les pièces sont simplement rangées par catégorie.
+            widget: boolean
+            default: false
+      - name: hosting
+        label: Hébergeur
+        widget: object
+        fields:
+          - { name: name, label: Nom, widget: string }
+          - { name: address, label: Adresse, widget: string }

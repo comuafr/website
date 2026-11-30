@@ -1,0 +1,39 @@
+---
+name: Girelle aluminium Ø295 mm
+seoTitle: Girelle pour tour de potier — aluminium Ø295 mm
+summary: Girelle de rechange pour tour de potier, en aluminium usiné Ø295 mm, surface plane et équilibrée. Remplacement direct sur nos tours Louise et Rosa.
+reference: ''
+price: 120
+images:
+  - /src/assets/uploads/girelle.jpg
+  - /src/assets/uploads/girelle-dessus.jpg
+  - /src/assets/uploads/girelle-dessous.jpg
+  - /src/assets/uploads/girelle-a-ergots.jpg
+drawing: ''
+manual: ''
+availability: en-stock
+leadTimeWeeks: null
+weightKg: 1
+type: girelles
+fits:
+  - louise
+  - rosa
+otherBrands:
+  - Shimpo
+options:
+  - striage
+  - percage
+order: 1
+specs:
+  - label: Matériau
+    value: Aluminium usiné
+  - label: Diamètre
+    value: Ø295 mm
+---
+
+La **girelle** COMUA est usinée en aluminium dans notre atelier pour garantir une surface parfaitement plane et un équilibrage optimal. Vendue à l'unité comme **pièce détachée de rechange** : remplacement direct sur un tour COMUA ou Shimpo, ou seconde girelle pour gagner du temps entre les séances de tournage.
+
+### Options gratuites
+
+- **Striage** — stries au centimètre pour une meilleure adhérence de la terre et un centrage plus facile.
+- **Perçage** — perçage pour ergots amovibles.

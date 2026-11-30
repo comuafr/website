@@ -1,0 +1,34 @@
+---
+import ProductView from '../../../components/ProductView.astro';
+import CompatBadges from '../../../components/CompatBadges.astro';
+import { t, localePath, localizedPaths, type Locale } from '../../../i18n';
+import { getWheels, getParts, type Part } from '../../../lib/catalog';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const { params, props } of localizedPaths('parts', 'pieces-detachees')) {
+    for (const part of await getParts(props.locale)) {
+      paths.push({ params: { ...params, slug: part.slug }, props: { ...props, part } });
+    }
+  }
+  return paths;
+}
+
+const { locale, part } = Astro.props as { locale: Locale; part: Part };
+const wheels = await getWheels(locale);
+const fitted = wheels.filter(wheel => part.fits.includes(wheel.slug));
+---
+
+<ProductView locale={locale} product={part}>
+  <div slot="badges" class="mt-4">
+    <p class="mb-1.5 text-sm font-semibold">{t('product.compatible_with', locale)}</p>
+    <CompatBadges locale={locale} part={part} wheels={wheels} brands />
+  </div>
+
+  <div slot="after-specs" class="space-y-2 text-[0.9375rem] [&:not(:first-child)]:mt-8">
+    {fitted.map(wheel => (
+      <p><a href={wheel.path} class="link">{t('product.see_wheel', locale, { name: wheel.name })}</a></p>
+    ))}
+    <p><a href={localePath('/pieces-detachees/', locale)} class="link">{t('product.back_to_parts', locale)}</a></p>
+  </div>
+</ProductView>

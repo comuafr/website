@@ -1,0 +1,17 @@
+---
+import { t, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  availability: 'sur-commande' | 'en-stock' | 'indisponible';
+  leadTimeWeeks?: number;
+}
+const { locale, availability, leadTimeWeeks } = Astro.props;
+const label =
+  availability === 'sur-commande' && leadTimeWeeks
+    ? t('availability.sur-commande-delai', locale, { weeks: leadTimeWeeks })
+    : t(`availability.${availability}`, locale);
+const tone = { 'en-stock': 'status-ok', 'sur-commande': 'status-wait', indisponible: '' }[availability];
+---
+
+<span class:list={['status', tone]}>{label}</span>

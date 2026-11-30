@@ -1,0 +1,79 @@
+# Redirections permanentes (Netlify). La première règle qui correspond s'applique.
+# À chaque changement d'adresse, ajouter l'ancienne ici pour ne pas perdre le référencement.
+
+# --- Ancien site WordPress ---
+/produit/tour-de-potier-louise/*       /tours-de-potier/louise/               301
+/produit/tour-de-potier-rosa/*         /tours-de-potier/rosa/                 301
+/produit/girelle/*                     /pieces-detachees/girelle/             301
+/produit/pedale-pour-tour/*            /pieces-detachees/pedale-pour-tour/    301
+/produit/bac-tour-de-potier/*          /pieces-detachees/bac-tour-de-potier/  301
+/produit/rondeau-bois-filme/*          /pieces-detachees/rondeau-bois-filme/  301
+/boutique/*                            /tours-de-potier/                      301
+/accueil/*                             /                                      301
+/remboursements_retours/*              /politique-retours/                    301
+
+# --- Ancienne boutique /poterie ---
+/poterie/tour-de-potier-louise         /tours-de-potier/louise/               301
+/poterie/tour-de-potier-rosa           /tours-de-potier/rosa/                 301
+/poterie/:slug                         /pieces-detachees/:slug/               301
+/poterie                               /tours-de-potier/                      301
+
+# --- Activités retirées ---
+/usinage                               /a-propos/                             301
+/soudure                               /a-propos/                             301
+/ingenierie                            /                                      301
+/merci                                 /contact/                              301
+/produits/tour-de-potier-louise        /tours-de-potier/louise/               301
+
+# --- Anglais : anciennes adresses ---
+/en/merci                              /en/contact/                           301
+/en/pottery/tour-de-potier-louise      /en/pottery-wheels/louise/             301
+/en/pottery/tour-de-potier-rosa        /en/pottery-wheels/rosa/               301
+/en/pottery/:slug                      /en/spare-parts/:slug/                 301
+/en/pottery                            /en/pottery-wheels/                    301
+/en/machining                          /en/about/                             301
+/en/welding                            /en/about/                             301
+/en/engineering                        /en/                                   301
+
+# --- Allemand, espagnol, italien : langues retirées, renvoyées vers l'anglais ---
+/de/toepferei/tour-de-potier-louise    /en/pottery-wheels/louise/             301
+/de/toepferei/tour-de-potier-rosa      /en/pottery-wheels/rosa/               301
+/de/toepferei/:slug                    /en/spare-parts/:slug/                 301
+/de/toepferei                          /en/pottery-wheels/                    301
+/de/kontakt                            /en/contact/                           301
+/de/ueber-uns                          /en/about/                             301
+/de/faq                                /en/faq/                               301
+/de/impressum                          /en/legal-notice/                      301
+/de/rueckgaberichtlinie                /en/return-policy/                     301
+/de/zerspanung                         /en/about/                             301
+/de/schweissen                         /en/about/                             301
+/de/*                                  /en/                                   301
+/de                                    /en/                                   301
+
+/es/alfareria/tour-de-potier-louise    /en/pottery-wheels/louise/             301
+/es/alfareria/tour-de-potier-rosa      /en/pottery-wheels/rosa/               301
+/es/alfareria/:slug                    /en/spare-parts/:slug/                 301
+/es/alfareria                          /en/pottery-wheels/                    301
+/es/contacto                           /en/contact/                           301
+/es/sobre-nosotros                     /en/about/                             301
+/es/preguntas-frecuentes               /en/faq/                               301
+/es/aviso-legal                        /en/legal-notice/                      301
+/es/politica-devoluciones              /en/return-policy/                     301
+/es/mecanizado                         /en/about/                             301
+/es/soldadura                          /en/about/                             301
+/es/*                                  /en/                                   301
+/es                                    /en/                                   301
+
+/it/ceramica/tour-de-potier-louise     /en/pottery-wheels/louise/             301
+/it/ceramica/tour-de-potier-rosa       /en/pottery-wheels/rosa/               301
+/it/ceramica/:slug                     /en/spare-parts/:slug/                 301
+/it/ceramica                           /en/pottery-wheels/                    301
+/it/contatto                           /en/contact/                           301
+/it/chi-siamo                          /en/about/                             301
+/it/faq                                /en/faq/                               301
+/it/note-legali                        /en/legal-notice/                      301
+/it/politica-resi                      /en/return-policy/                     301
+/it/lavorazione                        /en/about/                             301
+/it/saldatura                          /en/about/                             301
+/it/*                                  /en/                                   301
+/it                                    /en/                                   301

@@ -1,0 +1,59 @@
+---
+import ProductView from '../../../components/ProductView.astro';
+import Container from '../../../components/ui/Container.astro';
+import SectionHeading from '../../../components/ui/SectionHeading.astro';
+import PartRow from '../../../components/PartRow.astro';
+import ContactBand from '../../../components/ContactBand.astro';
+import { t, localePath, localizedPaths, type Locale } from '../../../i18n';
+import { getWheels, getParts, partsFor, type Wheel } from '../../../lib/catalog';
+import { settings } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const { params, props } of localizedPaths('wheels', 'tours-de-potier')) {
+    for (const wheel of await getWheels(props.locale)) {
+      paths.push({ params: { ...params, slug: wheel.slug }, props: { ...props, wheel } });
+    }
+  }
+  return paths;
+}
+
+const { locale, wheel } = Astro.props as { locale: Locale; wheel: Wheel };
+const wheels = await getWheels(locale);
+const parts = partsFor(await getParts(locale), wheel.slug);
+---
+
+<ProductView locale={locale} product={wheel}>
+  {wheel.plansUrl && (
+    <p slot="after-specs" class="notice mt-8">
+      <strong>{t('product.plans_title', locale)}</strong> — {t('product.plans_text', locale)}
+      <a href={wheel.plansUrl} target="_blank" rel="noopener noreferrer" class="link">{t('product.plans_link', locale)}</a>
+    </p>
+  )}
+
+  {parts.length > 0 && (
+    <section class="border-t border-rule py-16 lg:py-20">
+      <Container>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading
+            eyebrow={t('nav.parts', locale)}
+            title={t('product.parts_for', locale, { model: wheel.model })}
+            lead={t('product.parts_for_lead', locale)}
+          />
+          {settings.catalog.partsFilters ? (
+            <a href={localePath(`/pieces-detachees/?tour=${wheel.slug}`, locale)} class="link text-[0.9375rem] font-medium">
+              {t('product.all_parts_for', locale, { model: wheel.model })}
+            </a>
+          ) : (
+            <a href={localePath('/pieces-detachees/', locale)} class="link text-[0.9375rem] font-medium">{t('product.back_to_parts', locale)}</a>
+          )}
+        </div>
+        <ul class="mt-8 border-t border-rule-strong">
+          {parts.map(part => <PartRow locale={locale} part={part} wheels={wheels} />)}
+        </ul>
+      </Container>
+    </section>
+  )}
+
+  <ContactBand locale={locale} query={`sujet=tour&produit=${encodeURIComponent(wheel.name)}`} />
+</ProductView>

@@ -1,223 +1,173 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { getLocale, t, localePath, getAlternateUrls, withTrailingSlash, ogLocales, type Locale } from '../i18n';
+import { t, localePath, getAlternateUrls, ogLocales, type Locale } from '../i18n';
+import { settings, siteUrl } from '../lib/site';
+import { jsonForScript } from '../lib/normalize';
 
 interface Props {
+  locale: Locale;
   title: string;
-  description?: string;
-  pathKey?: string;
+  description: string;
+  /** Adresse française de la page : clé de l'adresse canonique et des alternatives de langue. */
+  frPath: string;
   noindex?: boolean;
-  ogImage?: string;
+  /** Photo de partage ; à défaut, le visuel générique du site. */
+  ogImage?: ImageMetadata;
 }
 
-const locale = getLocale(Astro);
-const { title, description = t('meta.default_description', locale), pathKey = '', noindex = false, ogImage } = Astro.props;
-const site = Astro.site?.origin || 'https://comua.fr';
-const alternates = getAlternateUrls(pathKey || '/', site);
-const canonicalUrl = `${site}${withTrailingSlash(localePath(pathKey || '/', locale))}`;
-const socialImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`) : `${site}/images/og-default.jpg`;
-const socialImageAlt = ogImage ? title : 'COMUA — Tour de potier fabriqué en France';
+const { locale, title, description, frPath, noindex = false, ogImage } = Astro.props;
+const { company, contact } = settings;
+
+const canonicalUrl = `${siteUrl}${localePath(frPath, locale)}`;
+const alternates = getAlternateUrls(frPath, siteUrl);
+const socialImage = ogImage
+  ? `${siteUrl}${(await getImage({ src: ogImage, width: 1200, format: 'jpg' })).src}`
+  : `${siteUrl}/images/og-default.jpg`;
+
+const address = {
+  '@type': 'PostalAddress',
+  streetAddress: company.street,
+  addressLocality: company.city,
+  postalCode: company.postalCode,
+  addressRegion: company.region,
+  addressCountry: 'FR',
+};
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: company.name,
+      legalName: company.legalName,
+      vatID: company.vat,
+      identifier: { '@type': 'PropertyValue', propertyID: 'SIREN', value: company.siren.replaceAll(' ', '') },
+      foundingDate: company.founded,
+      founder: { '@type': 'Person', name: company.director },
+      url: siteUrl,
+      logo: `${siteUrl}/images/logo.png`,
+      description: t('meta.organization_description', locale),
+      knowsAbout: ['Tours de potier', 'Pièces détachées pour tours de potier', 'Fabrication française'],
+      areaServed: { '@type': 'Country', name: 'France' },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: contact.phone,
+        email: contact.email,
+        contactType: 'customer service',
+        availableLanguage: ['French', 'English'],
+      },
+      address,
+      sameAs: [contact.linkedin, contact.github],
+    },
+    {
+      '@type': 'LocalBusiness',
+      '@id': `${siteUrl}/#localbusiness`,
+      name: company.name,
+      url: siteUrl,
+      image: `${siteUrl}/images/logo.png`,
+      telephone: contact.phone,
+      email: contact.email,
+      priceRange: '€€',
+      parentOrganization: { '@id': `${siteUrl}/#organization` },
+      address,
+      geo: { '@type': 'GeoCoordinates', latitude: company.latitude, longitude: company.longitude },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: company.name,
+      publisher: { '@id': `${siteUrl}/#organization` },
+      inLanguage: ['fr', 'en'],
+    },
+  ],
+};
+
+// Politique de sécurité du contenu : posée ici (et non en en-tête Netlify) pour que
+// /admin, fichier statique à part, puisse avoir la sienne. `frame-ancestors` reste
+// couvert par l'en-tête X-Frame-Options de netlify.toml.
+// Aucun script tiers : l'admin partage le domaine du site, et son jeton GitHub est lisible
+// par tout script qui s'y exécute. Les seules sorties autorisées sont la mesure d'audience
+// et l'adresse exacte du formulaire (Réglages de l'admin).
+const formEndpoint = settings.orders.formEndpoint;
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  `connect-src 'self' https://gateway.umami.is ${formEndpoint}`,
+  `form-action 'self' ${formEndpoint}`,
+  "base-uri 'self'",
+  "object-src 'none'",
+].join('; ');
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1a1a1a" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <Fragment>
+        <link rel="canonical" href={canonicalUrl} />
+        {alternates.map(alt => <link rel="alternate" hreflang={alt.locale} href={alt.url} />)}
+        <link rel="alternate" hreflang="x-default" href={alternates[0].url} />
+      </Fragment>
+    )}
 
-    <!-- Canonical -->
-    <link rel="canonical" href={canonicalUrl} />
-
-    <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={ogLocales[locale]} />
-    <meta property="og:site_name" content="COMUA" />
+    <meta property="og:site_name" content={company.name} />
     <meta property="og:image" content={socialImage} />
-    {!ogImage && <meta property="og:image:width" content="1200" />}
-    {!ogImage && <meta property="og:image:height" content="630" />}
-    <meta property="og:image:alt" content={socialImageAlt} />
-
-    <!-- Twitter -->
+    <meta property="og:image:alt" content={ogImage ? title : t('meta.og_image_alt', locale)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={socialImage} />
 
-    <title>{title}</title>
+    <script type="application/ld+json" set:html={jsonForScript(organization)} />
 
-    <!-- Hreflang tags -->
-    {alternates.map(alt => (
-      <link rel="alternate" hreflang={alt.locale} href={alt.url} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={alternates.find(a => a.locale === 'fr')?.url} />
-
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://comua.fr/#organization",
-          "name": "COMUA",
-          "url": "https://comua.fr",
-          "logo": "https://comua.fr/images/logo.png",
-          "description": "Atelier français à Aucamville (Tarn-et-Garonne) : usinage conventionnel de précision, soudure TIG/MIG, ingénierie informatique, et conception-fabrication de tours de potier professionnels (Louise, Rosa).",
-          "knowsAbout": [
-            "Usinage conventionnel de précision",
-            "Tournage et fraisage",
-            "Soudure TIG",
-            "Soudure MIG/MAG",
-            "Chaudronnerie",
-            "Tours de potier professionnels",
-            "Fabrication française",
-            "Ingénierie logicielle",
-            "Compilateurs et HPC"
-          ],
-          "areaServed": [
-            { "@type": "Country", "name": "France" },
-            { "@type": "Place", "name": "Europe" }
-          ],
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+33645872339",
-            "email": "contact@comua.fr",
-            "contactType": "customer service",
-            "availableLanguage": ["French", "English", "German", "Spanish", "Italian"]
-          },
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "2 route du Burgaud",
-            "addressLocality": "Aucamville",
-            "postalCode": "82600",
-            "addressRegion": "Tarn-et-Garonne",
-            "addressCountry": "FR"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/company/comua",
-            "https://github.com/comuafr"
-          ],
-          "founder": { "@id": "https://comua.fr/#founder" }
-        },
-        {
-          "@type": "Person",
-          "@id": "https://comua.fr/#founder",
-          "name": "Régis Portalez",
-          "jobTitle": "Fondateur, ingénieur",
-          "worksFor": { "@id": "https://comua.fr/#organization" },
-          "url": "https://comua.fr/a-propos/"
-        },
-        {
-          "@type": "LocalBusiness",
-          "@id": "https://comua.fr/#localbusiness",
-          "name": "COMUA",
-          "url": "https://comua.fr",
-          "image": "https://comua.fr/images/logo.png",
-          "telephone": "+33645872339",
-          "email": "contact@comua.fr",
-          "priceRange": "€€",
-          "parentOrganization": { "@id": "https://comua.fr/#organization" },
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "2 route du Burgaud",
-            "addressLocality": "Aucamville",
-            "postalCode": "82600",
-            "addressRegion": "Tarn-et-Garonne",
-            "addressCountry": "FR"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 43.7825,
-            "longitude": 1.1675
-          }
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://comua.fr/#website",
-          "url": "https://comua.fr",
-          "name": "COMUA",
-          "description": "Atelier français à Aucamville (Tarn-et-Garonne) : usinage, soudure, tours de potier, ingénierie informatique.",
-          "publisher": { "@id": "https://comua.fr/#organization" },
-          "inLanguage": ["fr", "en", "de", "es", "it"]
-        }
-      ]
-    })} />
-
-    <!-- Fonts (preload critical, defer rest) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Roboto:wght@400;500&display=swap" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
-
-    <!-- Umami Analytics (cookie-free, GDPR-compliant) -->
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="e2e74770-094f-4c1a-b76a-5c5eb0bcdda7"></script>
+    <!-- Mesure d'audience Umami : sans cookie, limitée au domaine de production. Le script est
+         une copie hébergée ici (public/js/umami.js) ; ni les paramètres ni le fragment des
+         adresses ne sont transmis. -->
+    <script
+      is:inline
+      defer
+      src="/js/umami.js"
+      data-website-id="e2e74770-094f-4c1a-b76a-5c5eb0bcdda7"
+      data-domains="comua.fr"
+      data-exclude-search="true"
+      data-exclude-hash="true"></script>
 
     <slot name="head" />
   </head>
-  <body class="min-h-screen flex flex-col">
-    <!-- Snipcart -->
-    <script is:inline>
-      window.SnipcartSettings = {
-        publicApiKey: 'OTVjOWVjMjUtMjVlZC00ODY5LWJhODEtMGUwMzQxMDdhM2ZkNjM5MDg5MDUyNTYyMDExODQ5',
-        loadStrategy: 'on-user-interaction',
-      };
-
-      (()=>{var c,d;(d=(c=window.SnipcartSettings).version)!=null||(c.version="3.0");var s,S;(S=(s=window.SnipcartSettings).timeoutDuration)!=null||(s.timeoutDuration=2750);var l,p;(p=(l=window.SnipcartSettings).domain)!=null||(l.domain="cdn.snipcart.com");var w,u;(u=(w=window.SnipcartSettings).protocol)!=null||(w.protocol="https");var f=window.SnipcartSettings.version.includes("v3.0.0-ci")||window.SnipcartSettings.version!="3.0"&&window.SnipcartSettings.version.localeCompare("3.4.0",void 0,{numeric:!0,sensitivity:"base"})===-1,m=["focus","mouseover","touchmove","scroll","keydown"];window.LoadSnipcart=o;document.readyState==="loading"?document.addEventListener("DOMContentLoaded",r):r();function r(){window.SnipcartSettings.loadStrategy?window.SnipcartSettings.loadStrategy==="on-user-interaction"&&(m.forEach(t=>document.addEventListener(t,o)),setTimeout(o,window.SnipcartSettings.timeoutDuration)):o()}var a=!1;function o(){if(a)return;a=!0;let t=document.getElementsByTagName("head")[0],e=document.querySelector("#snipcart"),i=document.querySelector(`src[src^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][src$="snipcart.js"]`),n=document.querySelector(`link[href^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][href$="snipcart.css"]`);e||(e=document.createElement("div"),e.id="snipcart",e.setAttribute("hidden","true"),document.body.appendChild(e)),v(e),i||(i=document.createElement("script"),i.src=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.js`,i.async=!0,t.appendChild(i)),n||(n=document.createElement("link"),n.rel="stylesheet",n.type="text/css",n.href=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.css`,t.prepend(n)),m.forEach(g=>document.removeEventListener(g,o))}function v(t){!f||(t.dataset.apiKey=window.SnipcartSettings.publicApiKey,window.SnipcartSettings.addProductBehavior&&(t.dataset.configAddProductBehavior=window.SnipcartSettings.addProductBehavior),window.SnipcartSettings.modalStyle&&(t.dataset.configModalStyle=window.SnipcartSettings.modalStyle),window.SnipcartSettings.currency&&(t.dataset.currency=window.SnipcartSettings.currency),window.SnipcartSettings.templatesUrl&&(t.dataset.templatesUrl=window.SnipcartSettings.templatesUrl))}})();
-    </script>
-
-    <!-- Skip to content -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-medium">
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#contenu"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
       {t('a11y.skip_to_content', locale)}
     </a>
-    <Header locale={locale} />
-    <main id="main-content" class="flex-1">
+    <Header locale={locale} frPath={frPath} />
+    <main id="contenu" class="flex-1">
       <slot />
     </main>
     <Footer locale={locale} />
-
-    <!-- Scroll animations -->
-    <script is:inline>
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-          }
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-    </script>
-
-    <!-- Contact obfuscation -->
-    <script is:inline>
-      (function() {
-        var e = [99,111,110,116,97,99,116,64,99,111,109,117,97,46,102,114];
-        var t = [43,51,51,54,52,53,56,55,50,51,51,57];
-        var td = [43,51,51,32,54,32,52,53,32,56,55,32,50,51,32,51,57];
-        var email = e.map(function(c){return String.fromCharCode(c)}).join('');
-        var tel = t.map(function(c){return String.fromCharCode(c)}).join('');
-        var telDisplay = td.map(function(c){return String.fromCharCode(c)}).join('');
-        document.querySelectorAll('[data-ob-email]').forEach(function(el){
-          el.href = 'mailto:' + email;
-        });
-        document.querySelectorAll('[data-ob-email-text]').forEach(function(el){
-          el.textContent = email;
-        });
-        document.querySelectorAll('[data-ob-tel]').forEach(function(el){
-          el.href = 'tel:' + tel;
-        });
-        document.querySelectorAll('[data-ob-tel-text]').forEach(function(el){
-          el.textContent = telDisplay;
-        });
-      })();
-    </script>
   </body>
 </html>
