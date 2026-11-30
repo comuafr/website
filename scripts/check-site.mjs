@@ -60,7 +60,8 @@ const redirects = readFileSync(join(root, 'public/_redirects'), 'utf8')
   .filter(line => line && !line.startsWith('#'));
 for (const line of redirects) {
   const [from, to, status, ...rest] = line.split(/\s+/);
-  if (!from?.startsWith('/') || !to?.startsWith('/') || status !== '301' || rest.length) {
+  // 301 : redirection ; 200 : réécriture (la cible est servie à l'adresse demandée).
+  if (!from?.startsWith('/') || !to?.startsWith('/') || !['301', '200'].includes(status) || rest.length) {
     errors.push(`Redirection mal formée : « ${line} »`);
     continue;
   }

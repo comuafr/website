@@ -77,3 +77,7 @@
 /it/saldatura                          /en/about/                             301
 /it/*                                  /en/                                   301
 /it                                    /en/                                   301
+
+# --- Plan du site : l'adresse habituelle sert le même contenu (réécriture, sans redirection) ---
+/sitemap.xml                           /sitemap-index.xml                     200
+/sitemap_index.xml                     /sitemap-index.xml                     200
