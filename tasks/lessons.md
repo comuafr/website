@@ -10,6 +10,11 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   il annonçait un VPS OVH alors que le site est sur Netlify.
 
 ## Avec le propriétaire
+- **Avant de supprimer un bloc, inventorier ce qu'il disait.** Correction du 30/11/2026 : la devise
+  de l'atelier (« Les deux sources d'où jaillit toute richesse sont la terre et le travailleur »),
+  à laquelle le propriétaire tient beaucoup, ouvrait l'ancienne page d'accueil. Elle a disparu avec
+  les composants `Hero` et `QuoteSection`, sans que je le signale. Dans une refonte, lister les
+  textes portés par chaque élément retiré et demander lesquels garder.
 - **Chercher les informations publiques avant de les demander.** Correction reçue le 29/11/2026 :
   les informations légales se trouvent en cherchant « comua » sur pappers.fr. Pappers renvoie 403 aux
   robots ; l'API officielle `recherche-entreprises.api.gouv.fr/search?q=…` donne les mêmes données

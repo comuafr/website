@@ -9,7 +9,7 @@ import Workshop from '../../components/Workshop.astro';
 import WarrantyFields from '../../components/WarrantyFields.astro';
 import GuaranteeNotice from '../../components/GuaranteeNotice.astro';
 import { t, localizedPaths, type Locale, type RouteKey } from '../../i18n';
-import { settings } from '../../lib/site';
+import { settings, getMotto } from '../../lib/site';
 import { jsonForScript } from '../../lib/normalize';
 
 // Pages de texte gérées dans l'admin (rubrique « Pages »). Le nom du fichier est la clé de route.
@@ -68,6 +68,11 @@ const faqSchema = faqs && {
 
     <h1 class="mt-8 text-4xl sm:text-5xl">{title}</h1>
     {subtitle && <p class="mt-4 max-w-3xl text-lg text-ink-2">{subtitle}</p>}
+    {key === 'a-propos' && (
+      <blockquote class="mt-8 max-w-3xl border-l-2 border-brand pl-5 text-xl font-semibold leading-snug tracking-tight sm:text-2xl" data-motto>
+        {getMotto(locale)}
+      </blockquote>
+    )}
 
     {identityTitle && (
       <section class="mt-10" aria-labelledby="identite">

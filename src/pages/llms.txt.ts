@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { getWheels, getParts, specRows, isUniversal, type Product } from '../lib/catalog';
-import { settings, siteUrl, getHome } from '../lib/site';
+import { settings, siteUrl, getHome, getMotto } from '../lib/site';
 import { formatPrice, localePath, t } from '../i18n';
 import { partTypes } from '../lib/options';
 
@@ -50,6 +50,7 @@ Dernière mise à jour : ${today}. Prix TTC, hors livraison.
 - E-mail : ${contact.email}
 - Téléphone : ${contact.phoneDisplay}
 - Langues du site : français, anglais
+- Devise : ${getMotto('fr')}
 - [L'atelier](${link(localePath('/a-propos/', 'fr'))}) — comment les tours sont conçus, usinés, soudés et assemblés
 - [Questions fréquentes](${link(localePath('/faq/', 'fr'))})
 

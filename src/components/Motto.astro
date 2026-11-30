@@ -1,0 +1,21 @@
+---
+import Container from './ui/Container.astro';
+import { t, type Locale } from '../i18n';
+import { getMotto } from '../lib/site';
+
+// La devise de l'atelier, en bandeau sur l'accueil. Le texte se modifie dans l'admin
+// (« Accueil et textes communs ») ; il est repris sur la page L'atelier et en pied de page.
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section class="bg-ink py-16 text-white lg:py-24" aria-label={t('home.motto_eyebrow', locale)} data-motto>
+  <Container width="text" class="text-center">
+    <p class="eyebrow justify-center text-white/70">{t('home.motto_eyebrow', locale)}</p>
+    <blockquote class="mt-6 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl lg:text-4xl">
+      {getMotto(locale)}
+    </blockquote>
+  </Container>
+</section>

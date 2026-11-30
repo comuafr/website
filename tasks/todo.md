@@ -112,6 +112,10 @@ Mise en ligne :
       Contrôlé en production : 192 anciennes adresses (39 directes, 153 par une redirection 301,
       toutes sur la page prévue), pages, bon de commande sans envoi, en-têtes, mesure d'audience
 - [ ] Envoyer une vraie commande d'essai depuis le site pour confirmer la réception de l'e-mail
+- [x] Devise de l'atelier rétablie : bandeau sur l'accueil, exergue de la page L'atelier, pied de
+      page de toutes les pages ; modifiable dans l'admin (« Accueil et textes communs »)
+- [x] `/sitemap.xml` sert le plan du site (l'adresse réelle reste `/sitemap-index.xml`)
+- [ ] Pousser ces deux correctifs sur `main` (accord du propriétaire attendu)
 - [ ] Créer le jeton GitHub de l'admin (voir README) ; `backend.branch` reste `main`
 - [ ] Fermer le compte Snipcart ; resoumettre le sitemap dans Search Console
 

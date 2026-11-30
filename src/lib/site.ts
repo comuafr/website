@@ -32,6 +32,12 @@ export function getHome(locale: Locale): HomeContent {
   return spaced(locale === 'fr' ? home.fr : merge(home.fr, (home as Record<string, unknown>)[locale]));
 }
 
+/** La devise de l'atelier, entre guillemets selon la langue. */
+export function getMotto(locale: Locale): string {
+  const { motto } = getHome(locale);
+  return locale === 'fr' ? frenchSpacing(`« ${motto} »`) : `“${motto}”`;
+}
+
 // « L'atelier en images » : une liste unique pour les deux langues. Chaque texte a sa
 // version anglaise facultative à côté (`title_en`, `text_en`, `caption_en`), pour que
 // les photos ne soient envoyées qu'une fois.

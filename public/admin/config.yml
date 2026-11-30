@@ -278,6 +278,11 @@ singletons:
     fields:
       - { name: meta_title, label: Titre pour Google, widget: string, i18n: true }
       - { name: meta_description, label: Description pour Google, widget: text, i18n: true }
+      - name: motto
+        label: Devise
+        hint: Affichée en bandeau sur l'accueil, en exergue de la page L'atelier et en pied de page. Sans guillemets, ils sont ajoutés automatiquement.
+        widget: string
+        i18n: true
       - name: hero
         label: Haut de page
         widget: object
