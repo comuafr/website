@@ -17,6 +17,7 @@ options:
   - bac
   - striage
   - ergots
+manual: https://github.com/comuafr/Louise/raw/main/notice/notice.pdf
 plansUrl: https://github.com/comuafr/Louise
 order: 1
 specs:

@@ -6,6 +6,7 @@ price: 140
 images:
   - /src/assets/uploads/variateur-imo-sd1.jpg
   - /src/assets/uploads/variateur-imo-sd1-bornier.jpg
+manual: https://downloads.imopc.com/sd1_instruction_manual_fr.pdf
 availability: en-stock
 type: variateurs
 fits:

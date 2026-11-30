@@ -18,7 +18,8 @@ export const GET: APIRoute = async () => {
 
   const product = (item: Product) => {
     const specs = specRows(item, 'fr').map(row => `${row.label} : ${row.value}`).join(' ; ');
-    return `- [${item.name}](${link(item.path)}) — **${formatPrice(item.price, 'fr')} TTC**. ${item.summary} ${specs}.`;
+    const manual = item.manual ? ` Notice : ${item.manual.startsWith('/') ? link(item.manual) : item.manual}` : '';
+    return `- [${item.name}](${link(item.path)}) — **${formatPrice(item.price, 'fr')} TTC**. ${item.summary} ${specs}.${manual}`;
   };
 
   const compatibility = (slug: string) => {

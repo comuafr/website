@@ -30,6 +30,8 @@ const shared = {
   price: z.number().nonnegative(),
   images: z.array(z.string()).min(1),
   drawing: optionalText,
+  // Notice à télécharger : fichier de public/notices (« /notices/… ») ou adresse d'une notice en ligne.
+  manual: optionalText,
   availability: z.enum(['sur-commande', 'en-stock', 'indisponible']),
   leadTimeWeeks: optionalNumber,
   weightKg: optionalNumber,

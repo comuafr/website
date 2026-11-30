@@ -91,6 +91,8 @@ Reste à faire, côté propriétaire :
       pédale, 1 sur chaque tour ; la bande de l'accueil reprend la première de chaque rubrique
 - [x] Nouvelles pièces en ligne (prix du propriétaire) : moto-réducteur 550 W, variateur IMO SD1,
       six pièces de boutonnerie à l'unité
+- [x] Notices à télécharger : bouton sur Louise et Rosa (PDF du dépôt `comuafr/Louise`) et sur le
+      variateur IMO SD1 (lien vers la notice officielle chez IMO) ; champ « Notice » dans l'admin
 - [x] Moto-réducteur : présenté partout comme un composant d'importation, certification CE
       industrielle (BER-MAR), fourni par IMO Jeambrun
 - [ ] Faits à fournir pour les fiches : capacité de centrage, niveau sonore, dimensions du rondeau

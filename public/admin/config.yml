@@ -135,6 +135,14 @@ collections:
         value_type: int
         min: 1
         required: false
+      - &manual
+        name: manual
+        label: Notice à télécharger
+        hint: Fichier PDF (il est rangé dans public/notices), ou adresse d'une notice en ligne. Un bouton « Télécharger la notice » apparaît sur la fiche.
+        widget: file
+        media_folder: /public/notices
+        public_folder: /notices
+        required: false
       - name: plansUrl
         label: Lien vers les plans publics
         widget: string
@@ -188,6 +196,7 @@ collections:
       - *price
       - *images
       - { name: drawing, label: Plan coté, widget: image, required: false }
+      - *manual
       - name: availability
         label: Disponibilité
         widget: select

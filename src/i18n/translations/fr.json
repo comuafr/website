@@ -67,7 +67,8 @@
     "warranty_value": "{years} ans (tours livrés en France)",
     "warranty_badge": "Garantie {years} ans",
     "warranty_terms": "Voir les conditions de la garantie",
-    "free_options": "Options gratuites"
+    "free_options": "Options gratuites",
+    "manual": "Télécharger la notice (PDF)"
   },
   "options": {
     "bac": {

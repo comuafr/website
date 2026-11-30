@@ -11,6 +11,7 @@ images:
 availability: sur-commande
 leadTimeWeeks: 4
 warrantyYears: 5
+manual: https://github.com/comuafr/Louise/raw/main/notice/notice.pdf
 weightKg: 45
 options:
   - bac

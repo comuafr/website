@@ -67,7 +67,8 @@
     "warranty_value": "{years} years (wheels delivered in France)",
     "warranty_badge": "{years}-year warranty (France)",
     "warranty_terms": "View the warranty terms",
-    "free_options": "Free options"
+    "free_options": "Free options",
+    "manual": "Download the manual (PDF, in French)"
   },
   "options": {
     "bac": {

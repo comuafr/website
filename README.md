@@ -34,12 +34,16 @@ Ouvrir `https://comua.fr/admin/` (en local : `http://localhost:4321/admin/index.
 
 | Rubrique | Fichiers | Ce qu'on y change |
 |---|---|---|
-| Tours | `src/content/wheels/` | prix, photos, délai, garantie, options, fiche technique, description |
+| Tours | `src/content/wheels/` | prix, photos, délai, garantie, notice, options, fiche technique, description |
 | Pièces détachées | `src/content/parts/` | idem + catégorie, compatibilité, référence, plan coté |
 | Pages | `src/content/pages/` | L'atelier, FAQ, CGV, mentions légales, retours |
 | Accueil et textes communs | `src/content/site/home.json` | textes et photos d'accueil, notes de livraison et de personnalisation |
 | L'atelier en images | `src/content/site/atelier.json` | rubriques illustrées de la page L'atelier (titre, texte, photos) |
 | Réglages | `src/content/site/settings.json` | coordonnées, identité légale, adresse Formspree, filtres des pièces |
+
+Le champ « Notice à télécharger » d'un tour ou d'une pièce accepte un PDF (rangé dans
+`public/notices/`) ou l'adresse d'une notice en ligne ; la notice des tours pointe vers le PDF du
+dépôt `comuafr/Louise`, pour suivre ses mises à jour.
 
 **Une seule saisie pour les deux langues** : prix, photos, disponibilité, poids, compatibilité ne
 sont que dans le fichier français (`fr/`). Le fichier anglais (`en/`) ne contient que des textes ;

@@ -22,6 +22,8 @@ interface ProductBase {
   price: number;
   images: ImageMetadata[];
   drawing?: ImageMetadata;
+  /** Notice à télécharger : chemin du site ou adresse complète. */
+  manual?: string;
   availability: Availability;
   leadTimeWeeks?: number;
   weightKg?: number;

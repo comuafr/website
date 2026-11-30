@@ -127,7 +127,17 @@ const structuredData = {
           <AddToOrder locale={locale} product={product} />
         </div>
         <p class="help mt-4">{getHome(locale).shipping_note}</p>
-        <p class="mt-4 text-sm">
+        <p class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+          {product.manual && (
+            <a
+              href={product.manual}
+              class="btn btn-secondary btn-sm"
+              data-manual
+              {...(product.manual.startsWith('/') ? { download: '' } : { target: '_blank', rel: 'noopener noreferrer' })}
+            >
+              {t('product.manual', locale)}
+            </a>
+          )}
           <a class="link" href={localePath(`/contact/?sujet=${isWheel ? 'tour' : 'piece'}&produit=${encodeURIComponent(product.name)}`, locale)}>
             {t('product.ask', locale)}
           </a>
