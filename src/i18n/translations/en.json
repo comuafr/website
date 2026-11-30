@@ -29,8 +29,6 @@
     "returns": "Returns and refunds",
     "legal": "Legal notice",
     "baseline": "Pottery wheels designed, machined and assembled in France. Spare parts sold individually.",
-    "phone": "Phone",
-    "email": "Email",
     "warranty": "Wheel warranty"
   },
   "availability": {
@@ -66,7 +64,7 @@
     "other_brands": "+ other brands",
     "show_photo": "Show photo {n}",
     "warranty": "Warranty",
-    "warranty_value": "{years} years",
+    "warranty_value": "{years} years (wheels delivered in France)",
     "warranty_badge": "{years}-year warranty (France)",
     "warranty_terms": "View the warranty terms",
     "free_options": "Free options"
@@ -168,19 +166,24 @@
     "workshop_link": "Discover the workshop"
   },
   "wheels": {
-    "meta_title": "Professional pottery wheels made in France — COMUA",
-    "meta_description": "Louise and Rosa pottery wheels: 550 W motor, Ø295 mm aluminium wheel head, reversible rotation. Made to order in France, fully repairable. Comparison and prices.",
+    "meta_title": "Professional electric pottery wheels: Louise and Rosa — COMUA",
+    "meta_description": "Louise and Rosa electric pottery wheels: 550 W motor, Ø295 mm wheel head, reversible rotation. Made to order in France, fully repairable. Comparison and prices.",
     "eyebrow": "Made to order in Aucamville",
-    "title": "Pottery wheels",
-    "lead": "Two professional models, the same mechanics: powerful, quiet, dismountable and repairable. Colour and options of your choice, at no extra cost.",
-    "parts_link": "View spare parts"
+    "title": "Professional electric pottery wheels",
+    "lead": "Two electric pottery wheels for studios, schools and ceramic artists: the same mechanics, powerful, quiet, dismountable and repairable. Made to order in France; colour and options of your choice, at no extra cost.",
+    "parts_link": "View spare parts",
+    "models_title": "The models: {models}",
+    "pro_eyebrow": "Equipping a venue",
+    "pro_title": "For studios, schools and community workshops",
+    "pro_text": "Louise and Rosa are designed for intensive professional use: reversible rotation, a progressive 0–290 rpm speed controller and a fully dismountable build. Every part can be replaced with common tools and ordered individually. To equip an art school, a shared studio or a community workshop, ask for a quote: we reply with the price, the shipping costs and the lead time.",
+    "pro_cta": "Ask for a quote"
   },
   "parts": {
     "meta_title": "Pottery wheel spare parts — wheel head, foot pedal, splash pan, batt — COMUA",
     "meta_description": "Spare parts and accessories for pottery wheels: wheel heads, foot pedals, splash pans, batts. For COMUA wheels and most wheels on the market. Sold individually.",
     "eyebrow": "Sold individually",
-    "title": "Spare parts",
-    "lead": "For COMUA wheels and most wheels on the market. Each part's page lists the compatible wheels."
+    "title": "Pottery wheel spare parts",
+    "lead": "Replacement parts to repair or maintain a pottery wheel: wheel heads, foot pedals, splash pans and batts, sold individually. For COMUA wheels and most wheels on the market; each part's page lists the compatible wheels."
   },
   "finder": {
     "search_label": "Search for a part",
@@ -219,7 +222,6 @@
     "title": "Contact",
     "lead": "A question about a wheel, the compatibility of a part, an order in progress? Write to us or call the workshop.",
     "cta_write": "Write to us",
-    "cta_call": "Call the workshop",
     "mail_subject": "New message from comua.fr",
     "subject": "Subject",
     "subjects": {

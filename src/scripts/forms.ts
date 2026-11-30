@@ -8,12 +8,6 @@ export async function postForm(action: string, data: FormData): Promise<boolean>
   }
 }
 
-/** Adresse e-mail de l'atelier, reconstruite par BaseLayout dans les liens `data-ob-email`. */
-export function workshopEmail(): string {
-  const link = document.querySelector<HTMLAnchorElement>('a[data-ob-email]');
-  return link ? link.href.replace(/^mailto:/, '').split('?')[0] : '';
-}
-
 declare global {
   interface Window {
     umami?: { track: (event: string) => void };

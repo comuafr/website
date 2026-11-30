@@ -80,11 +80,11 @@ const subjects = ['tour', 'piece', 'commande', 'autre'];
       <aside class="space-y-0 self-start border-t border-rule-strong text-[0.9375rem]">
         <div class="border-b border-rule py-4">
           <p class="mono text-xs uppercase tracking-[0.08em] text-ink-2">{t('contact.phone', locale)}</p>
-          <p class="mt-1.5"><a href="#" data-ob-tel class="mono text-lg font-medium hover:underline"><span data-ob-tel-text>{t('contact.cta_call', locale)}</span></a></p>
+          <p class="mt-1.5"><a href={`tel:${contact.phone}`} class="mono text-lg font-medium hover:underline">{contact.phoneDisplay}</a></p>
         </div>
         <div class="border-b border-rule py-4">
           <p class="mono text-xs uppercase tracking-[0.08em] text-ink-2">{t('contact.email', locale)}</p>
-          <p class="mt-1.5"><a href="#" data-ob-email class="link"><span data-ob-email-text>{t('contact.email', locale)}</span></a></p>
+          <p class="mt-1.5"><a href={`mailto:${contact.email}`} class="link">{contact.email}</a></p>
         </div>
         <div class="border-b border-rule py-4">
           <p class="mono text-xs uppercase tracking-[0.08em] text-ink-2">{t('contact.workshop', locale)}</p>

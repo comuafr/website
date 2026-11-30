@@ -20,6 +20,8 @@ const spec = z.object({ label: display, value: display });
 
 const text = {
   name: z.string(),
+  // Titre de l'onglet et des résultats de recherche ; à défaut, le nom du produit.
+  seoTitle: optionalText,
   summary: display,
   specs: list(spec),
 };

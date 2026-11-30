@@ -1,8 +1,19 @@
 ---
-title: L'atelier COMUA
+title: Fabricant français de tours de potier
 subtitle: Un atelier français à Aucamville (Tarn-et-Garonne) qui conçoit, usine, soude et assemble des tours de potier professionnels.
 description: COMUA, atelier français à Aucamville (Tarn-et-Garonne) — conception et fabrication de tours de potier professionnels Louise et Rosa, pièces détachées et service après-vente.
 ---
+
+## COMUA en bref
+
+- **Activité** : fabricant de tours de potier électriques professionnels et de leurs pièces détachées.
+- **Lieu de fabrication** : 2 route du Burgaud, 82600 Aucamville (Tarn-et-Garonne), France.
+- **Modèles** : Louise, et Rosa (Louise avec siège intégré), fabriqués sur commande. [Prix, délai et comparatif](/tours-de-potier/#comparatif).
+- **Garantie** : 5 ans sur les tours livrés en France, moto-réducteur et variateur compris.
+- **Pièces détachées** : vendues à l'unité, disponibles sur toute la durée de vie du tour.
+- **Commande** : demande en ligne, confirmation par e-mail, règlement par virement ; aucun paiement sur le site.
+- **Livraison** : en France ; pays frontaliers sur demande. Retrait à l'atelier sur rendez-vous.
+- **Société** : Conception, Machines et Usinage d'Aucamville (COMUA), SARL, SIREN 914 806 468.
 
 ## Nos engagements
 

@@ -54,36 +54,43 @@ Plan validé le 29/11/2026. Branche de travail : `refonte`. Les phases précéde
 ## Phase 5 — Mise en ligne (en attente de l'accord du propriétaire pour pousser)
 
 Décisions du propriétaire (30/11/2026), toutes intégrées :
-- [x] Capital 10 000 € ; RCS Montauban ; TVA facturée (prix TTC) — n° de TVA et capital recoupés
-      avec l'annuaire officiel des entreprises
-- [x] Médiateur de la consommation : mention retirée à sa demande, il ne souhaite pas adhérer.
-      L'adhésion reste une obligation légale pour la vente aux particuliers (art. L. 612-1 du Code
-      de la consommation) : à rouvrir s'il change d'avis (champ et ligne des CGV à rétablir)
+- [x] Capital 10 000 € ; RCS Montauban ; TVA facturée (prix TTC)
+- [x] Médiateur de la consommation : mention retirée (décision du propriétaire)
 - [x] Garantie 5 ans : France ; moto-réducteur et variateur couverts ; transport à la charge du
-      client hors garantie légale. Contrat en page `/garantie/`, prérempli depuis l'e-mail de commande
-- [x] Rétractation : pas de droit de rétractation sur les tours (personnalisés, art. L. 221-28, 3°),
-      annoncé en bas de la fiche (ligne discrète), sur le bon de commande (case à cocher), dans les
-      CGV, la page Retours et la FAQ ;
-      14 jours maintenus sur les pièces, retour à la charge du client. Décision revue le 30/11/2026 :
-      le propriétaire avait d'abord choisi « 14 jours sur tout », avant de mesurer qu'il rembourserait
-      aussi les frais d'expédition d'un tour
-- [x] Livraison : France uniquement, pays frontaliers sur demande (CGV, FAQ, fiches, bon de commande)
-- [x] Bac : le même sur Louise et Rosa. Dimensions du tour Rosa : non nécessaires
-- [x] Factures, envoi et liste des clients : dans Qonto (sa banque, plateforme agréée pour la
-      facturation électronique). Rien à construire sur le site
+      client hors garantie légale. Contrat en page `/garantie/` (`#remplir` pour le compléter)
+- [x] Rétractation : pas sur les tours (personnalisés, art. L. 221-28, 3°), 14 jours sur les pièces
+- [x] Livraison : France uniquement, pays frontaliers sur demande
+- [x] Bac : le même sur Louise et Rosa
+- [x] Factures, envoi et liste des clients : dans Qonto. Rien à construire sur le site
+- [x] Options gratuites de girelle (striée, à ergots) ; mention de reprise en bas de fiche
 
-Reste à faire :
-- [ ] Faire relire le contrat de garantie et la page Retours par un juriste ou la CCI. Deux points :
-      la « garantie commerciale de durabilité » (art. L. 217-23) pour un fabricant qui garantit plus
-      de 2 ans ; l'exclusion du droit de rétractation pour les tours, qui repose sur leur
-      personnalisation réelle (couleur, options) et que les tribunaux apprécient au cas par cas
-- [ ] Remettre à chaque acheteur de tour son contrat de garantie, au plus tard à la livraison
-- [ ] Rappeler l'absence de droit de rétractation sur le devis Qonto de chaque tour
-- [ ] Recevoir les photos (atelier, usinage, montage, pièces) ; ajouter moto-réducteurs, variateurs
-      et boutonnerie quand prix et photos sont connus
-- [ ] Aller-retour réel dans l'admin (Chrome à mettre à jour sur ce poste)
+Audits du 30/11/2026 (deux agents en lecture seule, constats revérifiés avant correction) :
+- [x] Sécurité : aucun script tiers sur les pages publiques (mesure d'audience hébergée sur le
+      site), politique de sécurité resserrée, plus de donnée de client dans une adresse, contenu de
+      l'admin échappé dans les données structurées, panier borné, dépendances mises à jour
+      (Astro 6.4), prestataires nommés dans les mentions légales
+- [x] SEO/GEO : « électrique » et « tour de potier » dans les titres, titre de recherche par
+      produit, bloc ateliers/écoles, faits « en bref », trois questions de FAQ, `llms.txt` enrichi,
+      coordonnées en clair, données structurées conformes à la liste de Google, coordonnées GPS et
+      date de création issues de l'annuaire officiel
+- [ ] Passer la politique de sécurité de `/admin/` d'observation à application (netlify.toml)
+      après un vrai aller-retour dans l'admin
+- [ ] Migration vers Astro 7 (avis de sécurité restants, sans effet sur un site statique)
+
+Reste à faire, côté propriétaire :
+- [ ] Décider du sort de `tasks/` et de la visibilité du dépôt avant tout push
+- [ ] Relecture juridique : contrat de garantie, page Retours, CGV
+- [ ] Remettre à chaque acheteur de tour son contrat de garantie ; rappeler l'absence de
+      rétractation sur le devis
+- [ ] Photos (atelier, usinage, montage, pièces) ; nouvelles pièces (nom, prix, catégorie)
+- [ ] Faits à fournir pour les fiches : capacité de centrage, niveau sonore, dimensions du rondeau
+- [ ] Avant la bascule : export Search Console (pages et requêtes), fiche Google de l'atelier,
+      déclaration du site dans Bing Webmaster Tools
+- [ ] Chrome à mettre à jour sur ce poste pour essayer l'admin
+
+Mise en ligne :
 - [ ] Push de la branche → aperçu Netlify → test des redirections 301 en conditions réelles
-- [ ] `backend.branch` reste `main` ; créer le jeton GitHub de l'admin
+- [ ] `backend.branch` reste `main` ; créer le jeton GitHub de l'admin (voir README)
 - [ ] Fusion sur `main` ; fermer le compte Snipcart ; resoumettre le sitemap
 
 ## Bilan (29/11/2026)

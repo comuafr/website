@@ -5,7 +5,6 @@ import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
 import SectionHeading from '../../../components/ui/SectionHeading.astro';
 import WheelCard from '../../../components/WheelCard.astro';
 import CompareTable from '../../../components/CompareTable.astro';
-import Reassurance from '../../../components/Reassurance.astro';
 import ContactBand from '../../../components/ContactBand.astro';
 import { t, localePath, localizedPaths, type Locale } from '../../../i18n';
 import { getWheels } from '../../../lib/catalog';
@@ -36,6 +35,7 @@ const wheels = await getWheels(locale);
       <p class="mt-4 text-lg text-ink-2">{t('wheels.lead', locale)}</p>
     </div>
 
+    <h2 class="sr-only">{t('wheels.models_title', locale, { models: wheels.map(wheel => wheel.model).join(', ') })}</h2>
     <div class="mt-10 grid gap-6 md:grid-cols-2">
       {wheels.map(wheel => <WheelCard locale={locale} wheel={wheel} specCount={5} />)}
     </div>
@@ -50,9 +50,10 @@ const wheels = await getWheels(locale);
     </section>
 
     <section class="mt-16 lg:mt-24">
-      <SectionHeading eyebrow={t('home.fabrication_eyebrow', locale)} title={home.fabrication.title} lead={home.fabrication.lead} />
-      <div class="mt-8"><Reassurance items={home.fabrication.points} /></div>
-      <p class="mt-6 flex flex-wrap gap-x-8 gap-y-2">
+      <SectionHeading eyebrow={t('wheels.pro_eyebrow', locale)} title={t('wheels.pro_title', locale)} />
+      <p class="mt-4 max-w-3xl text-ink-2">{t('wheels.pro_text', locale)}</p>
+      <p class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <a href={localePath('/contact/?sujet=tour', locale)} class="btn btn-secondary">{t('wheels.pro_cta', locale)}</a>
         <a href={localePath('/a-propos/', locale)} class="link font-medium">{t('home.workshop_link', locale)}</a>
         <a href={localePath('/pieces-detachees/', locale)} class="link font-medium">{t('wheels.parts_link', locale)}</a>
       </p>

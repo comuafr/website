@@ -26,7 +26,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Administration : la politique ci-dessous limite les scripts à unpkg (Sveltia CMS) et les
+# échanges à GitHub. Elle est en observation (Report-Only) : elle signale les écarts dans la
+# console du navigateur sans rien bloquer. À passer en « Content-Security-Policy » une fois
+# l'admin essayée pour de bon (enregistrement, envoi de photo) sans écart signalé.
 [[headers]]
   for = "/admin/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+    Content-Security-Policy-Report-Only = "default-src 'none'; script-src https://unpkg.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://*.githubusercontent.com; media-src blob:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com https://*.githubusercontent.com; worker-src blob:; frame-src blob:; manifest-src 'self' blob:; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"

@@ -1,5 +1,5 @@
 ---
-title: Questions fréquentes
+title: Questions fréquentes sur nos tours de potier
 subtitle: Les réponses aux questions que nos clients nous posent le plus souvent.
 description: Questions fréquentes sur les tours de potier COMUA (Louise, Rosa), les pièces détachées, la commande, la livraison, la fabrication française et la réparabilité.
 faqs:
@@ -8,7 +8,7 @@ faqs:
   - q: Vos tours de potier sont-ils vraiment fabriqués en France ?
     a: Oui. Louise et Rosa sont assemblés dans notre atelier à Aucamville (Tarn-et-Garonne). Le moteur 550 W est fourni par IMO Jeambrun (France), la girelle Ø295 mm en aluminium est coulée par la Fonderie de Roanne (France), la structure métallique est usinée et soudée sur place. Quelques composants standards (variateur, paliers) sont du commerce européen.
   - q: Quel est le délai de fabrication d'un tour Louise ou Rosa ?
-    a: Environ un mois à compter de la commande. Chaque tour est fabriqué à la demande — nous ne tenons pas de stock dormant, ce qui permet aussi la personnalisation (couleur, options de girelle).
+    a: Environ 4 semaines à compter du règlement, qui lance la fabrication. Chaque tour est fabriqué à la demande — nous ne tenons pas de stock dormant, ce qui permet aussi la personnalisation (couleur, options de girelle).
   - q: Quelle est la différence entre Louise et Rosa ?
     a: Rosa est un tour Louise équipé d'un siège intégré (structure acier mécano-soudé, assise bois verni) pour les longues séances de tournage. La mécanique est identique — même moteur 550 W IMO Jeambrun, même girelle Ø295 mm, même variateur 0–290 tr/min, même axe inox. Le comparatif détaillé et les prix se trouvent sur la page Tours de potier.
   - q: Les tours sont-ils réparables ? Vendez-vous des pièces détachées ?
@@ -29,4 +29,12 @@ faqs:
     a: Les tours Louise et Rosa livrés en France sont garantis 5 ans, moto-réducteur et variateur compris. Cette garantie s'ajoute à la garantie légale de conformité (2 ans) et à la garantie des vices cachés ; ses conditions figurent dans le contrat de garantie commerciale, remis avec chaque tour. Les pièces détachées restent disponibles sur toute la durée de vie du tour.
   - q: Peut-on personnaliser la couleur ou les options du tour ?
     a: Oui, sans surcoût. Couleur personnalisée, girelle striée et girelle à ergots sont proposées gratuitement, et des rondeaux bois aux dimensions souhaitées sur demande. Les options de girelle se cochent sur la fiche du tour ; la couleur et les autres personnalisations se règlent par téléphone au moment de la commande.
+  - q: Vos tours de potier sont-ils électriques ? Quelle alimentation faut-il ?
+    a: Oui. Louise et Rosa sont des tours de potier électriques — moteur de 550 W, alimentation 220 V monophasé, vitesse réglable de 0 à 290 tr/min à la pédale, sens de rotation réversible.
+  - q: Livrez-vous hors de France ?
+    a: Nous livrons en France. Pour un pays frontalier, contactez-nous avant de commander — la livraison s'étudie sur demande. La garantie commerciale de 5 ans s'applique aux tours livrés en France.
+  - q: Vendez-vous des moteurs, variateurs ou boutons de rechange ?
+    a: Oui, sur demande. Moto-réducteurs, variateurs, boutonnerie, axes et paliers, visserie ne sont pas encore en ligne — écrivez-nous en précisant votre tour, nous vous répondons.
 ---
+
+Pour aller plus loin : [comparer Louise et Rosa](/tours-de-potier/#comparatif), [pièces détachées](/pieces-detachees/), [contrat de garantie](/garantie/), [retours et remboursements](/politique-retours/).

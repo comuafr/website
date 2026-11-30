@@ -15,6 +15,8 @@ interface ProductBase {
   id: string;
   slug: string;
   name: string;
+  /** Titre pour les moteurs de recherche ; le nom reste celui affiché, du panier et des listes. */
+  seoTitle?: string;
   summary: string;
   specs: Spec[];
   price: number;

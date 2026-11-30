@@ -10,6 +10,7 @@ import WarrantyFields from '../../components/WarrantyFields.astro';
 import GuaranteeNotice from '../../components/GuaranteeNotice.astro';
 import { t, localizedPaths, type Locale, type RouteKey } from '../../i18n';
 import { settings } from '../../lib/site';
+import { jsonForScript } from '../../lib/normalize';
 
 // Pages de texte gérées dans l'admin (rubrique « Pages »). Le nom du fichier est la clé de route.
 export async function getStaticPaths() {
@@ -27,7 +28,7 @@ export async function getStaticPaths() {
 const { locale, key, entry } = Astro.props as { locale: Locale; key: RouteKey; entry: CollectionEntry<'pages'> };
 const { title, subtitle, description, faqs } = entry.data;
 const { Content } = await render(entry);
-const { company, hosting } = settings;
+const { company, contact, hosting } = settings;
 
 // Identité légale : une seule source (Réglages de l'admin), affichée sur les mentions légales, les CGV
 // et le contrat de garantie, avec le rôle que COMUA y tient.
@@ -60,7 +61,7 @@ const faqSchema = faqs && {
 ---
 
 <BaseLayout locale={locale} title={`${title} — COMUA`} description={description} frPath={`/${key}/`}>
-  {faqSchema && <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+  {faqSchema && <script slot="head" type="application/ld+json" set:html={jsonForScript(faqSchema)} />}
 
   <Container width={width} class="pt-6 lg:pt-8">
     <Breadcrumbs locale={locale} items={[{ label: title }]} />
@@ -74,8 +75,8 @@ const faqSchema = faqs && {
         <SpecTable rows={identity} />
         <p class="mt-4 text-[0.9375rem] text-ink-2">
           {t('legal.contact', locale)}
-          <a href="#" data-ob-email class="link"><span data-ob-email-text>e-mail</span></a> ·
-          <a href="#" data-ob-tel class="link mono"><span data-ob-tel-text>{t('contact.cta_call', locale)}</span></a>
+          <a href={`mailto:${contact.email}`} class="link">{contact.email}</a> ·
+          <a href={`tel:${contact.phone}`} class="link mono">{contact.phoneDisplay}</a>
         </p>
         {key === 'mentions-legales' && (
           <p class="mt-4 text-[0.9375rem] text-ink-2">

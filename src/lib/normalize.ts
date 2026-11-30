@@ -11,3 +11,11 @@ export function normalizeSearch(text: string): string {
     .toLowerCase()
     .trim();
 }
+
+/**
+ * JSON destiné à une balise <script> (données structurées, catalogue du bon de commande).
+ * Le « < » est échappé : un texte saisi dans l'admin ne peut pas refermer la balise.
+ */
+export function jsonForScript(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}

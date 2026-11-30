@@ -1,5 +1,6 @@
 ---
 name: Bac de récupération Ø398 mm
+seoTitle: Bac pour tour de potier Ø398 mm
 summary: Bac de rechange pour tour de potier, en plastique injecté. Recueille l'eau et la barbotine pendant le tournage. Vendu à l'unité.
 price: 50
 images:

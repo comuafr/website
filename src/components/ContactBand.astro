@@ -1,7 +1,7 @@
 ---
 import Container from './ui/Container.astro';
 import { t, localePath, type Locale } from '../i18n';
-import { getHome } from '../lib/site';
+import { getHome, settings } from '../lib/site';
 
 interface Props {
   locale: Locale;
@@ -20,7 +20,7 @@ const { contact } = getHome(locale);
     </div>
     <div class="flex flex-wrap gap-3">
       <a href={localePath(`/contact/${query ? `?${query}` : ''}`, locale)} class="btn btn-primary btn-lg">{t('contact.cta_write', locale)}</a>
-      <a href="#" data-ob-tel class="btn btn-secondary btn-lg mono"><span data-ob-tel-text>{t('contact.cta_call', locale)}</span></a>
+      <a href={`tel:${settings.contact.phone}`} class="btn btn-secondary btn-lg mono">{settings.contact.phoneDisplay}</a>
     </div>
   </Container>
 </section>

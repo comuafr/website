@@ -14,6 +14,7 @@ export interface BasketLine {
 const KEY = 'comua.commande.v1';
 const EVENT = 'basket:change';
 const MAX_QTY = 99;
+const MAX_TEXT = 80;
 
 function sameLine(a: BasketLine, b: Pick<BasketLine, 'id' | 'options'>): boolean {
   return a.id === b.id && JSON.stringify(a.options) === JSON.stringify(b.options);
@@ -23,13 +24,24 @@ function clampQty(qty: number): number {
   return Math.min(MAX_QTY, Math.max(1, Math.round(qty) || 1));
 }
 
+/** Options relues du stockage : une case cochée ou un texte court, rien d'autre. */
+function cleanOptions(raw: unknown): OptionValues {
+  const options: OptionValues = {};
+  if (!raw || typeof raw !== 'object') return options;
+  for (const [id, value] of Object.entries(raw)) {
+    if (value === true) options[id] = true;
+    else if (typeof value === 'string' && value.trim()) options[id] = value.trim().slice(0, MAX_TEXT);
+  }
+  return options;
+}
+
 export function readBasket(): BasketLine[] {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? '[]');
     if (!Array.isArray(raw)) return [];
     return raw
       .filter(line => line && typeof line.id === 'string')
-      .map(line => ({ id: line.id, qty: clampQty(Number(line.qty)), options: line.options ?? {} }));
+      .map(line => ({ id: line.id, qty: clampQty(Number(line.qty)), options: cleanOptions(line.options) }));
   } catch {
     return [];
   }

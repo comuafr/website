@@ -9,7 +9,7 @@ All content (text, images, logos) on the comua.fr website is protected by intell
 
 ## Personal data
 
-The information collected through the contact form and the order form is intended for COMUA and is used solely to process your request or your order. It is neither transferred nor resold. In accordance with the General Data Protection Regulation (GDPR), you have the right to access, rectify and delete your data: write to us at the address given above.
+The information collected through the contact form and the order form is intended for COMUA and is used solely to process your request or your order. It reaches us by email through the Formspree service (United States), which keeps a copy. It is neither transferred nor resold. In accordance with the General Data Protection Regulation (GDPR), you have the right to access, rectify and delete your data: write to us at the address given above.
 
 ## Cookies and audience measurement
 

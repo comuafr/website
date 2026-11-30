@@ -9,6 +9,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { t, localePath, getAlternateUrls, ogLocales, type Locale } from '../i18n';
 import { settings, siteUrl } from '../lib/site';
+import { jsonForScript } from '../lib/normalize';
 
 interface Props {
   locale: Locale;
@@ -47,6 +48,10 @@ const organization = {
       '@id': `${siteUrl}/#organization`,
       name: company.name,
       legalName: company.legalName,
+      vatID: company.vat,
+      identifier: { '@type': 'PropertyValue', propertyID: 'SIREN', value: company.siren.replaceAll(' ', '') },
+      foundingDate: company.founded,
+      founder: { '@type': 'Person', name: company.director },
       url: siteUrl,
       logo: `${siteUrl}/images/logo.png`,
       description: t('meta.organization_description', locale),
@@ -89,21 +94,21 @@ const organization = {
 // Politique de sécurité du contenu : posée ici (et non en en-tête Netlify) pour que
 // /admin, fichier statique à part, puisse avoir la sienne. `frame-ancestors` reste
 // couvert par l'en-tête X-Frame-Options de netlify.toml.
+// Aucun script tiers : l'admin partage le domaine du site, et son jeton GitHub est lisible
+// par tout script qui s'y exécute. Les seules sorties autorisées sont la mesure d'audience
+// et l'adresse exacte du formulaire (Réglages de l'admin).
+const formEndpoint = settings.orders.formEndpoint;
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cloud.umami.is",
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev https://formspree.io",
-  "form-action 'self' https://formspree.io",
+  `connect-src 'self' https://gateway.umami.is ${formEndpoint}`,
+  `form-action 'self' ${formEndpoint}`,
   "base-uri 'self'",
   "object-src 'none'",
 ].join('; ');
-
-// Coordonnées reconstruites côté navigateur pour limiter le moissonnage par les robots.
-const codes = (text: string) => [...text].map(char => char.charCodeAt(0));
-const obfuscated = { email: codes(contact.email), tel: codes(contact.phone), telDisplay: codes(contact.phoneDisplay) };
 ---
 
 <!doctype html>
@@ -136,15 +141,19 @@ const obfuscated = { email: codes(contact.email), tel: codes(contact.phone), tel
     <meta property="og:image:alt" content={ogImage ? title : t('meta.og_image_alt', locale)} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    <script type="application/ld+json" set:html={jsonForScript(organization)} />
 
-    <!-- Mesure d'audience Umami : sans cookie, limitée au domaine de production. -->
+    <!-- Mesure d'audience Umami : sans cookie, limitée au domaine de production. Le script est
+         une copie hébergée ici (public/js/umami.js) ; ni les paramètres ni le fragment des
+         adresses ne sont transmis. -->
     <script
       is:inline
       defer
-      src="https://cloud.umami.is/script.js"
+      src="/js/umami.js"
       data-website-id="e2e74770-094f-4c1a-b76a-5c5eb0bcdda7"
-      data-domains="comua.fr"></script>
+      data-domains="comua.fr"
+      data-exclude-search="true"
+      data-exclude-hash="true"></script>
 
     <slot name="head" />
   </head>
@@ -160,16 +169,5 @@ const obfuscated = { email: codes(contact.email), tel: codes(contact.phone), tel
       <slot />
     </main>
     <Footer locale={locale} />
-
-    <script is:inline define:vars={{ obfuscated }}>
-      const text = codes => codes.map(code => String.fromCharCode(code)).join('');
-      const email = text(obfuscated.email);
-      document.querySelectorAll('[data-ob-email]').forEach(el => {
-        el.href = 'mailto:' + email + (el.dataset.obEmail ? '?' + el.dataset.obEmail : '');
-      });
-      document.querySelectorAll('[data-ob-email-text]').forEach(el => (el.textContent = email));
-      document.querySelectorAll('[data-ob-tel]').forEach(el => (el.href = 'tel:' + text(obfuscated.tel)));
-      document.querySelectorAll('[data-ob-tel-text]').forEach(el => (el.textContent = text(obfuscated.telDisplay)));
-    </script>
   </body>
 </html>

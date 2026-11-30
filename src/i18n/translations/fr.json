@@ -29,8 +29,6 @@
     "returns": "Retours et remboursements",
     "legal": "Mentions légales",
     "baseline": "Tours de potier conçus, usinés et assemblés en France. Pièces détachées à l'unité.",
-    "phone": "Téléphone",
-    "email": "E-mail",
     "warranty": "Garantie des tours"
   },
   "availability": {
@@ -66,7 +64,7 @@
     "other_brands": "+ autres marques",
     "show_photo": "Afficher la photo {n}",
     "warranty": "Garantie",
-    "warranty_value": "{years} ans",
+    "warranty_value": "{years} ans (tours livrés en France)",
     "warranty_badge": "Garantie {years} ans",
     "warranty_terms": "Voir les conditions de la garantie",
     "free_options": "Options gratuites"
@@ -168,19 +166,24 @@
     "workshop_link": "Découvrir l'atelier"
   },
   "wheels": {
-    "meta_title": "Tours de potier professionnels fabriqués en France — COMUA",
-    "meta_description": "Tours de potier Louise et Rosa : moteur 550 W, girelle aluminium Ø295 mm, rotation réversible. Fabriqués en France sur commande, entièrement réparables. Comparatif et prix.",
+    "meta_title": "Tour de potier électrique professionnel : Louise et Rosa — COMUA",
+    "meta_description": "Tours de potier électriques Louise et Rosa : moteur 550 W, girelle Ø295 mm, rotation réversible. Fabriqués en France, réparables. Comparatif et prix.",
     "eyebrow": "Fabriqués sur commande à Aucamville",
-    "title": "Tours de potier",
-    "lead": "Deux modèles professionnels, la même mécanique : puissants, silencieux, démontables et réparables. Couleur et options au choix, sans surcoût.",
-    "parts_link": "Voir les pièces détachées"
+    "title": "Tours de potier électriques professionnels",
+    "lead": "Deux tours de potier électriques pour ateliers, écoles et céramistes : la même mécanique, puissante, silencieuse, démontable et réparable. Fabriqués en France sur commande ; couleur et options au choix, sans surcoût.",
+    "parts_link": "Voir les pièces détachées",
+    "models_title": "Les modèles : {models}",
+    "pro_eyebrow": "Équiper un lieu",
+    "pro_title": "Pour les ateliers, les écoles et les associations",
+    "pro_text": "Louise et Rosa sont conçus pour un usage professionnel intensif : rotation réversible, variateur progressif de 0 à 290 tr/min, construction entièrement démontable. Chaque pièce se remplace avec des outils courants et se commande à l'unité. Pour équiper une école d'art, un atelier partagé ou une association, demandez un devis : nous répondons avec le prix, les frais de port et le délai.",
+    "pro_cta": "Demander un devis"
   },
   "parts": {
     "meta_title": "Pièces détachées pour tour de potier — girelle, pédale, bac, rondeau — COMUA",
     "meta_description": "Pièces détachées et accessoires pour tours de potier : girelles, pédales, bacs de récupération, rondeaux. Pour les tours COMUA et la plupart des tours du marché. Vendues à l'unité.",
     "eyebrow": "Vendues à l'unité",
-    "title": "Pièces détachées",
-    "lead": "Pour les tours COMUA et la plupart des tours du marché. Chaque fiche indique les tours compatibles."
+    "title": "Pièces détachées pour tour de potier",
+    "lead": "Pièces de rechange pour réparer ou entretenir un tour de potier : girelles, pédales, bacs et rondeaux, vendus à l'unité. Pour les tours COMUA et la plupart des tours du marché ; chaque fiche indique les tours compatibles."
   },
   "finder": {
     "search_label": "Rechercher une pièce",
@@ -219,7 +222,6 @@
     "title": "Contact",
     "lead": "Une question sur un tour, la compatibilité d'une pièce, une commande en cours ? Écrivez-nous ou appelez l'atelier.",
     "cta_write": "Nous écrire",
-    "cta_call": "Appeler l'atelier",
     "mail_subject": "Nouveau message depuis comua.fr",
     "subject": "Sujet",
     "subjects": {

@@ -1,5 +1,6 @@
 ---
 name: Film-coated wooden batt
+seoTitle: Pottery wheel batt — film-coated wood
 summary: Film-coated wooden batt for pottery wheels. Removable and reusable piece support, sold individually.
 specs:
   - label: Material

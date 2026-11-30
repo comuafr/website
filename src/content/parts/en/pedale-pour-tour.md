@@ -1,5 +1,6 @@
 ---
 name: Foot pedal 0–10 V
+seoTitle: Pottery wheel foot pedal — 0–10 V
 summary: Replacement foot pedal for pottery wheels. 0–10 V potentiometer, smooth speed control. Compatible with our wheels and most wheels on the market.
 specs:
   - label: Signal

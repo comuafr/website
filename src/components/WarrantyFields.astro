@@ -3,10 +3,9 @@ import { t, type Locale } from '../i18n';
 import { getWheels } from '../lib/catalog';
 
 // Partie nominative du contrat de garantie. Le visiteur ne voit qu'une phrase ; l'atelier
-// ouvre la page avec `#remplir` (ou le lien prérempli reçu avec chaque commande de tour),
-// complète les champs et imprime le contrat ou l'enregistre en PDF.
-// Les valeurs passent par le fragment d'adresse (#…), jamais envoyé au serveur ni à la
-// mesure d'audience, et l'adresse est nettoyée dès la lecture.
+// ouvre la page avec `#remplir`, saisit le client, le tour, la facture et la date, puis
+// imprime le contrat ou l'enregistre en PDF. Rien n'est enregistré ni transmis, et aucune
+// coordonnée de client ne passe par l'adresse de la page.
 interface Props {
   locale: Locale;
 }
@@ -47,15 +46,11 @@ const fields = ['client', 'adresse', 'tour', 'facture', 'livraison'];
 
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-warranty-fields]');
-  const values = new URLSearchParams(location.hash.slice(1));
 
-  if (form && [...values.keys()].length > 0) {
-    for (const input of form.querySelectorAll<HTMLInputElement>('input')) input.value = values.get(input.name) ?? '';
+  if (form && location.hash === '#remplir') {
     form.hidden = false;
     document.querySelector<HTMLElement>('[data-warranty-note]')!.hidden = true;
     form.addEventListener('submit', event => event.preventDefault());
     form.querySelector('[data-warranty-print]')!.addEventListener('click', () => window.print());
-    // Le nom et l'adresse du client ne restent ni dans la barre d'adresse ni en pied de page imprimée.
-    history.replaceState(null, '', location.pathname);
   }
 </script>

@@ -82,11 +82,23 @@ reformulé. Il s'affiche à la fin des CGV et du contrat.
 puis facture) ; le site ne stocke aucune donnée de client. Livraison en France uniquement, pays
 frontaliers sur demande : le bon de commande fixe le pays à « France ».
 
-Pour établir le contrat d'un client : chaque e-mail de commande d'un tour contient un lien
-« contrat_garantie » qui ouvre la page avec le nom, l'adresse et le tour déjà remplis ; compléter
-le n° de facture et la date de livraison, puis « Imprimer ou enregistrer en PDF ». Sans commande,
-ouvrir `/garantie/#remplir`. Les coordonnées passent par le fragment d'adresse (`#…`) : elles ne
-sont envoyées ni au serveur ni à la mesure d'audience.
+Pour établir le contrat d'un client : ouvrir `/garantie/#remplir` (à garder en favori), saisir le
+client, le tour, le n° de facture et la date de livraison, puis « Imprimer ou enregistrer en PDF ».
+Rien n'est enregistré ni transmis.
+
+**Sécurité, à savoir :**
+
+- L'e-mail d'une commande est rédigé par le navigateur de l'expéditeur : chiffrer la facture depuis
+  le catalogue, jamais depuis l'e-mail, et ne pas suivre un lien reçu dans une commande.
+- L'admin partage le domaine du site : son jeton GitHub est lisible par tout script qui s'y
+  exécute. C'est pourquoi aucun script tiers n'est chargé sur les pages publiques.
+- Jeton de l'admin : *fine-grained*, limité à ce dépôt, *Contents : Read and write* uniquement,
+  avec une date d'expiration ; « Sign Out » en fin de session. Ne pas utiliser « Sign In with
+  GitHub » (accès à tous les dépôts).
+- Mesure d'audience : `public/js/umami.js` est une copie du script d'Umami. Pour la mettre à jour,
+  télécharger `https://cloud.umami.is/script.js`, le relire, remplacer le fichier.
+- `netlify.toml` porte une politique de sécurité pour `/admin/` en mode observation ; la passer en
+  application après un essai complet de l'admin.
 
 ## Organisation du code
 

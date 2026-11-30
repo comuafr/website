@@ -11,8 +11,10 @@
       Sveltia CMS : l'interface d'administration du site. Elle lit et écrit les fichiers
       de contenu du dépôt GitHub ; la configuration est dans config.yml, à côté de ce fichier.
 
-      La version est épinglée et vérifiée par son empreinte (integrity) : ce script reçoit
-      un jeton qui peut écrire dans le dépôt. Pour mettre à jour, voir README.md.
+      La version est épinglée et son fichier d'entrée vérifié par empreinte (integrity) :
+      ce script reçoit un jeton qui peut écrire dans le dépôt. Il charge ensuite, à la demande,
+      d'autres modules depuis unpkg (versions épinglées, sans empreinte).
+      Pour mettre à jour, voir README.md.
     -->
     <script
       src="https://unpkg.com/@sveltia/cms@5.0.6/dist/sveltia-cms.js"

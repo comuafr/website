@@ -25,6 +25,7 @@
 /merci                                 /contact/                              301
 
 # --- Anglais : anciennes adresses ---
+/en/merci                              /en/contact/                           301
 /en/pottery/tour-de-potier-louise      /en/pottery-wheels/louise/             301
 /en/pottery/tour-de-potier-rosa        /en/pottery-wheels/rosa/               301
 /en/pottery/:slug                      /en/spare-parts/:slug/                 301

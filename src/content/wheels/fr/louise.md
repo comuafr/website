@@ -1,8 +1,9 @@
 ---
 model: Louise
 name: Tour de potier Louise
+seoTitle: Tour de potier électrique Louise, fabriqué en France
 tagline: Le tour d'atelier puissant, silencieux et entièrement réparable.
-summary: Tour de potier professionnel Louise. Puissant, silencieux, configurable, démontable et réparable. Entièrement conçu et fabriqué en France.
+summary: "Tour de potier électrique professionnel Louise : moteur 550 W, girelle Ø295 mm, rotation réversible. Silencieux, démontable, réparable. Fabriqué en France."
 price: 1449
 images:
   - /src/assets/uploads/tour-louise.png
@@ -40,7 +41,7 @@ specs:
     value: Atelier COMUA — Aucamville (82), France
 ---
 
-**Louise** est un tour de potier puissant, silencieux, configurable, démontable et réparable, entièrement conçu et fabriqué en France.
+**Louise** est un tour de potier électrique professionnel : puissant, silencieux, configurable, démontable et réparable, entièrement conçu et fabriqué en France.
 
 ### Conçu pour durer
 

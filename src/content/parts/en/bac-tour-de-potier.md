@@ -1,5 +1,6 @@
 ---
 name: Splash pan Ø398 mm
+seoTitle: Pottery wheel splash pan Ø398 mm
 summary: Replacement splash pan for pottery wheels, in injection-moulded plastic. Collects water and slip during throwing. Sold individually.
 specs:
   - label: Material

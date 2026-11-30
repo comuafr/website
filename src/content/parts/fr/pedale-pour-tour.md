@@ -1,5 +1,6 @@
 ---
 name: Pédale de commande 0–10 V
+seoTitle: Pédale pour tour de potier — commande 0–10 V
 summary: Pédale de rechange pour tour de potier. Potentiomètre 0–10 V, contrôle progressif de la vitesse. Compatible avec nos tours et la plupart des tours du marché.
 price: 79
 images:

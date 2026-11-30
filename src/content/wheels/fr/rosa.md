@@ -1,8 +1,9 @@
 ---
 model: Rosa
 name: Tour de potier Rosa
+seoTitle: Tour de potier électrique Rosa avec siège intégré
 tagline: Le tour Louise avec siège intégré, pour les longues séances de tournage.
-summary: Tour de potier Rosa — un tour Louise équipé d'un siège intégré. Confort optimal pour les longues séances de tournage professionnel. Fabriqué en France.
+summary: "Tour de potier électrique Rosa : un tour Louise avec siège intégré, pour les longues séances de tournage. Moteur 550 W, girelle Ø295 mm. Fabriqué en France."
 price: 1559
 images:
   - /src/assets/uploads/tour-rosa.png

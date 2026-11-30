@@ -45,14 +45,14 @@ const columns = [
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
       <div>
         <p class="flex items-center gap-2.5 text-lg font-bold tracking-tight">
-          <img src="/images/logo.png" alt="" width="36" height="36" class="h-9 w-9" loading="lazy" />
+          <img src="/images/logo-72.png" alt="" width="36" height="36" class="h-9 w-9" loading="lazy" />
           COMUA
         </p>
         <p class="mt-3 max-w-xs text-sm text-ink-2">{t('footer.baseline', locale)}</p>
         <address class="mt-4 space-y-1 text-sm not-italic text-ink-2">
           <p>{company.street}, {company.postalCode} {company.city}</p>
-          <p><a href="#" data-ob-tel class="hover:text-ink hover:underline"><span data-ob-tel-text>{t('footer.phone', locale)}</span></a></p>
-          <p><a href="#" data-ob-email class="hover:text-ink hover:underline"><span data-ob-email-text>{t('footer.email', locale)}</span></a></p>
+          <p><a href={`tel:${contact.phone}`} class="hover:text-ink hover:underline">{contact.phoneDisplay}</a></p>
+          <p><a href={`mailto:${contact.email}`} class="hover:text-ink hover:underline">{contact.email}</a></p>
         </address>
       </div>
 

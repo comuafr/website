@@ -1,6 +1,7 @@
 ---
 name: Aluminium wheel head Ø295 mm
-summary: Replacement wheel head in machined aluminium, with a flat and balanced surface. Direct replacement on our Louise and Rosa wheels.
+seoTitle: Pottery wheel head — aluminium Ø295 mm
+summary: Replacement wheel head for pottery wheels, in machined aluminium Ø295 mm, flat and balanced. Direct replacement on our Louise and Rosa wheels.
 specs:
   - label: Material
     value: Machined aluminium

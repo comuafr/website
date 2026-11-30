@@ -6,6 +6,7 @@ import { t, localePath, localizedPaths, type Locale } from '../../i18n';
 import { getWheels, getParts } from '../../lib/catalog';
 import { getHome, settings } from '../../lib/site';
 import { optionIds } from '../../lib/options';
+import { jsonForScript } from '../../lib/normalize';
 
 export function getStaticPaths() {
   return localizedPaths('order', 'commande');
@@ -18,7 +19,7 @@ const products = [...(await getWheels(locale)), ...(await getParts(locale))];
 // Tout ce dont le script a besoin : le catalogue du jour (noms, prix) et ses libellés.
 const orderData = {
   lang: locale === 'fr' ? 'fr-FR' : 'en-GB',
-  warrantyPath: localePath('/garantie/', locale),
+  email: settings.contact.email,
   catalogue: Object.fromEntries(
     products
       .filter(product => product.availability !== 'indisponible')
@@ -157,7 +158,7 @@ const field = (name: string) => `commande-${name}`;
             <p class="mt-1">{t('order.error_text', locale)}</p>
             <p class="mt-3 flex flex-wrap gap-3">
               <a data-order-mailto href="#" class="btn btn-secondary btn-sm">{t('order.error_mail', locale)}</a>
-              <a href="#" data-ob-tel class="btn btn-quiet btn-sm mono"><span data-ob-tel-text>{t('contact.cta_call', locale)}</span></a>
+              <a href={`tel:${settings.contact.phone}`} class="btn btn-quiet btn-sm mono">{settings.contact.phoneDisplay}</a>
             </p>
           </div>
         </form>
@@ -204,16 +205,16 @@ const field = (name: string) => `commande-${name}`;
       </div>
     </li>
   </template>
-  <script type="application/json" data-order-data set:html={JSON.stringify(orderData)} />
+  <script type="application/json" data-order-data set:html={jsonForScript(orderData)} />
 </BaseLayout>
 
 <script>
   import { readBasket, writeBasket, setQty, removeLine, clearBasket, onBasketChange, type BasketLine } from '../../scripts/basket';
-  import { postForm, workshopEmail, trackEvent } from '../../scripts/forms';
+  import { postForm, trackEvent } from '../../scripts/forms';
 
   interface OrderData {
     lang: string;
-    warrantyPath: string;
+    email: string;
     catalogue: Record<string, { name: string; price: number; path: string; wheel: boolean }>;
     options: Record<string, string>;
     strings: { subject: string; reference: string; total: string; pickup: string };
@@ -241,7 +242,7 @@ const field = (name: string) => `commande-${name}`;
   /** Lignes du panier encore au catalogue ; les produits retirés depuis sont écartés. */
   function currentLines(): BasketLine[] {
     const stored = readBasket();
-    const known = stored.filter(line => line.id in data.catalogue);
+    const known = stored.filter(line => Object.hasOwn(data.catalogue, line.id));
     if (known.length !== stored.length) writeBasket(known);
     return known;
   }
@@ -249,7 +250,7 @@ const field = (name: string) => `commande-${name}`;
   /** Options de la ligne encore proposées ; celles retirées du site depuis sont ignorées. */
   const optionTexts = (line: BasketLine) =>
     Object.entries(line.options)
-      .filter(([id]) => id in data.options)
+      .filter(([id]) => Object.hasOwn(data.options, id))
       .map(([id, value]) => (value === true ? data.options[id] : `${data.options[id]}\u00a0: ${value}`));
 
   const orderTotal = (lines: BasketLine[]) => lines.reduce((sum, line) => sum + data.catalogue[line.id].price * line.qty, 0);
@@ -340,18 +341,6 @@ const field = (name: string) => `commande-${name}`;
     payload.set('commande', summary);
     payload.set('langue', document.documentElement.lang);
 
-    // Commande d'un tour : l'atelier reçoit le lien du contrat de garantie prérempli. Les
-    // coordonnées sont dans le fragment (#…), qui n'est jamais transmis au serveur du site.
-    const wheelNames = lines.filter(line => data.catalogue[line.id].wheel).map(line => data.catalogue[line.id].name);
-    if (wheelNames.length > 0) {
-      const holder = new URLSearchParams({
-        client: String(payload.get('nom') ?? ''),
-        adresse: ['adresse', 'code_postal', 'ville', 'pays'].map(name => payload.get(name)).filter(Boolean).join(' '),
-        tour: wheelNames.join(', '),
-      });
-      payload.set('contrat_garantie', `${new URL(data.warrantyPath, location.origin)}#${holder}`);
-    }
-
     button.disabled = true;
     error.hidden = true;
     const accepted = await postForm(form.action, payload);
@@ -360,9 +349,9 @@ const field = (name: string) => `commande-${name}`;
     if (!accepted) {
       // Repli : le client envoie lui-même la commande depuis sa messagerie.
       const body = [...payload.entries()]
-        .filter(([key, value]) => !key.startsWith('_') && !['cgv', 'commande', 'contrat_garantie'].includes(key) && value)
+        .filter(([key, value]) => !key.startsWith('_') && !['cgv', 'commande'].includes(key) && value)
         .map(([key, value]) => `${key} : ${value}`);
-      const mailto = `mailto:${workshopEmail()}?subject=${encodeURIComponent(String(payload.get('_subject')))}&body=${encodeURIComponent([summary, '', ...body].join('\n'))}`;
+      const mailto = `mailto:${data.email}?subject=${encodeURIComponent(String(payload.get('_subject')))}&body=${encodeURIComponent([summary, '', ...body].join('\n'))}`;
       $<HTMLAnchorElement>('[data-order-mailto]').href = mailto;
       error.hidden = false;
       error.scrollIntoView({ block: 'center' });

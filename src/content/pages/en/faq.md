@@ -1,5 +1,5 @@
 ---
-title: Frequently asked questions
+title: Frequently asked questions about our pottery wheels
 subtitle: Answers to the questions our customers ask most often.
 description: Frequently asked questions about COMUA pottery wheels (Louise, Rosa), spare parts, ordering, delivery, French manufacturing and repairability.
 faqs:
@@ -8,7 +8,7 @@ faqs:
   - q: Are your pottery wheels really made in France?
     a: Yes. Louise and Rosa are assembled in our workshop in Aucamville (Tarn-et-Garonne). The 550 W motor is supplied by IMO Jeambrun (France), the Ø295 mm aluminium wheel head is cast by Fonderie de Roanne (France), and the metal structure is machined and welded on site. A few standard components (variable-speed controller, bearings) are off-the-shelf parts from European suppliers.
   - q: What is the lead time for a Louise or Rosa wheel?
-    a: About one month from the order. Every wheel is made to order — we hold no idle stock, which also allows customisation (colour, wheel head options).
+    a: About 4 weeks from payment, which starts manufacture. Every wheel is made to order — we hold no idle stock, which also allows customisation (colour, wheel head options).
   - q: What is the difference between Louise and Rosa?
     a: Rosa is a Louise wheel fitted with an integrated seat (welded steel frame, varnished wooden seat) for long throwing sessions. The mechanics are identical — same 550 W IMO Jeambrun motor, same Ø295 mm wheel head, same 0–290 rpm variable-speed controller, same stainless-steel spindle. The detailed comparison and the prices can be found on the Pottery wheels page.
   - q: Are the wheels repairable? Do you sell spare parts?
@@ -29,4 +29,12 @@ faqs:
     a: Louise and Rosa wheels delivered in France come with a 5-year warranty, including the geared motor and the speed controller. It applies in addition to the legal guarantee of conformity (2 years) and the warranty against hidden defects; its terms are set out in the commercial warranty contract supplied with every wheel. Spare parts remain available over the whole life of the wheel.
   - q: Can the colour or the options of the wheel be customised?
     a: Yes, at no extra cost. A custom colour, a scored wheel head and a wheel head with bat pins are offered free of charge, and wooden batts in the dimensions you want are available on request. Tick the wheel head options on the wheel's product page; the colour and any other customisation are agreed by phone when you order.
+  - q: Are your pottery wheels electric? What power supply do they need?
+    a: Yes. Louise and Rosa are electric pottery wheels — 550 W motor, 220 V single-phase supply, speed adjustable from 0 to 290 rpm with the foot pedal, reversible rotation.
+  - q: Do you deliver outside France?
+    a: We deliver in France. For a neighbouring country, contact us before ordering — delivery is considered on request. The 5-year commercial warranty applies to wheels delivered in France.
+  - q: Do you sell replacement motors, speed controllers or buttons?
+    a: Yes, on request. Geared motors, speed controllers, buttons and switches, spindles and bearings, and fasteners are not yet listed online — write to us with your wheel's details and we will get back to you.
 ---
+
+To go further: [compare Louise and Rosa](/en/pottery-wheels/#comparatif), [spare parts](/en/spare-parts/), [warranty contract](/en/warranty/), [returns and refunds](/en/return-policy/).

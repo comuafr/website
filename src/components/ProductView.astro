@@ -11,6 +11,7 @@ import AddToOrder from './AddToOrder.astro';
 import { t, localePath, formatPrice, type Locale } from '../i18n';
 import { specRows, type Product } from '../lib/catalog';
 import { getHome, settings, siteUrl } from '../lib/site';
+import { jsonForScript } from '../lib/normalize';
 
 // Vue commune aux fiches tour et aux fiches pièce. Les blocs propres à chaque
 // famille (badges de compatibilité, pièces associées…) arrivent par les slots.
@@ -28,9 +29,10 @@ const url = `${siteUrl}${product.path}`;
 const [mainImage] = product.images;
 const warrantyYears = product.kind === 'wheel' ? product.warrantyYears : undefined;
 
+// Valeurs de la liste que Google accepte : « fabriqué sur commande » y correspond à BackOrder.
 const schemaAvailability = {
   'en-stock': 'https://schema.org/InStock',
-  'sur-commande': 'https://schema.org/MadeToOrder',
+  'sur-commande': 'https://schema.org/BackOrder',
   indisponible: 'https://schema.org/OutOfStock',
 }[product.availability];
 
@@ -52,9 +54,21 @@ const structuredData = {
         '@type': 'Offer',
         price: product.price,
         priceCurrency: 'EUR',
+        itemCondition: 'https://schema.org/NewCondition',
         availability: schemaAvailability,
         url,
         seller: { '@id': `${siteUrl}/#organization` },
+        // Pièces : 14 jours, retour aux frais du client (page Retours). Les tours ne sont pas repris.
+        ...(!isWheel && {
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'FR',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays: 14,
+            returnMethod: 'https://schema.org/ReturnByMail',
+            returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+          },
+        }),
         ...(warrantyYears && {
           warranty: { '@type': 'WarrantyPromise', durationOfWarranty: { '@type': 'QuantitativeValue', value: warrantyYears, unitCode: 'ANN' } },
         }),
@@ -74,12 +88,12 @@ const structuredData = {
 
 <BaseLayout
   locale={locale}
-  title={`${product.name} — COMUA`}
+  title={`${product.seoTitle ?? product.name} — COMUA`}
   description={product.summary}
   frPath={product.frPath}
   ogImage={mainImage}
 >
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <script slot="head" type="application/ld+json" set:html={jsonForScript(structuredData)} />
 
   <Container class="pb-16 pt-6 lg:pb-24 lg:pt-8">
     <Breadcrumbs locale={locale} items={[{ label: section.label, href: localePath(section.frPath, locale) }, { label: product.name }]} />

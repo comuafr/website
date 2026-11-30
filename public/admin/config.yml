@@ -64,6 +64,13 @@ collections:
         widget: string
         i18n: true
         required: [fr]
+      - &seoTitle
+        name: seoTitle
+        label: Titre pour Google
+        hint: Titre de l'onglet et des résultats de recherche. Vide, c'est le nom qui sert. À remplir dans les deux langues.
+        widget: string
+        i18n: true
+        required: false
       - { name: tagline, label: Accroche, widget: string, i18n: true, required: [fr] }
       - &summary
         name: summary
@@ -174,6 +181,7 @@ collections:
     i18n: true
     fields:
       - *name
+      - *seoTitle
       - *summary
       - { name: reference, label: Référence, widget: string, required: false }
       - *price
@@ -372,7 +380,8 @@ singletons:
           - { name: siret, label: SIRET du siège, widget: string }
           - { name: rcs, label: RCS, widget: string }
           - { name: vat, label: TVA intracommunautaire, widget: string }
-          - { name: director, label: Directeur de la publication, widget: string }
+          - { name: director, label: Gérant et directeur de la publication, widget: string }
+          - { name: founded, label: Date de création, hint: 'Format AAAA-MM-JJ.', widget: string }
           - { name: street, label: Adresse, widget: string }
           - { name: postalCode, label: Code postal, widget: string }
           - { name: city, label: Ville, widget: string }

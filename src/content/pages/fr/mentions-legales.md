@@ -9,7 +9,7 @@ L'ensemble des contenus (textes, images, logos) présents sur le site comua.fr s
 
 ## Données personnelles
 
-Les informations recueillies via le formulaire de contact et le bon de commande sont destinées à COMUA et servent uniquement à traiter votre demande ou votre commande. Elles ne sont ni cédées ni revendues. Conformément au Règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de rectification et de suppression de vos données : écrivez-nous à l'adresse indiquée ci-dessus.
+Les informations recueillies via le formulaire de contact et le bon de commande sont destinées à COMUA et servent uniquement à traiter votre demande ou votre commande. Elles nous parviennent par e-mail par l'intermédiaire du service Formspree (États-Unis), qui en conserve une copie. Elles ne sont ni cédées ni revendues. Conformément au Règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de rectification et de suppression de vos données : écrivez-nous à l'adresse indiquée ci-dessus.
 
 ## Cookies et mesure d'audience
 

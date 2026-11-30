@@ -1,5 +1,6 @@
 ---
 name: Rondeau bois filmé
+seoTitle: Rondeau pour tour de potier — bois filmé
 summary: Rondeau en bois filmé pour tour de potier. Support de pièce amovible et réutilisable, vendu à l'unité.
 price: 12
 images:

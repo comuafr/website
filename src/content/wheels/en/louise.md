@@ -1,7 +1,8 @@
 ---
 name: Louise pottery wheel
+seoTitle: Louise electric pottery wheel, made in France
 tagline: The powerful, quiet and fully repairable workshop wheel.
-summary: Louise professional pottery wheel. Powerful, quiet, configurable, dismountable and repairable. Entirely designed and manufactured in France.
+summary: "Louise professional electric pottery wheel: 550 W motor, Ø295 mm wheel head, reversible rotation. Quiet, dismountable, repairable. Made in France."
 specs:
   - label: Motor
     value: 550 W at 1450 rpm (IMO Jeambrun, France)
@@ -27,7 +28,7 @@ specs:
     value: COMUA workshop — Aucamville (82), France
 ---
 
-**Louise** is a powerful, quiet, configurable, dismountable and repairable pottery wheel, entirely designed and manufactured in France.
+**Louise** is a professional electric pottery wheel: powerful, quiet, configurable, dismountable and repairable, entirely designed and manufactured in France.
 
 ### Built to last
 

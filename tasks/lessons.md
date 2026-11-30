@@ -15,11 +15,9 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   robots ; l'API officielle `recherche-entreprises.api.gouv.fr/search?q=…` donne les mêmes données
   (SIREN, SIRET, forme juridique, dirigeant) — mais ni le capital ni le greffe.
 - Ne jamais pousser sans accord explicite (CLAUDE.md).
-- **Présenter une décision par sa conséquence concrète, en euros.** Le 29/11/2026 j'avais posé
-  « exception de rétractation pour les tours personnalisés ? » en termes juridiques ; le propriétaire
-  a répondu « 14 jours sur tout », puis a changé d'avis le lendemain en comprenant qu'il rembourserait
-  150 € d'expédition par tour repris. Formuler d'emblée : « si un client renvoie un tour, vous
-  remboursez le tour et le port ».
+- **Présenter une décision par sa conséquence concrète, chiffrée.** Une question posée en termes
+  juridiques (« exception de rétractation ? ») a reçu une réponse que le propriétaire a revue dès
+  qu'il en a vu le coût réel. Formuler d'emblée ce que la décision change pour lui.
 - **Une mention légale s'écrit sobrement, loin du bouton d'achat.** Correction du 30/11/2026 :
   l'encadré « pas de rétractation » placé au-dessus de « Commander ce tour » « fait peur ». La preuve
   de l'information est la case du bon de commande ; sur la fiche, une ligne discrète en bas suffit.
@@ -29,9 +27,8 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
 - **Dimensionner l'interface au contenu réel.** Correction du 30/11/2026 : filtres par tour, par type
   et recherche pour quatre pièces, c'était trop. Ranger par catégorie d'abord ; garder les filtres
   derrière un réglage pour le jour où le catalogue les justifie.
-- **Ne pas faire la publicité d'un concurrent.** Correction du 30/11/2026 : Shimpo, en quasi-monopole,
-  était cité partout (accueil, fiches tour, filtres). Ne nommer une autre marque que là où c'est une
-  information de compatibilité pour une pièce précise.
+- **Ne pas mettre en avant une marque concurrente.** Ne la nommer que là où c'est une information
+  de compatibilité pour une pièce précise.
 - **La personnalisation se règle de vive voix.** Correction du 30/11/2026 : pas de champ libre
   « couleur » sur la fiche tour ; le propriétaire convient de la couleur par téléphone. Avant
   d'ajouter un champ de saisie, se demander comment il traite vraiment ce point avec ses clients.
@@ -60,6 +57,16 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   `&&`, et relire `git status` avant de committer.
 - **Un texte légal obligatoire se copie depuis la source officielle** (Journal officiel), jamais de
   mémoire : l'encadré des CGV sur les garanties légales vient du décret n° 2022-946.
+- **Ce dépôt est public : `tasks/` aussi.** Ne rien y écrire qu'on ne publierait pas (motifs d'une
+  décision, points de droit fragiles, détails d'une faille). Les notes restent factuelles et neutres.
+- **Un audit délégué se revérifie.** Les constats des agents ont été recoupés (script d'audience lu,
+  site en ligne interrogé, données de l'annuaire) avant correction ; un contrôle de non-régression a
+  été écrit pour chacun.
+- **Ne pas faire transiter de donnée de client par un lien envoyé par e-mail.** Le lien prérempli du
+  contrat de garantie cumulait trois défauts (lien forgeable, historique du navigateur, mesure
+  d'audience) pour un gain de trois champs à saisir.
+- **Tester en textContent ce qui peut être replié** (`<details>`), et normaliser les espaces
+  insécables avant de comparer un texte.
 - **Le dossier temporaire de la session peut être vidé** (redémarrage) : scripts de test et
   navigateur piloté sont à réinstaller ; ne rien y laisser d'indispensable.
 - **Un test qui échoue n'est pas forcément un défaut du site** : distinguer l'artefact du test

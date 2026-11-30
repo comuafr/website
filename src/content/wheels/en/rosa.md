@@ -1,7 +1,8 @@
 ---
 name: Rosa pottery wheel
+seoTitle: Rosa electric pottery wheel with integrated seat
 tagline: The Louise wheel with an integrated seat, for long throwing sessions.
-summary: Rosa pottery wheel — a Louise wheel fitted with an integrated seat. Optimal comfort for long professional throwing sessions. Made in France.
+summary: "Rosa electric pottery wheel: a Louise wheel with an integrated seat, for long throwing sessions. 550 W motor, Ø295 mm wheel head. Made in France."
 specs:
   - label: Motor
     value: 550 W at 1450 rpm (IMO Jeambrun, France)
