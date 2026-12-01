@@ -198,6 +198,10 @@ Lot 2 — guides
       local avec un réseau simulé (11 cas) ; empreintes stables entre deux constructions identiques ;
       la même extension inscrit dans le plan du site la vraie date de modification de chaque page
       (pour Google, qui n'a pas d'équivalent à IndexNow)
+- [x] IndexNow et dates du plan du site en production le 01/12/2026, après un premier push dont la
+      construction a échoué chez Netlify (exports du fichier principal, corrigé) : clé publiée,
+      relevé de 54 pages, 54 adresses datées dans le plan du site. L'acceptation de l'envoi par
+      Bing se lit dans Bing Webmaster Tools → IndexNow (à constater par le propriétaire)
 - [ ] Guides suivants : pannes, prix, moteur et variateur
 - [ ] À confirmer par le propriétaire : dimensions du tour Rosa ; chaîne YouTube à ajouter ou non
       aux profils en ligne
