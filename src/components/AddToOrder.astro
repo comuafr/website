@@ -23,6 +23,12 @@ const choices = product.options.flatMap(option => {
 });
 const checkboxes = product.options.filter(option => orderOptions[option].type === 'checkbox');
 const textOptions = product.options.filter(option => orderOptions[option].type === 'text');
+// Précision facultative affichée sous une option (clé `options.<id>.help` des traductions).
+const help = (option: string) => {
+  const key = `options.${option}.help`;
+  const text = t(key, locale);
+  return text === key ? undefined : text;
+};
 ---
 
 {unavailable ? (
@@ -54,7 +60,10 @@ const textOptions = product.options.filter(option => orderOptions[option].type =
           {checkboxes.map(option => (
             <label class="flex items-start gap-2.5 text-[0.9375rem]">
               <input type="checkbox" name={`opt:${option}`} class="check" />
-              <span>{t(`options.${option}.label`, locale)}</span>
+              <span>
+                {t(`options.${option}.label`, locale)}
+                {help(option) && <span class="mt-0.5 block text-sm text-ink-2" data-option-help>{help(option)}</span>}
+              </span>
             </label>
           ))}
         </div>

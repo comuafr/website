@@ -36,4 +36,4 @@ La **girelle** COMUA est usinée en aluminium dans notre atelier pour garantir u
 ### Options gratuites
 
 - **Striage** — stries au centimètre pour une meilleure adhérence de la terre et un centrage plus facile.
-- **Perçage** — perçage pour ergots amovibles.
+- **Perçage** — perçage pour ergots amovibles. Par défaut : entraxe 250 mm, pour têtes de vis de 10 mm. Autres configurations possibles sur demande, à préciser à la commande.

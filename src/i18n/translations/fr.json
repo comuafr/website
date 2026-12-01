@@ -92,6 +92,7 @@
     },
     "percage": {
       "label": "Perçage pour ergots amovibles",
+      "help": "Par défaut : entraxe 250 mm, pour têtes de vis de 10 mm. Autre configuration possible sur demande : précisez-la dans le champ « Précisions » du bon de commande.",
       "short": "Perçage pour ergots amovibles"
     },
     "dimensions": {

@@ -124,8 +124,13 @@ Mise en ligne :
       rubrique « Avis clients » dans l'admin ; trois phrases reprises sur l'accueil ; avis repris
       sur les fiches girelle et pédale ; lien dans le menu et le pied de page
 - [x] Parcours de test rangé dans le dépôt (`npm run parcours`, 55 contrôles)
+- [x] Aucune contrepartie offerte en échange d'un avis (confirmé par le propriétaire)
+- [x] Girelle, option perçage : entraxe 250 mm et têtes de vis de 10 mm par défaut, autre
+      configuration sur demande (précision sous la case à cocher et dans la description)
+- [x] Pédale : Vevor ajouté aux marques compatibles, avec un lien vers l'avis du client
+- [ ] Mois de l'achat de chaque auteur (le propriétaire les recherche)
 - [ ] Avant mise en ligne, à confirmer par le propriétaire : accord de publication et nom affiché
-      de chaque auteur, mois de l'achat de chacun, absence de contrepartie
+      de chaque auteur ; modèle du tour du premier avis
 - [ ] Pousser sur `main` (accord du propriétaire attendu)
 
 ## Bilan (29/11/2026)

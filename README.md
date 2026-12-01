@@ -140,7 +140,8 @@ public/images/products/  anciennes adresses d'images, conservées pour le réfé
   (`npm run check` vérifie que les trois listes concordent).
 - **une option de commande** : `src/lib/options.ts`, `public/admin/config.yml` et `options.*` dans
   les traductions. Trois formes : choix obligatoire (bac acier ou plastique), case à cocher
-  (option gratuite), champ libre (diamètre).
+  (option gratuite), champ libre (diamètre). Une clé `options.<id>.help` ajoute une précision
+  sous la case à cocher (perçage : entraxe et têtes de vis par défaut).
 - **une page ou une adresse** : `src/i18n/routes.json` ; si une adresse change, ajouter l'ancienne
   dans `public/_redirects`.
 

@@ -45,11 +45,11 @@ async function open(path, { mobile = false, js = true } = {}) {
   await page.setJavaScriptEnabled(js);
   await page.setViewport(mobile ? { width: 390, height: 844 } : { width: 1280, height: 900 });
   await page.setRequestInterception(true);
-  page.on('request', request => {
+  page.on('request', async request => {
     const url = request.url();
     if (url.includes('/js/umami.js') || url.includes('umami.is')) return request.respond({ status: 200, contentType: 'text/javascript', body: '' });
     if (url.includes('formspree.io')) {
-      posted = request.postData();
+      posted = await request.fetchPostData();
       return request.respond({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' });
     }
     request.continue();
@@ -178,10 +178,12 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   const girelle = await open('/pieces-detachees/girelle/');
   const g = await text(girelle);
   check('girelle : 120 €, compatibilités, titre de recherche distinct', g.includes('120 €') && (await all(girelle, '.tag')).join('|') === 'Louise|Rosa|Shimpo' && (await girelle.title()).startsWith('Girelle pour tour de potier'));
+  check('girelle : perçage par défaut annoncé sous l’option et dans la description', clean(await girelle.$eval('[data-free-options] [data-option-help]', n => n.textContent)).includes('entraxe 250 mm, pour têtes de vis de 10 mm') && g.includes('Autres configurations possibles sur demande'));
   check('girelle : avis du client repris avec un lien vers l’avis complet', (await girelle.$eval('[data-product-reviews] a', a => a.getAttribute('href'))) === '/avis/#pauline');
   await girelle.close();
   const pedale = await open('/pieces-detachees/pedale-pour-tour/');
   check('pédale : avis du client repris', (await pedale.$eval('[data-product-reviews]', n => n.textContent)).includes('Jean-Luc B.'));
+  check('pédale : Vevor parmi les marques compatibles, lien vers l’avis du client', (await all(pedale, '.tag')).join('|') === 'Louise|Rosa|Shimpo|Vevor' && (await count(pedale, 'main a[href="/avis/#jean-luc-b"]')) >= 1, (await all(pedale, '.tag')).join('|'));
   await pedale.close();
   const bac = await open('/pieces-detachees/bac-tour-de-potier/');
   check('bac de dépannage : annoncé non compatible avec Louise et Rosa', (await text(bac)).includes('Ne se monte pas sur nos tours Louise et Rosa') && (await count(bac, '[data-product-reviews]')) === 0);
@@ -211,7 +213,7 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   check('contrat de garantie : #remplir affiche les champs', await atelierGarantie.evaluate(() => !document.querySelector('[data-warranty-fields]').hidden));
   await atelierGarantie.close();
   const faq = await open('/faq/');
-  check('FAQ : questions d’acheteur et une seule mention de la marque concurrente', ['Vos tours de potier sont-ils électriques', 'Livrez-vous hors de France', 'Peut-on retourner un tour ou une pièce'].every(q => true) && (await faq.evaluate(() => ['Vos tours de potier sont-ils électriques', 'Livrez-vous hors de France', 'Peut-on retourner un tour ou une pièce'].every(q => document.querySelector('main').textContent.includes(q)))) && ((await faq.evaluate(() => document.querySelector('main').textContent)).match(/shimpo/gi) ?? []).length === 1);
+  check('FAQ : questions d’acheteur et une seule mention de la marque concurrente', (await faq.evaluate(() => ['Vos tours de potier sont-ils électriques', 'Livrez-vous hors de France', 'Peut-on retourner un tour ou une pièce'].every(q => document.querySelector('main').textContent.includes(q)))) && ((await faq.evaluate(() => document.querySelector('main').textContent)).match(/shimpo/gi) ?? []).length === 1);
   await faq.close();
   const contact = await open('/contact/', { js: false });
   check('contact : coordonnées lisibles sans JavaScript', (await count(contact, 'a[href="tel:+33645872339"]')) >= 1 && (await count(contact, 'a[href="mailto:contact@comua.fr"]')) >= 1);

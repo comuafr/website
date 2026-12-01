@@ -52,7 +52,9 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
 - **Vérifier sur le serveur d'aperçu, pas seulement sur `dist/`.** Le 30/11/2026, un champ ajouté au
   schéma (`warrantyYears`) apparaissait dans le build mais pas sur `localhost:4321` : le cache de
   contenu du serveur de dev avait gardé les fiches lues avec l'ancien schéma. Après un changement
-  de `src/content.config.ts`, relancer avec `npx astro dev --force`.
+  de `src/content.config.ts`, relancer avec `npx astro dev --force`. Constaté aussi le 01/12/2026
+  après la modification de deux fiches suivie d'un `npm run check` pendant que l'aperçu tournait :
+  l'aperçu servait encore l'ancien texte. Contrôler l'aperçu après chaque changement de contenu.
 - **Une restriction décidée par le propriétaire doit suivre la promesse partout.** Garantie limitée
   à la France (30/11/2026) : la mention « Garantie 5 ans » a dû être précisée sur l'accueil, la FAQ et
   les pages anglaises, car une publicité plus large que le contrat engage le garant (art. L. 217-21).
