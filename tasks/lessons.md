@@ -55,6 +55,9 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   de `src/content.config.ts`, relancer avec `npx astro dev --force`. Constaté aussi le 01/12/2026
   après la modification de deux fiches suivie d'un `npm run check` pendant que l'aperçu tournait :
   l'aperçu servait encore l'ancien texte. Contrôler l'aperçu après chaque changement de contenu.
+- **Un test qui lit le texte d'une page doit ignorer les données destinées aux moteurs.** Le
+  01/12/2026, déplacer un bloc de données de l'en-tête vers le corps de la page a fait compter deux
+  fois un mot : le parcours lit maintenant le texte visible (`mainText`).
 - **Mesurer avant d'affirmer où le site se classe.** Le 01/12/2026, un moteur généraliste plaçait le
   site en tête sur « fabriqué en France » ; l'export Search Console a montré qu'il en est absent
   sur Google. Les positions se lisent dans la Search Console, pas dans un autre index.

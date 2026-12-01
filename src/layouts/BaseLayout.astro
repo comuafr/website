@@ -20,9 +20,13 @@ interface Props {
   noindex?: boolean;
   /** Photo de partage ; à défaut, le visuel générique du site. */
   ogImage?: ImageMetadata;
+  /** Page qui n'existe qu'en français (guides) : pas d'alternative de langue annoncée. */
+  frenchOnly?: boolean;
+  /** Article daté (guide) : dates annoncées aux moteurs et aux réseaux. */
+  article?: { published: Date; modified: Date };
 }
 
-const { locale, title, description, frPath, noindex = false, ogImage } = Astro.props;
+const { locale, title, description, frPath, noindex = false, ogImage, frenchOnly = false, article } = Astro.props;
 const { company, contact } = settings;
 
 const canonicalUrl = `${siteUrl}${localePath(frPath, locale)}`;
@@ -124,14 +128,16 @@ const csp = [
     ) : (
       <Fragment>
         <link rel="canonical" href={canonicalUrl} />
-        {alternates.map(alt => <link rel="alternate" hreflang={alt.locale} href={alt.url} />)}
-        <link rel="alternate" hreflang="x-default" href={alternates[0].url} />
+        {!frenchOnly && alternates.map(alt => <link rel="alternate" hreflang={alt.locale} href={alt.url} />)}
+        {!frenchOnly && <link rel="alternate" hreflang="x-default" href={alternates[0].url} />}
       </Fragment>
     )}
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article && <meta property="article:modified_time" content={article.modified.toISOString()} />}
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={ogLocales[locale]} />
     <meta property="og:site_name" content={company.name} />
@@ -162,7 +168,7 @@ const csp = [
     >
       {t('a11y.skip_to_content', locale)}
     </a>
-    <Header locale={locale} frPath={frPath} />
+    <Header locale={locale} frPath={frPath} frenchOnly={frenchOnly} />
     <main id="contenu" class="flex-1">
       <slot />
     </main>

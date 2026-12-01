@@ -9,11 +9,14 @@ import Availability from './ui/Availability.astro';
 import SpecTable from './SpecTable.astro';
 import AddToOrder from './AddToOrder.astro';
 import ReviewCard from './ReviewCard.astro';
+import GuideList from './GuideList.astro';
+import ShippingRates from './ShippingRates.astro';
 import { t, localePath, formatPrice, type Locale } from '../i18n';
 import { specRows, type Product } from '../lib/catalog';
 import { getHome, settings, siteUrl } from '../lib/site';
 import { jsonForScript } from '../lib/normalize';
 import { reviewsFor } from '../lib/reviews';
+import { guidesFor } from '../lib/guides';
 import { shareImageSrc } from '../lib/images';
 
 // Vue commune aux fiches tour et aux fiches pièce. Les blocs propres à chaque
@@ -34,6 +37,8 @@ const warrantyYears = product.kind === 'wheel' ? product.warrantyYears : undefin
 // Une petite pièce peut n'avoir aucune caractéristique : pas de fiche technique vide.
 const rows = specRows(product, locale);
 const reviews = await reviewsFor(locale, product.id);
+// Les guides n'existent qu'en français.
+const guides = locale === 'fr' ? await guidesFor(product.id) : [];
 
 // Valeurs de la liste que Google accepte : « fabriqué sur commande » y correspond à BackOrder.
 const schemaAvailability = {
@@ -131,6 +136,7 @@ const structuredData = {
           <AddToOrder locale={locale} product={product} />
         </div>
         <p class="help mt-4" data-shipping>{isWheel ? getHome(locale).shipping_wheels : getHome(locale).shipping_parts}</p>
+        {!isWheel && <ShippingRates locale={locale} />}
         <p class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
           {product.manual && (
             <a
@@ -173,6 +179,13 @@ const structuredData = {
         <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {reviews.map(review => <ReviewCard locale={locale} review={review} compact />)}
         </div>
+      </section>
+    )}
+
+    {guides.length > 0 && (
+      <section class="mt-14 border-t border-rule pt-12" aria-labelledby="guides-produit" data-product-guides>
+        <h2 id="guides-produit" class="eyebrow mb-6">{t('guides.for_product', locale)}</h2>
+        <GuideList locale={locale} guides={guides} />
       </section>
     )}
 

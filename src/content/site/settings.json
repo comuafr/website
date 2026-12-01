@@ -42,5 +42,66 @@
   "hosting": {
     "name": "Netlify, Inc.",
     "address": "44 Montgomery Street, Suite 300, San Francisco, California 94104, États-Unis"
+  },
+  "shipping": {
+    "carrier": "Mondial Relay",
+    "updated": "2026-12-01",
+    "rates": [
+      {
+        "maxKg": 0.25,
+        "relay": 4.15,
+        "home": 4.99
+      },
+      {
+        "maxKg": 0.5,
+        "relay": 4.15,
+        "home": 7.49
+      },
+      {
+        "maxKg": 1,
+        "relay": 5.99,
+        "home": 9.49
+      },
+      {
+        "maxKg": 2,
+        "relay": 7.99,
+        "home": 10.99
+      },
+      {
+        "maxKg": 3,
+        "relay": 7.99,
+        "home": 16.39
+      },
+      {
+        "maxKg": 4,
+        "relay": 9.99,
+        "home": 16.39
+      },
+      {
+        "maxKg": 5,
+        "relay": 15.99,
+        "home": 16.39
+      },
+      {
+        "maxKg": 7,
+        "relay": 15.99,
+        "home": 24.99
+      },
+      {
+        "maxKg": 10,
+        "relay": 15.99,
+        "home": 24.99
+      },
+      {
+        "maxKg": 15,
+        "relay": 25.99,
+        "home": 31.49
+      },
+      {
+        "maxKg": 25,
+        "relay": 25.99,
+        "home": 42.99
+      }
+    ]
   }
 }

@@ -292,6 +292,44 @@ collections:
         i18n: true
         required: [fr]
 
+  - name: guides
+    label: Guides
+    label_singular: Guide
+    description: Articles de la rubrique Guides, en français. Ne pas y recopier un prix du site (les produits liés l'affichent d'eux-mêmes) et ne citer aucune autre marque dans le titre ni le résumé.
+    folder: src/content/guides
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{fields.title}}'
+    identifier_field: title
+    summary: '{{title}}'
+    sortable_fields: [published, title]
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - { name: seoTitle, label: Titre pour Google, hint: Facultatif. 55 caractères au plus., widget: string, required: false }
+      - name: description
+        label: Résumé
+        hint: Une ou deux phrases, 160 caractères au plus. Affiché sous le titre et dans les résultats de recherche.
+        widget: text
+      - { name: published, label: Date de publication, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false }
+      - { name: updated, label: Date de mise à jour, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false, default: '', required: false }
+      - { name: cover, label: Photo d'en-tête, widget: image, required: false }
+      - { name: wheels, label: Tours dont parle le guide, widget: relation, collection: wheels, value_field: '{{slug}}', display_fields: [model], search_fields: [model, name], multiple: true, required: false }
+      - { name: parts, label: Pièces dont parle le guide, widget: relation, collection: parts, value_field: '{{slug}}', display_fields: [name], search_fields: [name], multiple: true, required: false }
+      - name: faqs
+        label: Questions et réponses en fin de guide
+        widget: list
+        required: false
+        summary: '{{q}}'
+        fields:
+          - { name: q, label: Question, widget: string }
+          - { name: a, label: Réponse, widget: text }
+      - name: body
+        label: Texte du guide
+        hint: Les tableaux se saisissent en mode texte (Markdown).
+        widget: richtext
+        modes: [raw, rich_text]
+
   - name: pages
     label: Pages
     label_singular: Page
@@ -481,6 +519,23 @@ singletons:
             fields:
               - { name: name, label: Nom affiché, widget: string }
               - { name: url, label: Adresse, widget: string }
+      - name: shipping
+        label: Frais d'envoi des pièces
+        hint: Grille affichée sur chaque fiche pièce.
+        widget: object
+        fields:
+          - { name: carrier, label: Transporteur, widget: string }
+          - { name: updated, label: Tarifs relevés le, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false }
+          - name: rates
+            label: Grille par poids
+            label_singular: Tranche de poids
+            hint: Une ligne par tranche, de la plus légère à la plus lourde.
+            widget: list
+            summary: "jusqu'à {{maxKg}} kg"
+            fields:
+              - { name: maxKg, label: Poids maximal (kg), widget: number, value_type: float }
+              - { name: relay, label: Prix en point relais (€), widget: number, value_type: float }
+              - { name: home, label: Prix à domicile (€), widget: number, value_type: float }
       - name: orders
         label: Commandes
         widget: object

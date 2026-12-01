@@ -6,8 +6,10 @@ interface Props {
   locale: Locale;
   /** Adresse française de la page courante. */
   frPath: string;
+  /** Page sans version anglaise : le lien de langue mène à l'accueil anglais. */
+  frenchOnly?: boolean;
 }
-const { locale, frPath } = Astro.props;
+const { locale, frPath, frenchOnly = false } = Astro.props;
 
 const nav = [
   { key: 'wheels', path: '/tours-de-potier/' },
@@ -55,7 +57,7 @@ const nav = [
           <li class="flex items-center">
             {index > 0 && <span aria-hidden="true" class="text-rule-strong">/</span>}
             <a
-              href={localePath(frPath, code)}
+              href={localePath(frenchOnly && code !== locale ? '/' : frPath, code)}
               hreflang={code}
               lang={code}
               aria-current={code === locale ? 'true' : undefined}

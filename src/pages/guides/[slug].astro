@@ -1,0 +1,99 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Photo from '../../components/ui/Photo.astro';
+import FaqList from '../../components/FaqList.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { t, formatDate, formatPrice } from '../../i18n';
+import { getGuides, type Guide } from '../../lib/guides';
+import { shareImageSrc } from '../../lib/images';
+import { siteUrl } from '../../lib/site';
+import { jsonForScript } from '../../lib/normalize';
+
+export async function getStaticPaths() {
+  return (await getGuides()).map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+// Les guides n'existent qu'en français : pas de page anglaise équivalente.
+const locale = 'fr';
+const { guide } = Astro.props as { guide: Guide };
+const { Content } = await render(guide.entry);
+const modified = guide.updated ?? guide.published;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.description,
+  inLanguage: locale,
+  datePublished: guide.published.toISOString(),
+  dateModified: modified.toISOString(),
+  ...(guide.cover && { image: [`${siteUrl}${await shareImageSrc(guide.cover)}`] }),
+  mainEntityOfPage: `${siteUrl}${guide.path}`,
+  author: { '@id': `${siteUrl}/#organization` },
+  publisher: { '@id': `${siteUrl}/#organization` },
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${guide.seoTitle ?? guide.title} — COMUA`}
+  description={guide.description}
+  frPath={guide.path}
+  ogImage={guide.cover}
+  article={{ published: guide.published, modified }}
+  frenchOnly
+>
+  <script slot="head" type="application/ld+json" set:html={jsonForScript(structuredData)} />
+
+  <Container width="text" class="pb-16 pt-6 lg:pb-24 lg:pt-8">
+    <Breadcrumbs locale={locale} items={[{ label: t('nav.guides', locale), href: '/guides/' }, { label: guide.title }]} />
+
+    <article data-guide>
+      <h1 class="mt-8 text-3xl sm:text-4xl">{guide.title}</h1>
+      <p class="mt-4 text-lg text-ink-2">{guide.description}</p>
+      <p class="mono mt-4 text-xs text-ink-2" data-guide-dates>
+        {t('guides.author', locale)} · {t('guides.published', locale, { date: formatDate(guide.published, locale) })}
+        {guide.updated && <Fragment> · {t('guides.updated', locale, { date: formatDate(guide.updated, locale) })}</Fragment>}
+      </p>
+
+      {guide.cover && (
+        <Photo image={guide.cover} alt={guide.title} ratio="3/2" width={720} sizes="(min-width: 768px) 720px, 100vw" class="mt-8" />
+      )}
+
+      <div class="prose mt-8">
+        <Content />
+      </div>
+
+      {guide.faqs && (
+        <section class="mt-12" aria-labelledby="questions">
+          <h2 id="questions" class="text-2xl">{t('guides.faq', locale)}</h2>
+          <FaqList locale={locale} faqs={guide.faqs} level={3} class="mt-5" />
+        </section>
+      )}
+    </article>
+
+    {guide.products.length > 0 && (
+      <section class="mt-12 border-t border-rule pt-10" aria-labelledby="produits" data-guide-products>
+        <h2 id="produits" class="eyebrow mb-5">{t('guides.products', locale)}</h2>
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {guide.products.map(product => (
+            <li class="relative rounded-sm border border-rule bg-white p-5 transition-colors hover:border-ink">
+              <a href={product.path} class="font-semibold tracking-tight after:absolute after:inset-0">{product.name}</a>
+              <p class="mt-1.5 text-sm text-ink-2">{product.summary}</p>
+              <p class="mt-3 text-lg font-semibold tracking-tight">
+                {formatPrice(product.price, locale)} <span class="mono text-xs font-normal text-ink-2">{t('product.incl_tax', locale)}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p class="mt-10"><a href="/guides/" class="link">{t('guides.all', locale)}</a></p>
+  </Container>
+
+  <ContactBand locale={locale} />
+</BaseLayout>

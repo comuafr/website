@@ -9,7 +9,8 @@
     "order": "Ma commande",
     "order_short": "Commande",
     "menu": "Menu",
-    "reviews": "Avis"
+    "reviews": "Avis",
+    "guides": "Guides"
   },
   "a11y": {
     "skip_to_content": "Aller au contenu principal",
@@ -311,5 +312,27 @@
     "note_title": "Comment ces avis sont publiés",
     "note": "Ces avis nous ont été envoyés par des clients de COMUA et sont publiés avec leur accord. Nous les reproduisons tels qu'ils ont été écrits, remarques comprises : seules les formules de politesse sont retirées. Ils ne sont pas vérifiés par un organisme tiers, aucune contrepartie n'est offerte en échange, et ils sont classés du plus récemment publié au plus ancien. Un avis reste en ligne jusqu'à ce que son auteur demande son retrait.",
     "cta": "Vous êtes client ? Écrivez-nous votre avis"
+  },
+  "guides": {
+    "meta_title": "Guides du tour de potier : choisir, entretenir, réparer — COMUA",
+    "meta_description": "Les guides de l'atelier COMUA : choisir un tour de potier, diagnostiquer une panne, remplacer une pédale, une girelle ou un moteur. Écrits par le fabricant.",
+    "eyebrow": "Guides de l'atelier",
+    "title": "Guides du tour de potier",
+    "lead": "Choisir, entretenir et réparer un tour de potier : ce que nous apprenons en les fabriquant et en les dépannant.",
+    "published": "Publié le {date}",
+    "updated": "mis à jour le {date}",
+    "author": "Par l'atelier COMUA",
+    "products": "Produits dont parle ce guide",
+    "faq": "Questions fréquentes",
+    "for_product": "Guides",
+    "all": "Tous les guides",
+    "read": "Lire le guide"
+  },
+  "shipping": {
+    "title": "Voir les frais d'envoi {carrier}",
+    "weight": "Colis jusqu'à",
+    "relay": "Point relais",
+    "home": "À domicile",
+    "note": "Tarifs {carrier} au {date}, selon le poids du colis emballé. Le montant vous est confirmé par e-mail avant tout paiement."
   }
 }

@@ -69,16 +69,3 @@ export async function getReviews(locale: Locale): Promise<Review[]> {
 export async function reviewsFor(locale: Locale, productId: string): Promise<Review[]> {
   return (await getReviews(locale)).filter(review => review.product?.id === productId);
 }
-
-const intl: Record<Locale, string> = { fr: 'fr-FR', en: 'en-GB' };
-
-export function formatReviewDate(date: Date, locale: Locale, precision: 'day' | 'month'): string {
-  const text = new Intl.DateTimeFormat(intl[locale], {
-    ...(precision === 'day' && { day: 'numeric' }),
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
-  // En français, le premier du mois s'écrit « 1er ».
-  return locale === 'fr' ? text.replace(/^1 /, '1er ') : text;
-}

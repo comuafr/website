@@ -9,7 +9,8 @@
     "order": "My order",
     "order_short": "Order",
     "menu": "Menu",
-    "reviews": "Reviews"
+    "reviews": "Reviews",
+    "guides": "Guides"
   },
   "a11y": {
     "skip_to_content": "Skip to main content",
@@ -311,5 +312,27 @@
     "note_title": "How these reviews are published",
     "note": "These reviews were sent to us by COMUA customers and are published with their agreement. We reproduce them as they were written, remarks included: only greetings and sign-offs are removed. They are not verified by a third party, nothing is offered in exchange, and they are listed from the most recently published to the oldest. A review stays online until its author asks for it to be removed.",
     "cta": "Are you a customer? Write us your review"
+  },
+  "guides": {
+    "meta_title": "Pottery wheel guides: choosing, maintaining, repairing — COMUA",
+    "meta_description": "Guides from the COMUA workshop: choosing a pottery wheel, diagnosing a fault, replacing a pedal, a wheel head or a motor. Written by the manufacturer.",
+    "eyebrow": "Workshop guides",
+    "title": "Pottery wheel guides",
+    "lead": "Choosing, maintaining and repairing a pottery wheel: what we learn by building and servicing them.",
+    "published": "Published on {date}",
+    "updated": "updated on {date}",
+    "author": "By the COMUA workshop",
+    "products": "Products covered in this guide",
+    "faq": "Frequently asked questions",
+    "for_product": "Guides",
+    "all": "All guides",
+    "read": "Read the guide"
+  },
+  "shipping": {
+    "title": "See {carrier} shipping costs",
+    "weight": "Parcel up to",
+    "relay": "Pick-up point",
+    "home": "Home delivery",
+    "note": "{carrier} rates as of {date}, according to the weight of the packed parcel. The amount is confirmed to you by email before any payment."
   }
 }

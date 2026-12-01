@@ -68,6 +68,9 @@ const reviewShared = {
   order: z.number().default(0),
 };
 
+// Questions et réponses d'une page ou d'un guide (liste facultative).
+const faqs = z.array(z.object({ q: display, a: display })).nullish().transform(value => (value?.length ? value : undefined));
+
 // Fichier anglais : uniquement des textes, tous facultatifs (repli sur le français).
 const translation = (fields: z.ZodRawShape) => z.object(fields).partial();
 
@@ -96,13 +99,28 @@ export const collections = {
     loader: glob({ pattern: 'en/*.md', base: './src/content/reviews', generateId: slugFromPath }),
     schema: translation(reviewText),
   }),
+  // Guides : articles en français. `wheels` et `parts` désignent les produits dont parle le guide.
+  guides: defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/guides' }),
+    schema: z.object({
+      title: display,
+      seoTitle: optionalDisplay,
+      description: display,
+      published: z.coerce.date(),
+      updated: optionalDate,
+      cover: optionalText,
+      wheels: list(z.string()),
+      parts: list(z.string()),
+      faqs,
+    }),
+  }),
   pages: defineCollection({
     loader: glob({ pattern: '{fr,en}/*.md', base: './src/content/pages' }),
     schema: z.object({
       title: display,
       subtitle: optionalDisplay,
       description: display,
-      faqs: z.array(z.object({ q: display, a: display })).nullish().transform(value => (value?.length ? value : undefined)),
+      faqs,
     }),
   }),
 };

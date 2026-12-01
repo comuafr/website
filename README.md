@@ -37,6 +37,7 @@ Ouvrir `https://comua.fr/admin/` (en local : `http://localhost:4321/admin/index.
 | Tours | `src/content/wheels/` | prix, photos, délai, garantie, notice, options, fiche technique, description |
 | Pièces détachées | `src/content/parts/` | idem + catégorie, compatibilité, référence, plan coté |
 | Avis clients | `src/content/reviews/` | avis reçus, nom affiché, produit concerné, dates, photo du client |
+| Guides | `src/content/guides/` | articles en français : titre, résumé, dates, produits liés, questions en fin d'article |
 | Pages | `src/content/pages/` | L'atelier, FAQ, CGV, mentions légales, retours |
 | Accueil et textes communs | `src/content/site/home.json` | textes et photos d'accueil, notes de livraison et de personnalisation |
 | L'atelier en images | `src/content/site/atelier.json` | rubriques illustrées de la page L'atelier (titre, texte, photos) |
@@ -52,6 +53,15 @@ concerné. Ne publier un avis, et le nom affiché, qu'avec l'accord de son auteu
 d'indiquer la date de publication et celle de l'achat à côté de chaque avis, et la note en bas de
 page (`reviews.note` dans les traductions) doit rester vraie : pas de vérification par un tiers,
 pas de contrepartie, classement du plus récent au plus ancien.
+
+**Guides** (`/guides/`) : articles en français seulement, sans page anglaise (la mise en page ne leur
+annonce donc aucune autre langue). Un guide ne recopie pas de prix : les produits liés affichent le
+leur. Aucune autre marque dans le titre ni le résumé (ils sont repris sur les fiches produit) ; le
+texte peut en citer, factuellement. Les tableaux se saisissent en Markdown.
+
+**Frais d'envoi des pièces** : grille par poids dans Réglages → Frais d'envoi des pièces ; elle est
+affichée sur chaque fiche pièce et dans `llms.txt`. Les notes de livraison des tours et des pièces
+sont dans « Accueil et textes communs ».
 
 **Une seule saisie pour les deux langues** : prix, photos, disponibilité, poids, compatibilité ne
 sont que dans le fichier français (`fr/`). Le fichier anglais (`en/`) ne contient que des textes ;

@@ -164,9 +164,16 @@ Lot 1 — corrections
 Lot 5 — mesure
 - [x] Événement `visite-assistant` : nom de l'assistant seulement ; phrase dans les mentions légales
 
+Lot 2 — guides
+- [x] Rubrique Guides (français) : page `/guides/`, articles datés, produits liés avec le prix du
+      catalogue, guides repris sur les fiches produit, rubrique dans l'admin, plan du site, `llms.txt`
+- [x] Premier guide rédigé : pédale (pannes, contrôle au multimètre, compatibilité) — à relire par
+      le propriétaire avant mise en ligne
+- [x] Grille des frais d'envoi Mondial Relay sur chaque fiche pièce (Réglages de l'admin)
+- [ ] Guides suivants, un toutes les deux semaines : girelle et ergots, choix d'un tour
+      professionnel, pannes, prix, moteur et variateur
+
 À suivre
-- [ ] Lot 2 : rubrique Guides, puis un guide toutes les deux semaines (pédale, girelle et ergots,
-      choix d'un tour, pannes, prix, moteur et variateur)
 - [ ] Lot 4 : bloc « Ils en parlent » ; lot 3 : page ateliers, écoles et associations
 - [ ] Chantier A (propriétaire) : Search Console, Bing, fiche Google — liste dans `tasks/visibilite.md`
 - [ ] Chantier C (propriétaire, textes préparés) : avis Google, comparatifs, annuaires, presse, vidéos

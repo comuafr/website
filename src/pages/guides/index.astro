@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import GuideList from '../../components/GuideList.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { t } from '../../i18n';
+import { getGuides } from '../../lib/guides';
+
+// Les guides n'existent qu'en français : pas de page anglaise équivalente.
+const locale = 'fr';
+const guides = await getGuides();
+---
+
+<BaseLayout locale={locale} title={t('guides.meta_title', locale)} description={t('guides.meta_description', locale)} frPath="/guides/" frenchOnly>
+  <Container class="pb-16 pt-6 lg:pb-24 lg:pt-8">
+    <Breadcrumbs locale={locale} items={[{ label: t('nav.guides', locale) }]} />
+
+    <div class="mt-8 max-w-3xl">
+      <p class="eyebrow">{t('guides.eyebrow', locale)}</p>
+      <h1 class="mt-4 text-4xl sm:text-5xl">{t('guides.title', locale)}</h1>
+      <p class="mt-4 text-lg text-ink-2">{t('guides.lead', locale)}</p>
+    </div>
+
+    <div class="mt-10">
+      <GuideList locale={locale} guides={guides} level={2} />
+    </div>
+  </Container>
+
+  <ContactBand locale={locale} />
+</BaseLayout>

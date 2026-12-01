@@ -7,7 +7,8 @@
 //  6. les catégories de pièces sont les mêmes dans le schéma, les traductions et l'admin ;
 //  7. chaque adresse de l'ancien site (scripts/anciennes-adresses.txt) est servie ou redirigée ;
 //  8. données structurées lisibles ; titre (65 caractères au plus) et description (160 au plus)
-//     des pages indexables (avertissement au-delà : les moteurs les tronquent).
+//     des pages indexables (avertissement au-delà : les moteurs les tronquent) ;
+//  9. chaque adresse annoncée aux moteurs (canonique, autre langue, plan du site) est servie.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -179,6 +180,16 @@ for (const page of pages) {
   if (title.length > 65) warnings.push(`Titre de ${title.length} caractères (65 au plus) : ${path}`);
   if (description.length > 160) warnings.push(`Description de ${description.length} caractères (160 au plus) : ${path}`);
 }
+
+// 9. Adresses annoncées aux moteurs
+const announced = new Set();
+for (const page of pages) {
+  for (const [, path] of readFileSync(page, 'utf8').matchAll(/<link rel="(?:canonical|alternate)"[^>]*href="https:\/\/comua\.fr([^"]*)"/g)) announced.add(path || '/');
+}
+for (const file of walk(dist, path => /sitemap-\d+\.xml$/.test(path))) {
+  for (const [, path] of readFileSync(file, 'utf8').matchAll(/https:\/\/comua\.fr(\/[^<"]*)/g)) announced.add(path);
+}
+for (const path of announced) if (!served(path)) errors.push(`Adresse annoncée aux moteurs mais absente du site : ${path}`);
 
 console.log(`${legacy.length} anciennes adresses, ${pages.length} pages, ${linkCount} liens internes, ${redirects.length} redirections, ${usedKeys.size} clés de traduction contrôlés.`);
 for (const warning of warnings) console.warn(`⚠ ${warning}`);

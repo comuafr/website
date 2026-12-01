@@ -1,8 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Photo from './ui/Photo.astro';
-import { t, type Locale } from '../i18n';
-import { formatReviewDate, type Review } from '../lib/reviews';
+import { t, formatDate, type Locale } from '../i18n';
+import type { Review } from '../lib/reviews';
 import { frenchSpacing } from '../lib/typography.js';
 
 // Un avis de client. Version complète sur la page des avis ; version courte (une phrase
@@ -44,8 +44,8 @@ const { Content } = await render(review.entry);
           <Content />
         </div>
         <p class="mono mt-5 text-xs text-ink-2">
-          {review.purchased && <span>{t('reviews.purchased', locale, { date: formatReviewDate(review.purchased, locale, 'month') })} · </span>}
-          {review.published && <span>{t('reviews.published', locale, { date: formatReviewDate(review.published, locale, 'day') })}</span>}
+          {review.purchased && <span>{t('reviews.purchased', locale, { date: formatDate(review.purchased, locale, 'month') })} · </span>}
+          {review.published && <span>{t('reviews.published', locale, { date: formatDate(review.published, locale, 'day') })}</span>}
           {locale !== 'fr' && <span> · {t(review.translated ? 'reviews.translated' : 'reviews.original', locale)}</span>}
         </p>
       </div>

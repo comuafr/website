@@ -1,0 +1,29 @@
+---
+import { t, formatDate, type Locale } from '../i18n';
+import type { Guide } from '../lib/guides';
+
+// Liste de guides : page Guides et bloc « Guides » des fiches produit.
+interface Props {
+  locale: Locale;
+  guides: Guide[];
+  /** Niveau du titre de chaque guide : 2 sur la page Guides, 3 sous un titre de section. */
+  level?: 2 | 3;
+}
+const { locale, guides, level = 3 } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<ul class="grid gap-5 md:grid-cols-2" data-guides>
+  {guides.map(guide => (
+    <li class="relative flex flex-col rounded-sm border border-rule bg-white p-5 transition-colors hover:border-ink sm:p-6">
+      <Heading class="text-lg sm:text-xl">
+        <a href={guide.path} hreflang="fr" class="after:absolute after:inset-0">{guide.title}</a>
+      </Heading>
+      <p class="mt-2 flex-1 text-[0.9375rem] text-ink-2">{guide.description}</p>
+      <p class="mono mt-4 text-xs text-ink-2">
+        <time datetime={(guide.updated ?? guide.published).toISOString().slice(0, 10)}>{formatDate(guide.updated ?? guide.published, locale)}</time>
+        <span class="text-action"> · {t('guides.read', locale)}</span>
+      </p>
+    </li>
+  ))}
+</ul>

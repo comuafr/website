@@ -4,6 +4,7 @@ import { getWheels, getParts, specRows, isUniversal, type Product } from '../lib
 import { settings, siteUrl, getHome, getMotto } from '../lib/site';
 import { formatPrice, localePath, t } from '../i18n';
 import { partTypes } from '../lib/options';
+import { getGuides } from '../lib/guides';
 
 // Index du site pour les assistants IA (llmstxt.org). Généré depuis le catalogue et la FAQ :
 // les prix, caractéristiques et réponses suivent automatiquement les modifications de l'admin.
@@ -15,6 +16,9 @@ export const GET: APIRoute = async () => {
   const { company, contact } = settings;
   const link = (path: string) => `${siteUrl}${path}`;
   const today = new Date().toISOString().slice(0, 10);
+  const guides = await getGuides();
+  const { shipping } = settings;
+  const rates = shipping.rates.map(rate => `jusqu'à ${rate.maxKg.toLocaleString('fr-FR')} kg : ${formatPrice(rate.relay, 'fr')} / ${formatPrice(rate.home, 'fr')}`).join(' ; ');
 
   const product = (item: Product) => {
     const specs = specRows(item, 'fr').map(row => `${row.label} : ${row.value}`).join(' ; ');
@@ -73,6 +77,7 @@ ${home.steps.lead} ${home.shipping_note}
 
 ${home.steps.items.map((step, index) => `${index + 1}. ${step.title} — ${step.text}`).join('\n')}
 
+- Frais d'envoi des pièces par ${shipping.carrier} (point relais / domicile, au ${shipping.updated}) : ${rates}.
 - Retours : pièces détachées, 14 jours après réception (frais de retour à la charge du client) ; tours fabriqués sur commande, sans droit de rétractation.
 - [Bon de commande](${link(localePath('/commande/', 'fr'))})
 - [Conditions générales de vente](${link(localePath('/cgv/', 'fr'))})
@@ -80,7 +85,7 @@ ${home.steps.items.map((step, index) => `${index + 1}. ${step.title} — ${step.
 - [Retours et remboursements](${link(localePath('/politique-retours/', 'fr'))})
 - [Contact](${link(localePath('/contact/', 'fr'))})
 
-## Questions fréquentes
+${guides.length ? `## Guides\n\n${guides.map(guide => `- [${guide.title}](${link(guide.path)}) — ${guide.description}`).join('\n')}\n\n` : ''}## Questions fréquentes
 
 ${(faq?.data.faqs ?? []).map(entry => `### ${entry.q}\n${entry.a}`).join('\n\n')}
 

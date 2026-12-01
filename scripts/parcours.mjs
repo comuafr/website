@@ -71,6 +71,15 @@ const imagesLoad = page =>
     await Promise.all([...document.images].map(image => (image.complete ? null : new Promise(done => { image.onload = image.onerror = done; }))));
     return [...document.images].every(image => image.naturalWidth > 0);
   });
+/** Texte de la zone principale, y compris les blocs repliés, sans les données destinées aux moteurs. */
+const mainText = async page =>
+  clean(
+    await page.$eval('main', node => {
+      const copy = node.cloneNode(true);
+      copy.querySelectorAll('script, style').forEach(element => element.remove());
+      return copy.textContent.replace(/\s+/g, ' ');
+    }),
+  );
 const MOTTO = '« Les deux sources d’où jaillit toute richesse sont la terre et le travailleur »';
 const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim();
 
@@ -214,7 +223,7 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   check('contrat de garantie : #remplir affiche les champs', await atelierGarantie.evaluate(() => !document.querySelector('[data-warranty-fields]').hidden));
   await atelierGarantie.close();
   const faq = await open('/faq/');
-  check('FAQ : questions d’acheteur et une seule mention de la marque concurrente', (await faq.evaluate(() => ['Vos tours de potier sont-ils électriques', 'Livrez-vous hors de France', 'Peut-on retourner un tour ou une pièce'].every(q => document.querySelector('main').textContent.includes(q)))) && ((await faq.evaluate(() => document.querySelector('main').textContent)).match(/shimpo/gi) ?? []).length === 1);
+  check('FAQ : questions d’acheteur et une seule mention de la marque concurrente', (await faq.evaluate(() => ['Vos tours de potier sont-ils électriques', 'Livrez-vous hors de France', 'Peut-on retourner un tour ou une pièce'].every(q => document.querySelector('main').textContent.includes(q)))) && ((await mainText(faq)).match(/shimpo/gi) ?? []).length === 1);
   await faq.close();
   const contact = await open('/contact/', { js: false });
   check('contact : coordonnées lisibles sans JavaScript', (await count(contact, 'a[href="tel:+33645872339"]')) >= 1 && (await count(contact, 'a[href="mailto:contact@comua.fr"]')) >= 1);
@@ -240,10 +249,43 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   await home.close();
 }
 
+// ---------- Guides
+{
+  const index = await open('/guides/');
+  const links = await index.$$eval('[data-guides] a', nodes => nodes.map(node => node.getAttribute('href')));
+  const pedalGuide = links.find(href => href.includes('pedale'));
+  check('guides : page d’index, sans nom d’autre marque ni autre langue annoncée', links.length >= 1 && Boolean(pedalGuide) && !/shimpo|vevor|rohde|brent/i.test(await text(index)) && (await count(index, 'link[hreflang]')) === 0, links.join('|'));
+  check('guides : le lien de langue mène à l’accueil anglais', (await index.$eval('header a[hreflang="en"]', link => link.getAttribute('href'))) === '/en/');
+  await index.close();
+
+  const guide = await open(pedalGuide);
+  const data = await guide.$$eval('script[type="application/ld+json"]', nodes => nodes.map(node => JSON.parse(node.textContent)));
+  const article = data.find(item => item['@type'] === 'Article');
+  check('guide : titre, dates, article daté dans les données', (await count(guide, 'article h1')) === 1 && clean(await guide.$eval('[data-guide-dates]', node => node.textContent)).includes('Publié le') && Boolean(article?.datePublished && article?.dateModified) && article.author['@id'] === 'https://comua.fr/#organization', JSON.stringify(article));
+  check('guide : fil d’Ariane à trois niveaux, adresse canonique seule', data.find(item => item['@type'] === 'BreadcrumbList').itemListElement.length === 3 && (await count(guide, 'link[hreflang]')) === 0 && (await guide.$eval('link[rel="canonical"]', link => link.getAttribute('href'))) === `https://comua.fr${pedalGuide}`);
+  check('guide : produits liés avec le prix du catalogue, questions en fin d’article', clean(await guide.$eval('[data-guide-products]', node => node.textContent)).includes('79 €') && (await count(guide, '[data-faq] details')) >= 2 && data.some(item => item['@type'] === 'FAQPage'));
+  check('guide : tableaux et photo d’en-tête', (await count(guide, 'article .prose table')) >= 1 && (await imagesLoad(guide)));
+  if (shotsDir) await guide.screenshot({ path: join(shotsDir, 'guide.png'), fullPage: true });
+  await guide.close();
+  const mobile = await open(pedalGuide, { mobile: true });
+  check('guide mobile : pas de débordement horizontal', await fits(mobile));
+  await mobile.close();
+
+  const pedale = await open('/pieces-detachees/pedale-pour-tour/');
+  check('fiche pédale : guide lié et grille des frais d’envoi', (await pedale.$eval('[data-product-guides] a', link => link.getAttribute('href'))) === pedalGuide && (await count(pedale, '[data-shipping-rates] tbody tr')) === 11 && clean(await pedale.$eval('[data-shipping-rates]', node => node.textContent)).includes('4,15 €'));
+  if (shotsDir) { await pedale.$eval('[data-shipping-rates]', node => { node.open = true; }); await pedale.screenshot({ path: join(shotsDir, 'pedale.png'), fullPage: true }); }
+  await pedale.close();
+  const louise = await open('/tours-de-potier/louise/');
+  check('fiche tour : pas de grille d’envoi de colis', (await count(louise, '[data-shipping-rates]')) === 0);
+  await louise.close();
+  const enPedal = await open('/en/spare-parts/pedale-pour-tour/');
+  check('fiche pédale en anglais : grille d’envoi, pas de guide en français', (await count(enPedal, '[data-product-guides]')) === 0 && (await count(enPedal, '[data-shipping-rates] tbody tr')) === 11);
+  await enPedal.close();
+}
+
 // ---------- Données lues par les moteurs de recherche et les assistants
 {
   const jsonLd = page => page.$$eval('script[type="application/ld+json"]', nodes => nodes.map(node => JSON.parse(node.textContent)));
-  const mainText = async page => clean(await page.$eval('main', node => node.textContent.replace(/\s+/g, ' ')));
   const product = async path => {
     const page = await open(path);
     const result = { data: (await jsonLd(page)).find(item => item['@type'] === 'Product'), text: await mainText(page), shipping: await page.$eval('[data-shipping]', node => node.textContent) };

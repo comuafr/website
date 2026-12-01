@@ -253,6 +253,8 @@
 .prose :where(h2, h3) { letter-spacing: -0.02em; font-weight: 680; }
 .prose :where(a) { text-decoration-thickness: 1px; text-underline-offset: 0.2em; font-weight: 500; }
 .prose :where(ul > li)::marker { color: var(--color-brand); }
+/* Tableaux : défilement horizontal sur petit écran, plutôt qu'une page qui déborde. */
+.prose :where(table) { display: block; max-width: 100%; overflow-x: auto; }
 
 @media print {
   header, footer, nav, .no-print { display: none !important; }

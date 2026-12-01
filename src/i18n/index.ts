@@ -92,6 +92,18 @@ export function formatPrice(amount: number, locale: Locale): string {
   }).format(amount);
 }
 
+/** Date en toutes lettres (« 1er décembre 2026 ») ou mois seul (« mars 2024 »). */
+export function formatDate(date: Date, locale: Locale, precision: 'day' | 'month' = 'day'): string {
+  const text = new Intl.DateTimeFormat(intlLocales[locale], {
+    ...(precision === 'day' && { day: 'numeric' }),
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+  // En français, le premier du mois s'écrit « 1er ».
+  return locale === 'fr' ? text.replace(/^1 /, '1er ') : text;
+}
+
 export function formatNumber(value: number, locale: Locale): string {
   return new Intl.NumberFormat(intlLocales[locale]).format(value);
 }
