@@ -94,7 +94,8 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   propriétaire plutôt que publier l'une ou corriger l'autre de son propre chef.
 - **Une capture prise avant le décodage des images montre des cadres vides** : attendre
   `img.decode()` avant de conclure à un défaut.
-- **Le dossier temporaire de la session peut être vidé** (redémarrage) : scripts de test et
-  navigateur piloté sont à réinstaller ; ne rien y laisser d'indispensable.
+- **Le dossier temporaire de la session peut être vidé** (redémarrage). Je l'avais noté, et j'y ai
+  quand même laissé le parcours de test complet : il a été perdu le 01/12/2026. Ce qui doit
+  resservir va dans le dépôt (`scripts/parcours.mjs`, `npm run parcours`), pas dans un dossier jetable.
 - **Un test qui échoue n'est pas forcément un défaut du site** : distinguer l'artefact du test
   (requêtes bloquées, fins de ligne CRLF) du vrai problème avant de corriger.

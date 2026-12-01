@@ -8,10 +8,12 @@ import Gallery from './Gallery.astro';
 import Availability from './ui/Availability.astro';
 import SpecTable from './SpecTable.astro';
 import AddToOrder from './AddToOrder.astro';
+import ReviewCard from './ReviewCard.astro';
 import { t, localePath, formatPrice, type Locale } from '../i18n';
 import { specRows, type Product } from '../lib/catalog';
 import { getHome, settings, siteUrl } from '../lib/site';
 import { jsonForScript } from '../lib/normalize';
+import { reviewsFor } from '../lib/reviews';
 
 // Vue commune aux fiches tour et aux fiches pièce. Les blocs propres à chaque
 // famille (badges de compatibilité, pièces associées…) arrivent par les slots.
@@ -30,6 +32,7 @@ const [mainImage] = product.images;
 const warrantyYears = product.kind === 'wheel' ? product.warrantyYears : undefined;
 // Une petite pièce peut n'avoir aucune caractéristique : pas de fiche technique vide.
 const rows = specRows(product, locale);
+const reviews = await reviewsFor(locale, product.id);
 
 // Valeurs de la liste que Google accepte : « fabriqué sur commande » y correspond à BackOrder.
 const schemaAvailability = {
@@ -162,6 +165,15 @@ const structuredData = {
         <Content />
       </section>
     </div>
+
+    {reviews.length > 0 && (
+      <section class="mt-14 border-t border-rule pt-12" aria-labelledby="avis-produit" data-product-reviews>
+        <h2 id="avis-produit" class="eyebrow mb-6">{t('product.reviews_title', locale)}</h2>
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {reviews.map(review => <ReviewCard locale={locale} review={review} compact />)}
+        </div>
+      </section>
+    )}
 
     {isWheel && (
       <p class="mt-12 text-sm text-ink-2" data-no-withdrawal>

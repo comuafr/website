@@ -36,6 +36,7 @@ Ouvrir `https://comua.fr/admin/` (en local : `http://localhost:4321/admin/index.
 |---|---|---|
 | Tours | `src/content/wheels/` | prix, photos, délai, garantie, notice, options, fiche technique, description |
 | Pièces détachées | `src/content/parts/` | idem + catégorie, compatibilité, référence, plan coté |
+| Avis clients | `src/content/reviews/` | avis reçus, nom affiché, produit concerné, dates, photo du client |
 | Pages | `src/content/pages/` | L'atelier, FAQ, CGV, mentions légales, retours |
 | Accueil et textes communs | `src/content/site/home.json` | textes et photos d'accueil, notes de livraison et de personnalisation |
 | L'atelier en images | `src/content/site/atelier.json` | rubriques illustrées de la page L'atelier (titre, texte, photos) |
@@ -44,6 +45,13 @@ Ouvrir `https://comua.fr/admin/` (en local : `http://localhost:4321/admin/index.
 Le champ « Notice à télécharger » d'un tour ou d'une pièce accepte un PDF (rangé dans
 `public/notices/`) ou l'adresse d'une notice en ligne ; la notice des tours pointe vers le PDF du
 dépôt `comuafr/Louise`, pour suivre ses mises à jour.
+
+**Avis clients** (`/avis/`) : chaque avis est recopié tel qu'il a été écrit, sans les formules de
+politesse ; la « phrase mise en avant » est reprise sur l'accueil et sur la fiche du produit
+concerné. Ne publier un avis, et le nom affiché, qu'avec l'accord de son auteur. La loi demande
+d'indiquer la date de publication et celle de l'achat à côté de chaque avis, et la note en bas de
+page (`reviews.note` dans les traductions) doit rester vraie : pas de vérification par un tiers,
+pas de contrepartie, classement du plus récent au plus ancien.
 
 **Une seule saisie pour les deux langues** : prix, photos, disponibilité, poids, compatibilité ne
 sont que dans le fichier français (`fr/`). Le fichier anglais (`en/`) ne contient que des textes ;
@@ -119,6 +127,7 @@ src/pages/[...locale]/   un gabarit par page, pour le français (sans préfixe) 
 src/scripts/basket.ts    panier du bon de commande (localStorage)
 src/layouts/BaseLayout.astro   en-tête HTML, SEO, politique de sécurité (CSP)
 scripts/check-site.mjs   contrôles après build
+scripts/parcours.mjs     parcours du site construit dans Chrome (`npm run parcours`) : commande, pièces, avis…
 scripts/anciennes-adresses.txt   adresses de l'ancien site : chacune doit rester servie ou redirigée
 public/images/products/  anciennes adresses d'images, conservées pour le référencement (ne rien y ajouter)
 ```

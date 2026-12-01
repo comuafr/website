@@ -240,6 +240,47 @@ collections:
       - *specs
       - *body
 
+  - name: reviews
+    label: Avis clients
+    label_singular: Avis
+    description: Avis envoyés par des clients. Ne publier un avis, et le nom sous lequel il paraît, qu'avec l'accord de son auteur.
+    folder: src/content/reviews
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{fields.author}}'
+    identifier_field: author
+    summary: '{{author}} — {{context}}'
+    sortable_fields: [published, order, author]
+    i18n: true
+    fields:
+      - name: author
+        label: Nom affiché
+        hint: Tel que le client accepte de le voir publié (prénom et initiale par défaut).
+        widget: string
+      - { name: context, label: Ce qu'il a acheté, hint: 'Ex. « Tour de potier, pour ses loisirs ».', widget: string, i18n: true, required: [fr] }
+      - name: highlight
+        label: Phrase mise en avant
+        hint: Une phrase de l'avis, recopiée telle quelle. Reprise sur l'accueil et sur la fiche du produit.
+        widget: text
+        i18n: true
+        required: [fr]
+      - { name: wheel, label: Tour concerné, widget: relation, collection: wheels, value_field: '{{slug}}', display_fields: [model], search_fields: [model, name], required: false }
+      - { name: part, label: Pièce concernée, widget: relation, collection: parts, value_field: '{{slug}}', display_fields: [name], search_fields: [name], required: false }
+      - { name: published, label: Date de mise en ligne, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false, required: false }
+      - { name: purchased, label: Mois de l'achat ou de la livraison, hint: La loi demande de l'indiquer à côté de l'avis., widget: datetime, format: YYYY-MM, date_format: MM/YYYY, time_format: false, required: false }
+      - { name: photo, label: Photo envoyée par le client, widget: image, required: false }
+      - { name: photoCaption, label: Légende de la photo, widget: string, i18n: true, required: false }
+      - *order
+      - name: body
+        label: Texte de l'avis
+        hint: L'avis tel qu'il a été écrit, sans les formules de politesse. En anglais, sa traduction (facultative).
+        widget: richtext
+        buttons: [bold, italic]
+        editor_components: []
+        i18n: true
+        required: [fr]
+
   - name: pages
     label: Pages
     label_singular: Page

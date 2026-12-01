@@ -50,6 +50,20 @@ const partShared = {
   otherBrands: list(z.string()),
 };
 
+// Avis de clients. `published` : date de mise en ligne ; `purchased` : mois de l'achat ou de la
+// livraison (les deux dates doivent accompagner un avis publié, art. D. 111-17 du Code de la consommation).
+const optionalDate = z.coerce.date().nullish().transform(value => value ?? undefined);
+const reviewText = { context: display, highlight: display, photoCaption: optionalDisplay };
+const reviewShared = {
+  author: z.string(),
+  wheel: optionalText,
+  part: optionalText,
+  published: optionalDate,
+  purchased: optionalDate,
+  photo: optionalText,
+  order: z.number().default(0),
+};
+
 // Fichier anglais : uniquement des textes, tous facultatifs (repli sur le français).
 const translation = (fields: z.ZodRawShape) => z.object(fields).partial();
 
@@ -69,6 +83,14 @@ export const collections = {
   partsEn: defineCollection({
     loader: glob({ pattern: 'en/*.md', base: './src/content/parts', generateId: slugFromPath }),
     schema: translation(text),
+  }),
+  reviews: defineCollection({
+    loader: glob({ pattern: 'fr/*.md', base: './src/content/reviews', generateId: slugFromPath }),
+    schema: z.object({ ...reviewText, ...reviewShared }),
+  }),
+  reviewsEn: defineCollection({
+    loader: glob({ pattern: 'en/*.md', base: './src/content/reviews', generateId: slugFromPath }),
+    schema: translation(reviewText),
   }),
   pages: defineCollection({
     loader: glob({ pattern: '{fr,en}/*.md', base: './src/content/pages' }),

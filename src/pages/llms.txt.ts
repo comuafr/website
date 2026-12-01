@@ -53,6 +53,7 @@ Dernière mise à jour : ${today}. Prix TTC, hors livraison.
 - Devise : ${getMotto('fr')}
 - [L'atelier](${link(localePath('/a-propos/', 'fr'))}) — comment les tours sont conçus, usinés, soudés et assemblés
 - [Questions fréquentes](${link(localePath('/faq/', 'fr'))})
+- [Avis de clients](${link(localePath('/avis/', 'fr'))})
 
 ## Tours de potier
 

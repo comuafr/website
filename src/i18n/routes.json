@@ -9,7 +9,8 @@
     "cgv": "cgv",
     "mentions-legales": "mentions-legales",
     "politique-retours": "politique-retours",
-    "garantie": "garantie"
+    "garantie": "garantie",
+    "avis": "avis"
   },
   "en": {
     "tours-de-potier": "pottery-wheels",
@@ -21,6 +22,7 @@
     "cgv": "terms-of-sale",
     "mentions-legales": "legal-notice",
     "politique-retours": "return-policy",
-    "garantie": "warranty"
+    "garantie": "warranty",
+    "avis": "reviews"
   }
 }

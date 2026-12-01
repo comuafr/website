@@ -1,0 +1,65 @@
+---
+import { render } from 'astro:content';
+import Photo from './ui/Photo.astro';
+import { t, type Locale } from '../i18n';
+import { formatReviewDate, type Review } from '../lib/reviews';
+import { frenchSpacing } from '../lib/typography.js';
+
+// Un avis de client. Version complète sur la page des avis ; version courte (une phrase
+// et un lien vers l'avis entier) sur l'accueil et les fiches produit.
+interface Props {
+  locale: Locale;
+  review: Review;
+  compact?: boolean;
+}
+const { locale, review, compact = false } = Astro.props;
+const { Content } = await render(review.entry);
+---
+
+{compact ? (
+  <figure class="flex h-full flex-col rounded-sm border border-rule bg-white p-5 sm:p-6" data-review-highlight>
+    <blockquote class="flex-1 text-[1.0625rem] font-medium leading-snug tracking-tight">
+      {locale === 'fr' ? frenchSpacing(`« ${review.highlight} »`) : `“${review.highlight}”`}
+    </blockquote>
+    <figcaption class="mt-5 border-t border-rule pt-4 text-sm">
+      <span class="font-semibold">{review.author}</span>
+      <span class="block text-ink-2">{review.context}</span>
+      <a href={review.path} class="link mt-2 inline-block">{t('reviews.read_full', locale)}</a>
+    </figcaption>
+  </figure>
+) : (
+  <article id={review.slug} class="scroll-mt-24 border-b border-rule py-10 lg:py-12" data-review>
+    <div class:list={['grid gap-8', review.photo && 'lg:grid-cols-[1.6fr_1fr] lg:gap-12']}>
+      <div>
+        <header>
+          <h2 class="text-xl sm:text-2xl">{review.author}</h2>
+          <p class="mt-1 text-ink-2">
+            {review.context}
+            {review.product && (
+              <Fragment> · <a href={review.product.path} class="link">{review.product.name}</a></Fragment>
+            )}
+          </p>
+        </header>
+        <div class="prose mt-5" data-review-text>
+          <Content />
+        </div>
+        <p class="mono mt-5 text-xs text-ink-2">
+          {review.purchased && <span>{t('reviews.purchased', locale, { date: formatReviewDate(review.purchased, locale, 'month') })} · </span>}
+          {review.published && <span>{t('reviews.published', locale, { date: formatReviewDate(review.published, locale, 'day') })}</span>}
+          {locale !== 'fr' && <span> · {t(review.translated ? 'reviews.translated' : 'reviews.original', locale)}</span>}
+        </p>
+      </div>
+      {review.photo && (
+        <Photo
+          image={review.photo}
+          alt={review.photoCaption ?? `${review.author} — ${review.context}`}
+          caption={review.photoCaption}
+          ratio={review.photo.height > review.photo.width ? '3/4' : '4/3'}
+          width={380}
+          sizes="(min-width: 1024px) 380px, 100vw"
+          class="mx-auto w-full max-w-sm lg:mx-0"
+        />
+      )}
+    </div>
+  </article>
+)}

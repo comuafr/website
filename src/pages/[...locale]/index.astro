@@ -8,11 +8,13 @@ import Reassurance from '../../components/Reassurance.astro';
 import Steps from '../../components/Steps.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import Motto from '../../components/Motto.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
 import PhotoSlot from '../../components/ui/PhotoSlot.astro';
 import { t, localePath, localizedPaths, formatPrice, type Locale } from '../../i18n';
 import { getWheels, getParts } from '../../lib/catalog';
 import { getHome, settings, workshopHighlights } from '../../lib/site';
 import { resolveImage } from '../../lib/images';
+import { getReviews } from '../../lib/reviews';
 
 export function getStaticPaths() {
   return localizedPaths();
@@ -24,6 +26,7 @@ const wheels = await getWheels(locale);
 const parts = await getParts(locale);
 const fromPrice = Math.min(...wheels.map(wheel => wheel.price));
 const workshopPhotos = workshopHighlights(locale, 4);
+const reviews = (await getReviews(locale)).slice(0, 3);
 const wheelsPath = localePath('/tours-de-potier/', locale);
 const partsPath = localePath('/pieces-detachees/', locale);
 const workshopPath = localePath('/a-propos/', locale);
@@ -83,6 +86,20 @@ const workshopPath = localePath('/a-propos/', locale);
       </div>
     </Container>
   </section>
+
+  {reviews.length > 0 && (
+    <section class="pb-16 lg:pb-24" data-home-reviews>
+      <Container>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading eyebrow={t('home.reviews_eyebrow', locale)} title={t('home.reviews_title', locale)} />
+          <a href={localePath('/avis/', locale)} class="link text-[0.9375rem] font-medium">{t('home.reviews_link', locale)}</a>
+        </div>
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          {reviews.map(review => <ReviewCard locale={locale} review={review} compact />)}
+        </div>
+      </Container>
+    </section>
+  )}
 
   <section class="border-y border-rule bg-surface py-16 lg:py-24">
     <Container>

@@ -8,7 +8,8 @@
     "contact": "Contact",
     "order": "My order",
     "order_short": "Order",
-    "menu": "Menu"
+    "menu": "Menu",
+    "reviews": "Reviews"
   },
   "a11y": {
     "skip_to_content": "Skip to main content",
@@ -29,7 +30,8 @@
     "returns": "Returns and refunds",
     "legal": "Legal notice",
     "baseline": "Pottery wheels designed, machined and assembled in France. Spare parts sold individually.",
-    "warranty": "Wheel warranty"
+    "warranty": "Wheel warranty",
+    "reviews": "Customer reviews"
   },
   "availability": {
     "sur-commande": "Made to order",
@@ -68,7 +70,8 @@
     "warranty_badge": "{years}-year warranty (France)",
     "warranty_terms": "View the warranty terms",
     "free_options": "Free options",
-    "manual": "Download the manual (PDF, in French)"
+    "manual": "Download the manual (PDF, in French)",
+    "reviews_title": "Reviews of this product"
   },
   "options": {
     "bac": {
@@ -173,7 +176,10 @@
     "all_parts": "View all {count} spare parts",
     "fabrication_eyebrow": "Manufacturing",
     "workshop_link": "Discover the workshop",
-    "motto_eyebrow": "Our motto"
+    "motto_eyebrow": "Our motto",
+    "reviews_eyebrow": "Reviews",
+    "reviews_title": "What our customers say",
+    "reviews_link": "Read all reviews"
   },
   "wheels": {
     "meta_title": "Professional electric pottery wheels: Louise and Rosa — COMUA",
@@ -286,5 +292,20 @@
     "print": "Print or save as PDF",
     "fill_help": "Fill in the fields, then print: the contract is supplied with the wheel.",
     "date_format": "dd/mm/yyyy"
+  },
+  "reviews": {
+    "meta_title": "Customer reviews of COMUA pottery wheels and parts",
+    "meta_description": "Reviews from customers who bought a COMUA pottery wheel or spare part, reproduced as they were written to us, remarks included.",
+    "eyebrow": "They bought from us",
+    "title": "Customer reviews",
+    "lead": "The reviews our customers write to us after their purchase, published as they are, including what they suggest we improve.",
+    "read_full": "Read the full review",
+    "published": "Published on {date}",
+    "purchased": "Purchase: {date}",
+    "translated": "translated from French",
+    "original": "review in French",
+    "note_title": "How these reviews are published",
+    "note": "These reviews were sent to us by COMUA customers and are published with their agreement. We reproduce them as they were written, remarks included: only greetings and sign-offs are removed. They are not verified by a third party, nothing is offered in exchange, and they are listed from the most recently published to the oldest. A review stays online until its author asks for it to be removed.",
+    "cta": "Are you a customer? Write us your review"
   }
 }

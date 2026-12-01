@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { t, localePath, localizedPaths, type Locale } from '../../i18n';
+import { getReviews } from '../../lib/reviews';
+
+export function getStaticPaths() {
+  return localizedPaths('reviews', 'avis');
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const reviews = await getReviews(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t('reviews.meta_title', locale)}
+  description={t('reviews.meta_description', locale)}
+  frPath="/avis/"
+  ogImage={reviews.find(review => review.photo)?.photo}
+>
+  <Container class="pb-16 pt-6 lg:pb-24 lg:pt-8">
+    <Breadcrumbs locale={locale} items={[{ label: t('nav.reviews', locale) }]} />
+
+    <div class="mt-8 max-w-3xl">
+      <p class="eyebrow">{t('reviews.eyebrow', locale)}</p>
+      <h1 class="mt-4 text-4xl sm:text-5xl">{t('reviews.title', locale)}</h1>
+      <p class="mt-4 text-lg text-ink-2">{t('reviews.lead', locale)}</p>
+    </div>
+
+    <div class="mt-10 border-t border-rule-strong">
+      {reviews.map(review => <ReviewCard locale={locale} review={review} />)}
+    </div>
+
+    <!-- Information due à côté des avis publiés (art. L. 111-7-2 et D. 111-17 du Code de la consommation). -->
+    <aside class="notice mt-10 max-w-3xl" data-reviews-note>
+      <p class="font-semibold">{t('reviews.note_title', locale)}</p>
+      <p class="mt-1 text-ink-2">{t('reviews.note', locale)}</p>
+    </aside>
+
+    <p class="mt-8">
+      <a href={localePath('/contact/?sujet=autre', locale)} class="btn btn-secondary">{t('reviews.cta', locale)}</a>
+    </p>
+  </Container>
+
+  <ContactBand locale={locale} />
+</BaseLayout>

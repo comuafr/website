@@ -8,7 +8,8 @@
     "contact": "Contact",
     "order": "Ma commande",
     "order_short": "Commande",
-    "menu": "Menu"
+    "menu": "Menu",
+    "reviews": "Avis"
   },
   "a11y": {
     "skip_to_content": "Aller au contenu principal",
@@ -29,7 +30,8 @@
     "returns": "Retours et remboursements",
     "legal": "Mentions légales",
     "baseline": "Tours de potier conçus, usinés et assemblés en France. Pièces détachées à l'unité.",
-    "warranty": "Garantie des tours"
+    "warranty": "Garantie des tours",
+    "reviews": "Avis de nos clients"
   },
   "availability": {
     "sur-commande": "Fabriqué sur commande",
@@ -68,7 +70,8 @@
     "warranty_badge": "Garantie {years} ans",
     "warranty_terms": "Voir les conditions de la garantie",
     "free_options": "Options gratuites",
-    "manual": "Télécharger la notice (PDF)"
+    "manual": "Télécharger la notice (PDF)",
+    "reviews_title": "Avis sur ce produit"
   },
   "options": {
     "bac": {
@@ -173,7 +176,10 @@
     "all_parts": "Voir les {count} pièces détachées",
     "fabrication_eyebrow": "Fabrication",
     "workshop_link": "Découvrir l'atelier",
-    "motto_eyebrow": "Notre devise"
+    "motto_eyebrow": "Notre devise",
+    "reviews_eyebrow": "Avis",
+    "reviews_title": "Ce qu'en disent nos clients",
+    "reviews_link": "Lire tous les avis"
   },
   "wheels": {
     "meta_title": "Tour de potier électrique professionnel : Louise et Rosa — COMUA",
@@ -286,5 +292,20 @@
     "print": "Imprimer ou enregistrer en PDF",
     "fill_help": "Complétez les champs, puis imprimez : le contrat se remet avec le tour.",
     "date_format": "jj/mm/aaaa"
+  },
+  "reviews": {
+    "meta_title": "Avis de clients sur les tours de potier et pièces COMUA",
+    "meta_description": "Les avis de clients qui ont acheté un tour de potier ou une pièce détachée COMUA, reproduits tels qu'ils nous ont été écrits, remarques comprises.",
+    "eyebrow": "Ils ont acheté chez nous",
+    "title": "Avis de nos clients",
+    "lead": "Les avis que nos clients nous écrivent après leur achat, publiés tels quels, y compris ce qu'ils nous suggèrent d'améliorer.",
+    "read_full": "Lire l'avis complet",
+    "published": "Publié le {date}",
+    "purchased": "Achat : {date}",
+    "translated": "traduit du français",
+    "original": "avis en français",
+    "note_title": "Comment ces avis sont publiés",
+    "note": "Ces avis nous ont été envoyés par des clients de COMUA et sont publiés avec leur accord. Nous les reproduisons tels qu'ils ont été écrits, remarques comprises : seules les formules de politesse sont retirées. Ils ne sont pas vérifiés par un organisme tiers, aucune contrepartie n'est offerte en échange, et ils sont classés du plus récemment publié au plus ancien. Un avis reste en ligne jusqu'à ce que son auteur demande son retrait.",
+    "cta": "Vous êtes client ? Écrivez-nous votre avis"
   }
 }

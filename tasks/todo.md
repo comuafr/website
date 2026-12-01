@@ -119,6 +119,15 @@ Mise en ligne :
 - [ ] Créer le jeton GitHub de l'admin (voir README) ; `backend.branch` reste `main`
 - [ ] Fermer le compte Snipcart ; resoumettre le sitemap dans Search Console
 
+## Avis clients (1er décembre 2026)
+- [x] Page `/avis/` (en : `/en/reviews/`) avec les trois premiers avis reçus et la photo d'un client ;
+      rubrique « Avis clients » dans l'admin ; trois phrases reprises sur l'accueil ; avis repris
+      sur les fiches girelle et pédale ; lien dans le menu et le pied de page
+- [x] Parcours de test rangé dans le dépôt (`npm run parcours`, 55 contrôles)
+- [ ] Avant mise en ligne, à confirmer par le propriétaire : accord de publication et nom affiché
+      de chaque auteur, mois de l'achat de chacun, absence de contrepartie
+- [ ] Pousser sur `main` (accord du propriétaire attendu)
+
 ## Bilan (29/11/2026)
 
 - 33 pages (82 avant) ; 2 langues ; 0 erreur `astro check` ; `npm run check` passe
