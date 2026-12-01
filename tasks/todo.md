@@ -176,7 +176,12 @@ Lot 2 — guides
 - [ ] Guides suivants, un toutes les deux semaines : girelle et ergots, choix d'un tour
       professionnel, pannes, prix, moteur et variateur
 
+- [x] Lots 1, 2 (rubrique et premier guide) et 5 poussés sur `main` le 01/12/2026 avec l'accord du
+      propriétaire ; contrôlés en production (21 contrôles : données produit, livraison, guide,
+      grille d'envoi, mesure des assistants sans enregistrement, plan du site, `llms.txt`)
+
 À suivre
+- [ ] Demander l'indexation du guide dans la Search Console et dans Bing (propriétaire)
 - [ ] Lot 4 : bloc « Ils en parlent » ; lot 3 : page ateliers, écoles et associations
 - [ ] Chantier A (propriétaire) : Search Console, Bing, fiche Google — liste dans `tasks/visibilite.md`
 - [ ] Chantier C (propriétaire, textes préparés) : avis Google, comparatifs, annuaires, presse, vidéos
