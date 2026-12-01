@@ -17,6 +17,7 @@ options:
   - bac
   - striage
   - ergots
+  - sansGirelle
 manual: https://github.com/comuafr/Louise/raw/main/notice/notice.pdf
 plansUrl: https://github.com/comuafr/Louise
 order: 1
@@ -30,7 +31,7 @@ specs:
   - label: Niveau sonore
     value: 52 dB, mesuré au téléphone
   - label: Girelle
-    value: Ø295 mm aluminium (Fonderie de Roanne, France) ; striée ou à ergots en option gratuite
+    value: Ø295 mm aluminium (Fonderie de Roanne, France) ; striée ou à ergots en option gratuite. Girelle de 350 mm possible, à acheter séparément
   - label: Bac
     value: Acier ou plastique (type RK3E), au choix à la commande
   - label: Axe
@@ -71,4 +72,5 @@ Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. La coule
 - Couleur personnalisée (gratuit)
 - Girelle striée (gratuit)
 - Girelle à ergots (gratuit)
+- Tour livré sans girelle, à prix réduit, pour y monter une girelle de 350 mm achetée séparément
 - Rondeaux bois aux dimensions souhaitées (sur demande)

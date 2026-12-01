@@ -155,7 +155,9 @@ public/images/products/  anciennes adresses d'images, conservées pour le réfé
 - **une option de commande** : `src/lib/options.ts`, `public/admin/config.yml` et `options.*` dans
   les traductions. Trois formes : choix obligatoire (bac acier ou plastique), case à cocher
   (option gratuite), champ libre (diamètre). Une clé `options.<id>.help` ajoute une précision
-  sous la case à cocher (perçage : entraxe et têtes de vis par défaut).
+  sous la case à cocher (perçage : entraxe et têtes de vis par défaut). Une case peut aussi réduire
+  le prix (`discount`) et écarter d'autres options (`excludes`) : c'est le cas du tour livré sans
+  girelle, dont la remise se règle dans Réglages → Commandes.
 - **la marque et l'origine d'une pièce** : champs « Marque du fabricant » et « Fabriquée par COMUA à
   l'atelier » de la fiche. Sans l'un ni l'autre, la fiche n'affirme rien aux moteurs de recherche.
 - **un profil en ligne** (LinkedIn, YouTube…) : Réglages → Coordonnées → Profils en ligne ; il

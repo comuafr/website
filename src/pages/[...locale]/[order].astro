@@ -4,7 +4,7 @@ import Container from '../../components/ui/Container.astro';
 import Steps from '../../components/Steps.astro';
 import { t, localePath, localizedPaths, type Locale } from '../../i18n';
 import { getWheels, getParts } from '../../lib/catalog';
-import { getHome, settings } from '../../lib/site';
+import { getHome, settings, optionVars } from '../../lib/site';
 import { optionIds, orderOptions } from '../../lib/options';
 import { jsonForScript } from '../../lib/normalize';
 
@@ -23,9 +23,11 @@ const orderData = {
   catalogue: Object.fromEntries(
     products
       .filter(product => product.availability !== 'indisponible')
-      .map(product => [product.id, { name: product.name, price: product.price, path: product.path, wheel: product.kind === 'wheel' }]),
+      .map(product => [product.id, { name: product.name, price: product.price, path: product.path, wheel: product.kind === 'wheel', options: product.options }]),
   ),
-  options: Object.fromEntries(optionIds.map(id => [id, t(`options.${id}.short`, locale)])),
+  options: Object.fromEntries(optionIds.map(id => [id, t(`options.${id}.short`, locale, optionVars(locale))])),
+  // Options qui changent le prix d'une ligne (tour livré sans girelle) : montant à ajouter au prix unitaire.
+  adjust: Object.fromEntries(optionIds.flatMap(id => ('discount' in orderOptions[id] ? [[id, -settings.orders.wheelHeadDiscount]] : []))),
   // Options à valeurs fixes (bac acier ou plastique) : libellé de chaque valeur.
   choices: Object.fromEntries(
     optionIds.flatMap(id => {
@@ -222,8 +224,9 @@ const field = (name: string) => `commande-${name}`;
   interface OrderData {
     lang: string;
     email: string;
-    catalogue: Record<string, { name: string; price: number; path: string; wheel: boolean }>;
+    catalogue: Record<string, { name: string; price: number; path: string; wheel: boolean; options: string[] }>;
     options: Record<string, string>;
+    adjust: Record<string, number>;
     choices: Record<string, Record<string, string>>;
     strings: { subject: string; reference: string; total: string; pickup: string };
   }
@@ -255,9 +258,15 @@ const field = (name: string) => `commande-${name}`;
     return known;
   }
 
-  /** Options de la ligne encore proposées ; celles retirées du site depuis sont ignorées. */
+  /** Options de la ligne proposées pour ce produit ; les autres (retirées du site, ou ajoutées à la main) sont ignorées. */
+  const lineOptions = (line: BasketLine) => Object.entries(line.options).filter(([id]) => data.catalogue[line.id].options.includes(id));
+
+  /** Prix unitaire de la ligne : prix du catalogue, ajusté par les options qui le modifient. */
+  const unitPrice = (line: BasketLine) =>
+    data.catalogue[line.id].price + lineOptions(line).reduce((sum, [id, value]) => sum + (value === true && Object.hasOwn(data.adjust, id) ? data.adjust[id] : 0), 0);
+
   const optionTexts = (line: BasketLine) =>
-    Object.entries(line.options).flatMap(([id, value]) => {
+    lineOptions(line).flatMap(([id, value]) => {
       if (!Object.hasOwn(data.options, id)) return [];
       if (typeof value !== 'string') return value ? [data.options[id]] : [];
       const choice = data.choices[id];
@@ -265,7 +274,7 @@ const field = (name: string) => `commande-${name}`;
       return [`${data.options[id]}\u00a0: ${choice ? choice[value] : value}`];
     });
 
-  const orderTotal = (lines: BasketLine[]) => lines.reduce((sum, line) => sum + data.catalogue[line.id].price * line.qty, 0);
+  const orderTotal = (lines: BasketLine[]) => lines.reduce((sum, line) => sum + unitPrice(line) * line.qty, 0);
 
   function render() {
     if (sent) return;
@@ -280,8 +289,8 @@ const field = (name: string) => `commande-${name}`;
         name.textContent = product.name;
         name.href = product.path;
         row.querySelector('[data-line-options]')!.textContent = optionTexts(line).join(' · ');
-        row.querySelector('[data-line-unit]')!.textContent = `× ${money(product.price)}`;
-        row.querySelector('[data-line-total]')!.textContent = money(product.price * line.qty);
+        row.querySelector('[data-line-unit]')!.textContent = `× ${money(unitPrice(line))}`;
+        row.querySelector('[data-line-total]')!.textContent = money(unitPrice(line) * line.qty);
         const qty = row.querySelector<HTMLInputElement>('[data-line-qty]')!;
         qty.value = String(line.qty);
         qty.addEventListener('change', () => setQty(index, Number(qty.value)));
@@ -314,7 +323,7 @@ const field = (name: string) => `commande-${name}`;
     const rows = lines.flatMap(line => {
       const product = data.catalogue[line.id];
       return [
-        `${line.qty} × ${product.name} — ${money(product.price * line.qty)}`,
+        `${line.qty} × ${product.name} — ${money(unitPrice(line) * line.qty)}`,
         ...optionTexts(line).map(text => `    ${text}`),
       ];
     });

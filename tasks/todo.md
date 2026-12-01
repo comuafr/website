@@ -184,6 +184,9 @@ Lot 2 — guides
       dans le catalogue (`{prix:…}`) ; relu par le propriétaire le 01/12/2026 (méthode de mesure
       confirmée, mention du RK3D retirée, réparation par le client ou tout électricien ou mécanicien)
 - [x] Fiches Louise et Rosa : couple mesuré (environ 20 N·m) et niveau sonore (52 dB)
+- [x] Option « Tour livré sans girelle » sur Louise et Rosa : 100 € de moins (montant dans les
+      Réglages), pour monter une girelle de 350 mm achetée séparément ; elle écarte les options de
+      girelle ; prix ajusté sur le bon de commande ; mentionnée dans les guides
 - [ ] Guides suivants : pannes, prix, moteur et variateur
 
 - [x] Lots 1, 2 (rubrique et premier guide) et 5 poussés sur `main` le 01/12/2026 avec l'accord du

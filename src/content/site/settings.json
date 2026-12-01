@@ -34,7 +34,8 @@
     ]
   },
   "orders": {
-    "formEndpoint": "https://formspree.io/f/mqeybeqe"
+    "formEndpoint": "https://formspree.io/f/mqeybeqe",
+    "wheelHeadDiscount": 100
   },
   "catalog": {
     "partsFilters": false

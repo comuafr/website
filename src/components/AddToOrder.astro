@@ -2,7 +2,7 @@
 import { t, localePath, type Locale } from '../i18n';
 import { orderOptions } from '../lib/options';
 import type { Product } from '../lib/catalog';
-import { getHome } from '../lib/site';
+import { getHome, optionVars } from '../lib/site';
 
 interface Props {
   locale: Locale;
@@ -22,6 +22,15 @@ const choices = product.options.flatMap(option => {
   return definition.type === 'choice' ? [{ option, values: definition.values }] : [];
 });
 const checkboxes = product.options.filter(option => orderOptions[option].type === 'checkbox');
+// Options gratuites d'un côté ; de l'autre, celles qui réduisent le prix (tour livré sans girelle).
+const reducesPrice = (option: (typeof checkboxes)[number]) => 'discount' in orderOptions[option];
+const freeOptions = checkboxes.filter(option => !reducesPrice(option));
+const discountOptions = checkboxes.filter(reducesPrice);
+const excluded = (option: (typeof checkboxes)[number]) => {
+  const definition = orderOptions[option];
+  return 'excludes' in definition ? definition.excludes.join(' ') : undefined;
+};
+const vars = optionVars(locale);
 const textOptions = product.options.filter(option => orderOptions[option].type === 'text');
 // Précision facultative affichée sous une option (clé `options.<id>.help` des traductions).
 const help = (option: string) => {
@@ -53,11 +62,11 @@ const help = (option: string) => {
         </div>
       </fieldset>
     ))}
-    {!compact && checkboxes.length > 0 && (
+    {!compact && freeOptions.length > 0 && (
       <fieldset data-free-options>
         <legend class="label">{t('product.free_options', locale)}</legend>
         <div class="space-y-2">
-          {checkboxes.map(option => (
+          {freeOptions.map(option => (
             <label class="flex items-start gap-2.5 text-[0.9375rem]">
               <input type="checkbox" name={`opt:${option}`} class="check" />
               <span>
@@ -69,6 +78,18 @@ const help = (option: string) => {
         </div>
       </fieldset>
     )}
+    {!compact && discountOptions.map(option => (
+      <fieldset data-discount-option>
+        <legend class="label">{t(`options.${option}.legend`, locale)}</legend>
+        <label class="flex items-start gap-2.5 text-[0.9375rem]">
+          <input type="checkbox" name={`opt:${option}`} class="check" data-excludes={excluded(option)} />
+          <span>
+            {t(`options.${option}.label`, locale, vars)}
+            {help(option) && <span class="mt-0.5 block text-sm text-ink-2" data-option-help>{help(option)}</span>}
+          </span>
+        </label>
+      </fieldset>
+    ))}
     {!compact && textOptions.map(option => (
       <div>
         <label class="label" for={fieldId(option)}>{t(`options.${option}.label`, locale)}</label>
@@ -110,6 +131,17 @@ const help = (option: string) => {
   import { addToBasket, readOptions } from '../scripts/basket';
 
   for (const form of document.querySelectorAll<HTMLFormElement>('form[data-basket-add]')) {
+    // Une option peut en écarter d'autres : un tour livré sans girelle n'a ni girelle striée ni ergots.
+    for (const box of form.querySelectorAll<HTMLInputElement>('input[data-excludes]')) {
+      box.addEventListener('change', () => {
+        for (const id of box.dataset.excludes!.split(' ')) {
+          const other = form.querySelector<HTMLInputElement>(`[name="opt:${id}"]`);
+          if (!other) continue;
+          other.disabled = box.checked;
+          if (box.checked) other.checked = false;
+        }
+      });
+    }
     form.addEventListener('submit', event => {
       event.preventDefault();
       const qty = Number(new FormData(form).get('qty') ?? 1);

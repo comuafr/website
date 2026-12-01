@@ -249,6 +249,31 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   await home.close();
 }
 
+// ---------- Tour livré sans girelle (option qui réduit le prix)
+{
+  const page = await open('/tours-de-potier/louise/');
+  const label = clean(await page.$eval('[data-discount-option] label', node => node.textContent.replace(/\s+/g, ' ')));
+  check('Louise : option « sans girelle » avec sa remise et la girelle de 350 mm', label.includes('Tour livré sans girelle (− 100 €)') && label.includes('girelle de 350 mm'), label);
+  await page.click('[name="opt:striage"]');
+  await page.click('[name="opt:sansGirelle"]');
+  check('Louise : sans girelle, les options de girelle sont écartées', await page.evaluate(() => {
+    const scored = document.querySelector('[name="opt:striage"]');
+    const pins = document.querySelector('[name="opt:ergots"]');
+    return scored.disabled && !scored.checked && pins.disabled;
+  }));
+  await page.click('input[name="opt:bac"][value="acier"]');
+  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('form[data-basket-add] button[type="submit"]')]);
+  const line = clean(await page.$eval('[data-order-lines]', node => node.innerText));
+  const total = clean(await page.$eval('[data-order-total]', node => node.textContent));
+  check('commande : tour sans girelle à 100 € de moins, sans option de girelle', line.includes('Sans girelle (− 100 €)') && !line.includes('Girelle striée') && line.includes('1 349 €') && total.includes('1 349 €'), `${line} | ${total}`);
+  await page.evaluate(() => localStorage.setItem('comua.commande.v1', JSON.stringify([{ id: 'parts/girelle', qty: 1, options: { sansGirelle: true } }])));
+  await page.reload({ waitUntil: 'networkidle0' });
+  const tampered = clean(await page.$eval('[data-order-total]', node => node.textContent));
+  check('commande : la remise ne s’applique pas à une pièce', tampered.includes('120 €') && !clean(await page.$eval('[data-order-lines]', node => node.innerText)).includes('Sans girelle'), tampered);
+  await page.evaluate(() => localStorage.clear());
+  await page.close();
+}
+
 // ---------- Guides
 {
   const index = await open('/guides/');

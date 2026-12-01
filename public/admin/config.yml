@@ -126,6 +126,7 @@ collections:
           - { label: Bac en acier ou en plastique (à choisir à l'achat), value: bac }
           - { label: Girelle striée, value: striage }
           - { label: Girelle à ergots, value: ergots }
+          - { label: Tour livré sans girelle (prix réduit), value: sansGirelle }
           - { label: Perçage pour ergots amovibles, value: percage }
           - { label: Diamètre au choix (texte libre), value: dimensions }
       - name: warrantyYears
@@ -544,6 +545,12 @@ singletons:
             label: Adresse d'envoi des formulaires (Formspree)
             hint: Les demandes de commande et les messages de contact sont envoyés ici.
             widget: string
+          - name: wheelHeadDiscount
+            label: Remise sur un tour livré sans girelle (€)
+            hint: Montant retiré du prix du tour quand le client coche « Tour livré sans girelle ».
+            widget: number
+            value_type: int
+            min: 0
       - name: catalog
         label: Catalogue
         widget: object

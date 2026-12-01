@@ -1,7 +1,7 @@
 import settings from '../content/site/settings.json';
 import home from '../content/site/home.json';
 import workshop from '../content/site/atelier.json';
-import type { Locale } from '../i18n';
+import { formatPrice, type Locale } from '../i18n';
 import { frenchSpacing } from './typography.js';
 
 export { settings };
@@ -87,3 +87,6 @@ export function workshopHighlights(locale: Locale, count: number): WorkshopPhoto
 }
 
 export const siteUrl = 'https://comua.fr';
+
+/** Variables des libellés d'options : `{discount}` est la remise d'un tour commandé sans girelle. */
+export const optionVars = (locale: Locale) => ({ discount: formatPrice(settings.orders.wheelHeadDiscount, locale) });

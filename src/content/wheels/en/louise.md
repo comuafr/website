@@ -13,7 +13,7 @@ specs:
   - label: Noise level
     value: 52 dB, measured with a phone
   - label: Wheel head
-    value: Ø295 mm aluminium (Fonderie de Roanne, France); scored or with bat pins as a free option
+    value: Ø295 mm aluminium (Fonderie de Roanne, France); scored or with bat pins as a free option. A 350 mm wheel head can be fitted, bought separately
   - label: Splash pan
     value: Steel or plastic (RK3E type), chosen when ordering
   - label: Spindle
@@ -54,4 +54,5 @@ Each wheel is made to order in our Aucamville workshop. The colour and any custo
 - Custom colour (free)
 - Scored wheel head (free)
 - Wheel head with bat pins (free)
+- Wheel supplied without a wheel head, at a reduced price, to fit a 350 mm wheel head bought separately
 - Wooden batts in the dimensions you want (on request)

@@ -103,6 +103,12 @@
       "label": "Diamètre souhaité (facultatif)",
       "placeholder": "Ex. 30 cm",
       "short": "Diamètre"
+    },
+    "sansGirelle": {
+      "legend": "Girelle de 350 mm",
+      "label": "Tour livré sans girelle (− {discount})",
+      "help": "Le tour accepte aussi une girelle de 350 mm pour axe de 25 mm. Nous n'en fabriquons pas : elle s'achète séparément.",
+      "short": "Sans girelle (− {discount})"
     }
   },
   "order": {

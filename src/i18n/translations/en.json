@@ -103,6 +103,12 @@
       "label": "Diameter required (optional)",
       "placeholder": "E.g. 30 cm",
       "short": "Diameter"
+    },
+    "sansGirelle": {
+      "legend": "350 mm wheel head",
+      "label": "Wheel supplied without wheel head (− {discount})",
+      "help": "The wheel also takes a 350 mm wheel head for a 25 mm shaft. We do not make one: it is bought separately.",
+      "short": "Without wheel head (− {discount})"
     }
   },
   "order": {

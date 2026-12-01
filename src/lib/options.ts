@@ -3,7 +3,8 @@ import partTypeIds from './part-types.json';
 // Options sélectionnables à la commande. Le propriétaire coche dans l'admin
 // celles qui s'appliquent à chaque produit ; les libellés sont dans
 // src/i18n/translations (clés `options.<id>.label` et `.short`).
-// Trois formes : `choice` (à choisir à l'achat), `checkbox` (option gratuite), `text` (champ libre).
+// Trois formes : `choice` (à choisir à l'achat), `checkbox` (option gratuite, ou à prix réduit
+// si `discount`), `text` (champ libre).
 // Ajouter une option = l'ajouter ici, dans les traductions et dans public/admin/config.yml.
 // La couleur et la personnalisation d'un tour se règlent par téléphone : pas d'option ici.
 
@@ -13,6 +14,9 @@ export const orderOptions = {
   ergots: { type: 'checkbox' },
   striage: { type: 'checkbox' },
   percage: { type: 'checkbox' },
+  // Tour livré sans girelle (le client monte la sienne, de 350 mm) : réduit le prix du montant
+  // saisi dans les Réglages (`orders.wheelHeadDiscount`) et écarte les options de notre girelle.
+  sansGirelle: { type: 'checkbox', discount: true, excludes: ['striage', 'ergots'] },
   dimensions: { type: 'text' },
 } as const;
 

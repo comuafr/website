@@ -34,6 +34,8 @@ Nous fabriquons des tours de potier : ce comparatif n'est donc pas neutre, et no
 | Rohde HMT 600 | 2 244 €, sans siège ni tablette | 370 W | Courroie, selon un revendeur | 340 mm |
 | Vevor 25 cm | 130,90 € | 280 W | Non précisé | 250 mm |
 
+Nos tours acceptent aussi une girelle de 350 mm pour axe de 25 mm. Nous n'en fabriquons pas : le tour se commande alors sans girelle, à prix réduit, et la girelle s'achète séparément.
+
 ## La puissance ne dit pas tout : le couple
 
 Les watts indiquent ce que le moteur consomme. Ce que l'on sent sous les mains quand on centre, c'est le **couple** : la force avec laquelle la girelle continue de tourner quand on appuie sur la terre, surtout à basse vitesse.
@@ -123,7 +125,7 @@ Une pédale, une girelle ou un moteur se remplacent un jour. Voici les prix que 
 - **Pour de grosses pièces**, comparez le couple plutôt que les watts, et essayez le tour quand c'est possible.
 - **Pour un atelier, une école ou une association**, comptez ce que coûtera le tour sur dix ans : le prix des pièces, la durée de la garantie, et le temps pendant lequel un tour en panne reste immobilisé.
 
-Nos tours [Louise](/tours-de-potier/louise/) et [Rosa](/tours-de-potier/rosa/) sont faits pour ce dernier cas. Ils ne sont pas les plus silencieux, et leur girelle est plus petite que celle des tours de 350 mm. Ils ont le couple le plus élevé que nous ayons mesuré, une garantie de cinq ans, et ils se réparent pièce par pièce.
+Nos tours [Louise](/tours-de-potier/louise/) et [Rosa](/tours-de-potier/rosa/) sont faits pour ce dernier cas. Ils ne sont pas les plus silencieux, et leur girelle d'origine fait 295 mm ; pour une girelle de 350 mm, il faut l'acheter séparément. Ils ont le couple le plus élevé que nous ayons mesuré, une garantie de cinq ans, et ils se réparent pièce par pièce.
 
 ## Sources
 
