@@ -190,7 +190,12 @@ Lot 2 — guides
 - [x] Option « Tour livré sans girelle » sur Louise et Rosa : 100 € de moins (montant dans les
       Réglages), pour monter une girelle de 350 mm achetée séparément ; elle écarte les options de
       girelle ; prix ajusté sur le bon de commande ; mentionnée dans les guides
+- [x] Comparatif, mesures sur les fiches tour et option « sans girelle » poussés sur `main` le
+      01/12/2026 avec l'accord du propriétaire ; contrôlés en production (15 contrôles, dont le
+      bon de commande à 1 349 € sans envoi)
 - [ ] Guides suivants : pannes, prix, moteur et variateur
+- [ ] À confirmer par le propriétaire : dimensions du tour Rosa ; chaîne YouTube à ajouter ou non
+      aux profils en ligne
 
 - [x] Lots 1, 2 (rubrique et premier guide) et 5 poussés sur `main` le 01/12/2026 avec l'accord du
       propriétaire ; contrôlés en production (21 contrôles : données produit, livraison, guide,
