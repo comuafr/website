@@ -12,7 +12,7 @@ faqs:
   - q: What is the difference between Louise and Rosa?
     a: Rosa is a Louise wheel fitted with an integrated seat (welded steel frame, varnished wooden seat) for long throwing sessions. The mechanics are identical — same 550 W geared motor, same Ø295 mm wheel head, same 0–290 rpm variable-speed controller, same stainless-steel spindle. The detailed comparison and the prices can be found on the Pottery wheels page.
   - q: Are the wheels repairable? Do you sell spare parts?
-    a: Yes, it is a design choice. The wheels are fully dismountable (standard metric fasteners, 13 mm spanner supplied), the critical components (motor, variable-speed controller, bearings) are off-the-shelf and replaceable, and we sell the parts individually in the Spare parts section.
+    a: Yes, it is a design choice. The wheels are fully dismountable (standard metric fasteners; 13 mm spanner supplied for the wheel head, Torx screwdriver for the casing), the critical components (motor, variable-speed controller, bearings) are off-the-shelf and replaceable, and we sell the parts individually in the Spare parts section.
   - q: Are your parts compatible with wheels from other brands?
     a: Most of them, yes. The Ø295 mm aluminium wheel head fits our wheels and Shimpo wheels. The foot pedal (0–10 V potentiometer) is compatible with most wheels on the market. Each part's page lists the compatible wheels; if in doubt about your model, contact us.
   - q: Where can I buy a replacement foot pedal, wheel head, splash pan or batt for a pottery wheel?

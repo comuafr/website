@@ -99,7 +99,7 @@ C'est la question à poser avant d'acheter, surtout pour un atelier ou une écol
 
 | Vendeur | Ce que disent ses conditions |
 |---|---|
-| COMUA | Le tour se démonte avec une clé de 13, ses plans et sa notice sont publics, et chaque pièce est vendue à l'unité : le client peut le réparer lui-même, ou faire appel à n'importe quel électricien ou mécanicien. Sous garantie commerciale, le transport du tour ou des pièces est à la charge du client, sauf si le défaut relève de la garantie légale. |
+| COMUA | Le tour se démonte avec une clé de 13 (girelle) et un tournevis Torx (carter), ses plans et sa notice sont publics, et chaque pièce est vendue à l'unité : le client peut le réparer lui-même, ou faire appel à n'importe quel électricien ou mécanicien. Sous garantie commerciale, le transport du tour ou des pièces est à la charge du client, sauf si le défaut relève de la garantie légale. |
 | Ceradel (Shimpo, Rohde) | Pour une garantie de fabricant, Ceradel « n'aura qu'un rôle d'intermédiaire pour transmettre la demande ». « Le coût du transport retour sera à la charge du client sauf accord » ; « dans certains cas », Ceradel organise le retour à ses frais « si la non-conformité est avérée ». |
 | Cigale et Fourmi (Shimpo, Rohde) | Garantie contractuelle de 2 ans. L'examen se fait « auprès du fabricant (article retourné) » ou par un expert « qui se déplacera ». « Aucun prêt de remplacement n'est consenti. » Les frais de retour sont remboursés si la garantie est confirmée ; le délai est de 90 jours au maximum. |
 | Como Céramique | Garantie d'un an, pour une remise en état « dans les ateliers de Como Céramique Services » à Ancenis ; le retour est « à la charge du client ». |

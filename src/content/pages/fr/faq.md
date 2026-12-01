@@ -12,7 +12,7 @@ faqs:
   - q: Quelle est la différence entre Louise et Rosa ?
     a: Rosa est un tour Louise équipé d'un siège intégré (structure acier mécano-soudé, assise bois verni) pour les longues séances de tournage. La mécanique est identique — même moto-réducteur 550 W, même girelle Ø295 mm, même variateur 0–290 tr/min, même axe inox. Le comparatif détaillé et les prix se trouvent sur la page Tours de potier.
   - q: Les tours sont-ils réparables ? Vendez-vous des pièces détachées ?
-    a: Oui, c'est un choix de conception. Les tours sont entièrement démontables (visserie métrique standard, clé de 13 fournie), les composants critiques (moteur, variateur, paliers) sont du commerce et remplaçables, et nous vendons les pièces à l'unité dans la rubrique Pièces détachées.
+    a: Oui, c'est un choix de conception. Les tours sont entièrement démontables (visserie métrique standard ; clé de 13 fournie pour la girelle, tournevis Torx pour le carter), les composants critiques (moteur, variateur, paliers) sont du commerce et remplaçables, et nous vendons les pièces à l'unité dans la rubrique Pièces détachées.
   - q: Vos pièces sont-elles compatibles avec les tours d'autres marques ?
     a: Oui pour la plupart. La girelle Ø295 mm en aluminium se monte sur nos tours et sur les tours Shimpo. La pédale (potentiomètre 0–10 V) est compatible avec la plupart des tours du marché. Chaque fiche pièce indique les tours compatibles ; en cas de doute sur votre modèle, contactez-nous.
   - q: Où acheter une pédale, une girelle, un bac ou un rondeau de rechange pour un tour de potier ?

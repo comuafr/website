@@ -47,7 +47,7 @@ specs:
   - label: Hauteur
     value: Réglable par quatre pieds
   - label: Entretien
-    value: Entièrement démontable, visserie métrique standard, clé de 13 fournie
+    value: Entièrement démontable — clé de 13 fournie pour la girelle, tournevis Torx pour le carter ; visserie métrique standard
   - label: Fabrication
     value: Atelier COMUA — Aucamville (82), France
 ---

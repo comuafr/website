@@ -55,6 +55,10 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   de `src/content.config.ts`, relancer avec `npx astro dev --force`. Constaté aussi le 01/12/2026
   après la modification de deux fiches suivie d'un `npm run check` pendant que l'aperçu tournait :
   l'aperçu servait encore l'ancien texte. Contrôler l'aperçu après chaque changement de contenu.
+- **Ne pas résumer un fait technique au point de le fausser.** Le 01/12/2026, « clé de 13 fournie »
+  (pour la girelle) était devenu « le tour se démonte avec une clé de 13 » ; il faut aussi un
+  tournevis Torx pour le carter. Reprendre l'outil et la pièce tels que le propriétaire les donne,
+  et corriger le fait partout où il figure (fiches, FAQ, guides).
 - **Ne pas sortir une remarque du propriétaire de son contexte.** Le 01/12/2026, j'avais écrit dans
   un comparatif « le RK3D n'est presque plus vendu en Europe », d'après une phrase qu'il avait
   dite à propos d'un bac en plastique ; il a demandé de nuancer. Une affirmation sur un concurrent

@@ -29,7 +29,7 @@ specs:
   - label: Height
     value: Adjustable via four feet
   - label: Maintenance
-    value: Fully dismountable, standard metric fasteners, 13 mm spanner supplied
+    value: Fully dismountable — 13 mm spanner supplied for the wheel head, Torx screwdriver for the casing; standard metric fasteners
   - label: Manufacture
     value: COMUA workshop — Aucamville (82), France
 ---

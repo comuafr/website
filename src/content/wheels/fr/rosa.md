@@ -41,7 +41,7 @@ specs:
   - label: Siège intégré
     value: Oui — structure acier mécano-soudé, assise bois verni
   - label: Entretien
-    value: Entièrement démontable, visserie métrique standard, clé de 13 fournie
+    value: Entièrement démontable — clé de 13 fournie pour la girelle, tournevis Torx pour le carter ; visserie métrique standard
   - label: Fabrication
     value: Atelier COMUA — Aucamville (82), France
 ---
