@@ -173,8 +173,10 @@ Lot 2 — guides
       point relais / domicile confirmées par le propriétaire
 - [ ] Livraison des tours : le propriétaire étudie un envoi en deux colis de 25 kg par Mondial
       Relay ; ne rien changer au texte actuel d'ici là
-- [x] Deuxième guide rédigé : girelle, ergots et rondeaux (montage, trous taraudés M6, entraxe
-      250 ou 254 mm) — à relire par le propriétaire ; fiches girelle et rondeau complétées
+- [x] Deuxième guide : girelle, ergots et rondeaux (montage et vis de blocage, démontage, trous
+      taraudés M6, entraxe 250 ou 254 mm), relu et complété par le propriétaire ; fiches girelle et
+      rondeau complétées ; entrée « Guides » dans le menu. En ligne et contrôlé en production le
+      01/12/2026
 - [x] Texte alternatif sur les photos de produit (avertissement de Bing Webmaster Tools)
 - [ ] Guides suivants : choix d'un tour professionnel, pannes, prix, moteur et variateur
 
