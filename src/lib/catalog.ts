@@ -50,6 +50,10 @@ export interface Wheel extends ProductBase {
 export interface Part extends ProductBase {
   kind: 'part';
   reference?: string;
+  /** Marque d'un autre fabricant ; vide pour une pièce COMUA ou d'origine non précisée. */
+  brand?: string;
+  /** Pièce fabriquée par COMUA dans son atelier. */
+  madeInFrance: boolean;
   type: string;
   fits: string[];
   otherBrands: string[];
@@ -122,11 +126,16 @@ export function partsFor(parts: Part[], wheelSlug: string): Part[] {
   return parts.filter(part => part.fits.includes(wheelSlug));
 }
 
-/** Fiche technique complète : référence, caractéristiques saisies, puis poids, délai et garantie issus des champs partagés. */
+/** Fiche technique complète : référence, fabricant ou marque, caractéristiques saisies, puis poids, délai et garantie issus des champs partagés. */
 export function specRows(product: Product, locale: Locale): Spec[] {
   const rows: Spec[] = [];
   if (product.kind === 'part' && product.reference) {
     rows.push({ label: t('product.reference', locale), value: product.reference });
+  }
+  if (product.kind === 'part' && product.madeInFrance) {
+    rows.push({ label: t('product.made_by', locale), value: t('product.made_by_value', locale) });
+  } else if (product.kind === 'part' && product.brand) {
+    rows.push({ label: t('product.brand', locale), value: product.brand });
   }
   rows.push(...product.specs);
   if (product.weightKg) {

@@ -10,10 +10,11 @@ export async function postForm(action: string, data: FormData): Promise<boolean>
 
 declare global {
   interface Window {
-    umami?: { track: (event: string) => void };
+    umami?: { track: (event: string, data?: Record<string, string>) => void };
   }
 }
 
-export function trackEvent(name: string): void {
-  window.umami?.track(name);
+/** Événement de mesure d'audience ; `data` ne porte jamais d'adresse ni de donnée de client. */
+export function trackEvent(name: string, data?: Record<string, string>): void {
+  window.umami?.track(name, data);
 }

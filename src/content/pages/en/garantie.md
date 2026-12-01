@@ -8,6 +8,8 @@ description: Terms of the 5-year commercial warranty on COMUA Louise and Rosa po
 
 COMUA (the "guarantor", identified above) guarantees the Louise and Rosa pottery wheels it manufactures for five years from their delivery. This commercial warranty is granted to the buyer of the wheel at no extra cost.
 
+Wheels bought during the 2022 Kickstarter crowdfunding campaign keep the ten-year warranty period announced during that campaign.
+
 ## 2. What the warranty covers
 
 During this period, COMUA repairs or replaces any part of the wheel showing a defect in materials or workmanship, including the geared motor and the speed controller.

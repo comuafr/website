@@ -71,7 +71,10 @@
     "warranty_terms": "Voir les conditions de la garantie",
     "free_options": "Options gratuites",
     "manual": "Télécharger la notice (PDF)",
-    "reviews_title": "Avis sur ce produit"
+    "reviews_title": "Avis sur ce produit",
+    "brand": "Marque",
+    "made_by": "Fabrication",
+    "made_by_value": "COMUA, à Aucamville (France)"
   },
   "options": {
     "bac": {
@@ -196,8 +199,8 @@
     "pro_cta": "Demander un devis"
   },
   "parts": {
-    "meta_title": "Pièces détachées pour tour de potier — girelle, pédale, moteur, variateur — COMUA",
-    "meta_description": "Pièces détachées pour tours de potier : girelles, pédales, rondeaux, moto-réducteurs, variateurs, boutonnerie. Pour les tours COMUA et la plupart des tours du marché. Vendues à l'unité.",
+    "meta_title": "Pièces détachées pour tour de potier — COMUA",
+    "meta_description": "Pièces détachées pour tours de potier : girelles, pédales, rondeaux, moto-réducteurs, variateurs, boutonnerie. Pour nos tours et la plupart des tours du marché.",
     "eyebrow": "Vendues à l'unité",
     "title": "Pièces détachées pour tour de potier",
     "lead": "Pièces de rechange pour réparer ou entretenir un tour de potier : girelles, pédales, rondeaux, moto-réducteurs, variateurs et boutonnerie, vendus à l'unité. Chaque fiche indique les tours compatibles."

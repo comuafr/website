@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 
 // Toutes les images envoyées depuis l'admin vivent dans src/assets/uploads.
 // Le contenu les référence par chemin (`/src/assets/uploads/photo.webp`) ; on les
@@ -15,4 +16,9 @@ export function resolveImage(path: string): ImageMetadata {
     throw new Error(`Image introuvable : « ${path} ». Elle doit se trouver dans src/assets/uploads/.`);
   }
   return image;
+}
+
+/** Adresse d'une version JPEG de 1200 px : image de partage et données structurées des fiches. */
+export async function shareImageSrc(image: ImageMetadata): Promise<string> {
+  return (await getImage({ src: image, width: 1200, format: 'jpg' })).src;
 }

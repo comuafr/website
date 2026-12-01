@@ -98,8 +98,9 @@ const subjects = ['tour', 'piece', 'commande', 'autre'];
         <div class="py-4">
           <p class="mono text-xs uppercase tracking-[0.08em] text-ink-2">{t('contact.follow', locale)}</p>
           <p class="mt-1.5 flex gap-4">
-            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" class="link">LinkedIn</a>
-            <a href={contact.github} target="_blank" rel="noopener noreferrer" class="link">GitHub</a>
+            {contact.profiles.map(profile => (
+              <a href={profile.url} target="_blank" rel="noopener noreferrer" class="link">{profile.name}</a>
+            ))}
           </p>
         </div>
       </aside>

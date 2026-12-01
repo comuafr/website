@@ -3,8 +3,6 @@ name: "IMO SD1 speed controller"
 seoTitle: "Pottery wheel speed controller — IMO SD1"
 summary: "Replacement IMO SD1 speed controller, the one that drives the motor of our Louise and Rosa wheels."
 specs:
-  - label: "Brand"
-    value: "IMO"
   - label: "Model"
     value: "SD1"
   - label: "Power supply"

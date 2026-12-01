@@ -193,6 +193,17 @@ collections:
       - *seoTitle
       - *summary
       - { name: reference, label: Référence, widget: string, required: false }
+      - name: brand
+        label: Marque du fabricant
+        hint: À remplir seulement si la pièce vient d'un autre fabricant (par exemple IMO). Laisser vide sinon.
+        widget: string
+        required: false
+      - name: madeInFrance
+        label: Fabriquée par COMUA à l'atelier
+        hint: À cocher uniquement pour les pièces usinées ou fabriquées par COMUA. La fiche indique alors « COMUA, France » aux moteurs de recherche.
+        widget: boolean
+        default: false
+        required: false
       - *price
       - *images
       - { name: drawing, label: Plan coté, widget: image, required: false }
@@ -452,8 +463,14 @@ singletons:
           - { name: email, label: E-mail, widget: string }
           - { name: phone, label: Téléphone (format international), hint: 'Ex. +33645872339', widget: string }
           - { name: phoneDisplay, label: Téléphone (affiché), hint: 'Ex. +33 6 45 87 23 39', widget: string }
-          - { name: linkedin, label: LinkedIn, widget: string }
-          - { name: github, label: GitHub, widget: string }
+          - name: profiles
+            label: Profils en ligne
+            label_singular: Profil
+            hint: Pages officielles de COMUA ailleurs sur le web (LinkedIn, GitHub, Facebook, YouTube…). Affichées en pied de page et signalées aux moteurs de recherche.
+            widget: list
+            fields:
+              - { name: name, label: Nom affiché, widget: string }
+              - { name: url, label: Adresse, widget: string }
       - name: orders
         label: Commandes
         widget: object

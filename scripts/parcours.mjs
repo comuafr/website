@@ -240,6 +240,66 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   await home.close();
 }
 
+// ---------- Données lues par les moteurs de recherche et les assistants
+{
+  const jsonLd = page => page.$$eval('script[type="application/ld+json"]', nodes => nodes.map(node => JSON.parse(node.textContent)));
+  const mainText = async page => clean(await page.$eval('main', node => node.textContent.replace(/\s+/g, ' ')));
+  const product = async path => {
+    const page = await open(path);
+    const result = { data: (await jsonLd(page)).find(item => item['@type'] === 'Product'), text: await mainText(page) };
+    await page.close();
+    return result;
+  };
+
+  const louise = await product('/tours-de-potier/louise/');
+  check('données Louise : marque COMUA, France, pas de reprise, trois photos allégées', louise.data.brand?.name === 'COMUA' && louise.data.countryOfOrigin?.name === 'France' && louise.data.offers.hasMerchantReturnPolicy.returnPolicyCategory.endsWith('MerchantReturnNotPermitted') && louise.data.image.length === 3 && louise.data.image.every(url => /\.jpe?g$/.test(url)), JSON.stringify(louise.data).slice(0, 400));
+  const variateur = await product('/pieces-detachees/variateur-imo-sd1/');
+  check('données variateur : marque IMO, ni fabricant ni origine COMUA', variateur.data.brand?.name === 'IMO' && !variateur.data.manufacturer && !variateur.data.countryOfOrigin && (variateur.text.match(/Marque ?IMO/g) ?? []).length === 1, variateur.text.slice(0, 300));
+  const moteur = await product('/pieces-detachees/moto-reducteur-550w/');
+  check('données moto-réducteur : aucune marque ni origine affirmée', !moteur.data.brand && !moteur.data.manufacturer && !moteur.data.countryOfOrigin);
+  const girelle = await product('/pieces-detachees/girelle/');
+  check('données girelle : fabriquée par COMUA, retour sous 14 jours', girelle.data.brand?.name === 'COMUA' && girelle.data.countryOfOrigin?.name === 'France' && girelle.data.offers.hasMerchantReturnPolicy.merchantReturnDays === 14 && /Fabrication ?COMUA, à Aucamville \(France\)/.test(girelle.text));
+
+  const parts = await open('/pieces-detachees/');
+  const crumbs = (await jsonLd(parts)).filter(item => item['@type'] === 'BreadcrumbList');
+  const shown = (await all(parts, 'main nav ol li')).map(label => label.replace(/^\/ ?/, ''));
+  check('fil d’Ariane : mêmes niveaux à l’écran et dans les données', crumbs.length === 1 && crumbs[0].itemListElement.map(item => item.name).join('|') === shown.join('|') && crumbs[0].itemListElement[0].item === 'https://comua.fr/', JSON.stringify(crumbs));
+  await parts.close();
+
+  const home = await open('/');
+  const graph = (await jsonLd(home)).flatMap(item => item['@graph'] ?? [item]);
+  const profiles = await home.$$eval('footer a[data-profile]', links => links.map(link => link.getAttribute('href')));
+  check('accueil : pas de fil d’Ariane ; profils du pied de page signalés aux moteurs', !graph.some(item => item['@type'] === 'BreadcrumbList') && profiles.length >= 2 && graph.find(item => item['@type'] === 'Organization').sameAs.join('|') === profiles.join('|'));
+  await home.close();
+
+  const faq = await open('/faq/');
+  check('FAQ : garantie de 10 ans des tours de la campagne Kickstarter', (await mainText(faq)).includes('campagne Kickstarter de 2022 conservent la garantie de 10 ans'));
+  await faq.close();
+
+  // Arrivée depuis un assistant IA : l'outil d'audience est remplacé par un témoin qui note les événements.
+  const visit = async (path, referer) => {
+    const page = await browser.newPage();
+    await page.setRequestInterception(true);
+    page.on('request', request =>
+      request.url().includes('/js/umami.js')
+        ? request.respond({ status: 200, contentType: 'text/javascript', body: 'window.umami = { track: (...args) => (window.__events ??= []).push(args) };' })
+        : request.continue(),
+    );
+    // Le site d'essai est servi en http : sans cette règle, Chrome ne transmet pas l'adresse d'un site d'origine en https.
+    await page.goto(BASE + path, { waitUntil: 'networkidle0', ...(referer && { referer, referrerPolicy: 'unsafe-url' }) });
+    const events = JSON.stringify(await page.evaluate(() => window.__events ?? []));
+    await page.close();
+    return events;
+  };
+  const fromChatgpt = await visit('/', 'https://chatgpt.com/');
+  const marked = await visit('/pieces-detachees/?utm_source=chatgpt.com');
+  check('mesure : visite venue d’un assistant comptée par son nom seul', fromChatgpt === '[["visite-assistant",{"source":"chatgpt"}]]' && marked === fromChatgpt, `${fromChatgpt} ${marked}`);
+  const fromGoogle = await visit('/', 'https://www.google.com/');
+  const unknown = await visit('/?utm_source=client@example.org');
+  const prototype = await visit('/?utm_source=constructor');
+  check('mesure : rien pour un moteur classique ou un marqueur inconnu', fromGoogle === '[]' && unknown === '[]' && prototype === '[]', `${fromGoogle} ${unknown} ${prototype}`);
+}
+
 check('aucune erreur dans la console', consoleErrors.length === 0, consoleErrors.join(' | '));
 await browser.close();
 server.close();

@@ -8,14 +8,13 @@ images:
   - /src/assets/uploads/variateur-imo-sd1-bornier.jpg
 manual: https://downloads.imopc.com/sd1_instruction_manual_fr.pdf
 availability: en-stock
+brand: IMO
 type: variateurs
 fits:
   - louise
   - rosa
 order: 11
 specs:
-  - label: "Marque"
-    value: "IMO"
   - label: "Modèle"
     value: "SD1"
   - label: "Alimentation"

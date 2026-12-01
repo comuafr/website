@@ -5,7 +5,9 @@
 //  4. aucun prix n'est recopié en dur dans un texte (source unique : la fiche du produit) ;
 //  5. liste des marqueurs [À COMPLÉTER] restants (avertissement, bloquant avec --strict) ;
 //  6. les catégories de pièces sont les mêmes dans le schéma, les traductions et l'admin ;
-//  7. chaque adresse de l'ancien site (scripts/anciennes-adresses.txt) est servie ou redirigée.
+//  7. chaque adresse de l'ancien site (scripts/anciennes-adresses.txt) est servie ou redirigée ;
+//  8. données structurées lisibles ; titre (65 caractères au plus) et description (160 au plus)
+//     des pages indexables (avertissement au-delà : les moteurs les tronquent).
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -156,6 +158,26 @@ for (const path of legacy) {
   const target = redirectTarget(path);
   if (!target) errors.push(`Ancienne adresse sans contrepartie : ${path}`);
   else if (!served(target)) errors.push(`Ancienne adresse redirigée vers une page absente : ${path} → ${target}`);
+}
+
+// 8. Données structurées, titres et descriptions
+const decode = text => text.replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code))).replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+for (const page of pages) {
+  const html = readFileSync(page, 'utf8');
+  const path = page.slice(dist.length);
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      JSON.parse(json);
+    } catch {
+      errors.push(`Données structurées illisibles dans ${path}`);
+    }
+  }
+  if (/<meta name="robots" content="noindex/.test(html)) continue;
+  const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+  const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
+  if (!title || !description) errors.push(`Titre ou description absent : ${path}`);
+  if (title.length > 65) warnings.push(`Titre de ${title.length} caractères (65 au plus) : ${path}`);
+  if (description.length > 160) warnings.push(`Description de ${description.length} caractères (160 au plus) : ${path}`);
 }
 
 console.log(`${legacy.length} anciennes adresses, ${pages.length} pages, ${linkCount} liens internes, ${redirects.length} redirections, ${usedKeys.size} clés de traduction contrôlés.`);

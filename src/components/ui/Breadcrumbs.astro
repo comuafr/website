@@ -1,5 +1,7 @@
 ---
 import { t, localePath, type Locale } from '../../i18n';
+import { siteUrl } from '../../lib/site';
+import { jsonForScript } from '../../lib/normalize';
 
 interface Props {
   locale: Locale;
@@ -8,6 +10,17 @@ interface Props {
 }
 const { locale, items } = Astro.props;
 const trail = [{ label: t('nav.home', locale), href: localePath('/', locale) }, ...items];
+// Le fil d'Ariane lu par les moteurs est construit à partir de celui qui est affiché.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    ...(item.href && { item: `${siteUrl}${item.href}` }),
+  })),
+};
 ---
 
 <nav aria-label={t('a11y.breadcrumb', locale)} class="mono text-xs text-ink-2">
@@ -24,3 +37,4 @@ const trail = [{ label: t('nav.home', locale), href: localePath('/', locale) }, 
     ))}
   </ol>
 </nav>
+<script type="application/ld+json" set:html={jsonForScript(structuredData)} />

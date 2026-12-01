@@ -1,7 +1,7 @@
 ---
 title: French pottery wheel manufacturer
 subtitle: A French workshop in Aucamville (Tarn-et-Garonne) that designs, machines, welds and assembles professional pottery wheels (potter's wheels).
-description: COMUA, a French workshop in Aucamville (Tarn-et-Garonne) — design and manufacture of the Louise and Rosa professional pottery wheels, spare parts and after-sales service.
+description: COMUA, a French workshop in Aucamville (Tarn-et-Garonne) — design and manufacture of the Louise and Rosa pottery wheels, spare parts and after-sales service.
 ---
 
 ## COMUA at a glance

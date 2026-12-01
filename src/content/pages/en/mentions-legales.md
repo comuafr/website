@@ -13,7 +13,7 @@ The information collected through the contact form and the order form is intende
 
 ## Cookies and audience measurement
 
-This website sets no advertising or tracking cookies. Audience measurement is carried out without cookies and without personal data. The contents of your order in progress are kept only in your browser, and are sent to COMUA only when you submit your request.
+This website sets no advertising or tracking cookies. Audience measurement is carried out without cookies and without personal data. When a visit comes from an AI assistant (ChatGPT, Claude, Gemini…), only the name of that assistant is recorded. The contents of your order in progress are kept only in your browser, and are sent to COMUA only when you submit your request.
 
 ## Liability
 

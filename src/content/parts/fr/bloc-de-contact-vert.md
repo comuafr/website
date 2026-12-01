@@ -6,6 +6,7 @@ price: 2.5
 images:
   - /src/assets/uploads/bloc-de-contact-vert.jpg
 availability: en-stock
+brand: IMO
 type: boutonnerie
 fits:
   - louise

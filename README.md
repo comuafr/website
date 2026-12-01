@@ -128,6 +128,8 @@ src/scripts/basket.ts    panier du bon de commande (localStorage)
 src/layouts/BaseLayout.astro   en-tête HTML, SEO, politique de sécurité (CSP)
 scripts/check-site.mjs   contrôles après build
 scripts/parcours.mjs     parcours du site construit dans Chrome (`npm run parcours`) : commande, pièces, avis…
+src/lib/assistants.ts    assistants IA dont les arrivées sont comptées (événement `visite-assistant`)
+tasks/visibilite.md      point de départ et relevés mensuels de la visibilité (Google, assistants)
 scripts/anciennes-adresses.txt   adresses de l'ancien site : chacune doit rester servie ou redirigée
 public/images/products/  anciennes adresses d'images, conservées pour le référencement (ne rien y ajouter)
 ```
@@ -142,6 +144,10 @@ public/images/products/  anciennes adresses d'images, conservées pour le réfé
   les traductions. Trois formes : choix obligatoire (bac acier ou plastique), case à cocher
   (option gratuite), champ libre (diamètre). Une clé `options.<id>.help` ajoute une précision
   sous la case à cocher (perçage : entraxe et têtes de vis par défaut).
+- **la marque et l'origine d'une pièce** : champs « Marque du fabricant » et « Fabriquée par COMUA à
+  l'atelier » de la fiche. Sans l'un ni l'autre, la fiche n'affirme rien aux moteurs de recherche.
+- **un profil en ligne** (LinkedIn, YouTube…) : Réglages → Coordonnées → Profils en ligne ; il
+  apparaît en pied de page et dans les données lues par les moteurs.
 - **une page ou une adresse** : `src/i18n/routes.json` ; si une adresse change, ajouter l'ancienne
   dans `public/_redirects`.
 

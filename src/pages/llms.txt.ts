@@ -19,7 +19,7 @@ export const GET: APIRoute = async () => {
   const product = (item: Product) => {
     const specs = specRows(item, 'fr').map(row => `${row.label} : ${row.value}`).join(' ; ');
     const manual = item.manual ? ` Notice : ${item.manual.startsWith('/') ? link(item.manual) : item.manual}` : '';
-    return `- [${item.name}](${link(item.path)}) — **${formatPrice(item.price, 'fr')} TTC**. ${item.summary} ${specs}.${manual}`;
+    return `- [${item.name}](${link(item.path)}) — **${formatPrice(item.price, 'fr')} TTC**. ${item.summary}${specs ? ` ${specs}.` : ''}${manual}`;
   };
 
   const compatibility = (slug: string) => {
@@ -93,6 +93,8 @@ ${english.join('\n')}
 - [Pottery wheels](${link(localePath('/tours-de-potier/', 'en'))})
 - [Spare parts](${link(localePath('/pieces-detachees/', 'en'))})
 - [FAQ](${link(localePath('/faq/', 'en'))})
+- [About the workshop](${link(localePath('/a-propos/', 'en'))})
+- [Customer reviews](${link(localePath('/avis/', 'en'))})
 `;
 
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

@@ -135,6 +135,38 @@ Mise en ligne :
       (page d'avis en français et en anglais, accueil, fiches girelle, pédale et Louise,
       plan du site, `llms.txt` : 17 contrôles réussis, aucune erreur dans la console)
 
+## Visibilité sur Google et dans les assistants IA (plan validé le 01/12/2026)
+
+Point de départ, questions test et relevés mensuels : `tasks/visibilite.md`.
+Décisions du propriétaire : priorité aux particuliers, aux ateliers/écoles/associations et aux pièces
+pour toutes marques ; pas de publicité avant le bilan à trois mois ; autres marques citées
+factuellement dans les guides ; grille de frais de port publiée ; une vidéo par mois ; garantie de
+10 ans maintenue pour les tours de la campagne Kickstarter.
+
+Lot 1 — corrections
+- [x] Données produit : marque et origine par pièce (plus de « COMUA, France » sur les pièces d'un
+      autre fabricant), photos allégées, politique de retour des tours
+- [x] Fil d'Ariane dans les données de toutes les pages, construit à partir de celui affiché
+- [x] Titres et descriptions trop longs raccourcis ; contrôle de longueur dans `npm run check`
+- [x] Garantie de 10 ans des tours de la campagne Kickstarter : FAQ et contrat de garantie
+- [x] Profils en ligne modifiables dans l'admin ; deux défauts de `llms.txt` corrigés
+- [ ] Grille de frais de port (tarifs attendus du propriétaire)
+- [ ] Marque, référence et origine de chaque pièce (à confirmer par le propriétaire ; seule la
+      girelle est déclarée fabriquée par COMUA, quatre pièces sont déclarées IMO)
+- Écarté : balisage des avis sur les fiches (sans note, Google le signalerait en erreur) ; liens
+  dans les réponses de la FAQ (la page en porte déjà)
+
+Lot 5 — mesure
+- [x] Événement `visite-assistant` : nom de l'assistant seulement ; phrase dans les mentions légales
+
+À suivre
+- [ ] Lot 2 : rubrique Guides, puis un guide toutes les deux semaines (pédale, girelle et ergots,
+      choix d'un tour, pannes, prix, moteur et variateur)
+- [ ] Lot 4 : bloc « Ils en parlent » ; lot 3 : page ateliers, écoles et associations
+- [ ] Chantier A (propriétaire) : Search Console, Bing, fiche Google — liste dans `tasks/visibilite.md`
+- [ ] Chantier C (propriétaire, textes préparés) : avis Google, comparatifs, annuaires, presse, vidéos
+- [ ] Bilan à trois mois (début mars 2027) et décision sur la publicité
+
 ## Bilan (29/11/2026)
 
 - 33 pages (82 avant) ; 2 langues ; 0 erreur `astro check` ; `npm run check` passe

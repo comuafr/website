@@ -13,7 +13,7 @@ Les informations recueillies via le formulaire de contact et le bon de commande 
 
 ## Cookies et mesure d'audience
 
-Ce site ne dépose aucun cookie publicitaire ou de traçage. La mesure d'audience est réalisée sans cookie et sans donnée personnelle. Le contenu de votre commande en cours est conservé uniquement dans votre navigateur, et n'est transmis à COMUA qu'au moment où vous envoyez votre demande.
+Ce site ne dépose aucun cookie publicitaire ou de traçage. La mesure d'audience est réalisée sans cookie et sans donnée personnelle. Lorsqu'une visite provient d'un assistant IA (ChatGPT, Claude, Gemini…), seul le nom de cet assistant est enregistré. Le contenu de votre commande en cours est conservé uniquement dans votre navigateur, et n'est transmis à COMUA qu'au moment où vous envoyez votre demande.
 
 ## Responsabilité
 

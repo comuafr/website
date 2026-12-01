@@ -71,7 +71,10 @@
     "warranty_terms": "View the warranty terms",
     "free_options": "Free options",
     "manual": "Download the manual (PDF, in French)",
-    "reviews_title": "Reviews of this product"
+    "reviews_title": "Reviews of this product",
+    "brand": "Brand",
+    "made_by": "Made by",
+    "made_by_value": "COMUA, in Aucamville (France)"
   },
   "options": {
     "bac": {
@@ -196,8 +199,8 @@
     "pro_cta": "Ask for a quote"
   },
   "parts": {
-    "meta_title": "Pottery wheel spare parts — wheel head, foot pedal, motor, speed controller — COMUA",
-    "meta_description": "Spare parts for pottery wheels: wheel heads, foot pedals, batts, geared motors, speed controllers, buttons. For COMUA wheels and most wheels on the market. Sold individually.",
+    "meta_title": "Pottery wheel spare parts: wheel head, pedal, motor — COMUA",
+    "meta_description": "Spare parts for pottery wheels: wheel heads, foot pedals, batts, geared motors, speed controllers, buttons. For our wheels and most wheels on the market.",
     "eyebrow": "Sold individually",
     "title": "Pottery wheel spare parts",
     "lead": "Replacement parts to repair or maintain a pottery wheel: wheel heads, foot pedals, batts, geared motors, speed controllers and buttons, sold individually. Each part's page lists the compatible wheels."

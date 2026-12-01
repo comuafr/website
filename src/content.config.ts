@@ -45,6 +45,10 @@ const wheelShared = { ...shared, model: z.string(), plansUrl: optionalText, warr
 const partShared = {
   ...shared,
   reference: optionalText,
+  // Marque d'un autre fabricant (IMO…) ; `madeInFrance` : pièce fabriquée par COMUA à l'atelier.
+  // Sans l'un ni l'autre, la fiche n'affirme ni marque ni origine.
+  brand: optionalText,
+  madeInFrance: z.boolean().default(false),
   type: z.enum(partTypes),
   fits: list(z.string()),
   otherBrands: list(z.string()),

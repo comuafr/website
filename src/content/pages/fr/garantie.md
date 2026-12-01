@@ -1,12 +1,14 @@
 ---
 title: Contrat de garantie commerciale
 subtitle: Garantie de 5 ans des tours de potier COMUA Louise et Rosa.
-description: Conditions de la garantie commerciale de 5 ans des tours de potier COMUA Louise et Rosa — ce qu'elle couvre, comment la mettre en œuvre, et rappel des garanties légales.
+description: Garantie commerciale de 5 ans des tours de potier COMUA Louise et Rosa — ce qu'elle couvre, comment la mettre en œuvre, rappel des garanties légales.
 ---
 
 ## 1. Objet et durée
 
 COMUA (le « garant », identifié ci-dessus) garantit les tours de potier Louise et Rosa qu'il fabrique pendant cinq ans à compter de leur livraison. Cette garantie commerciale est accordée sans supplément de prix à l'acheteur du tour.
+
+Les tours acquis pendant la campagne de financement participatif Kickstarter de 2022 conservent la durée de garantie de dix ans annoncée lors de cette campagne.
 
 ## 2. Ce que couvre la garantie
 

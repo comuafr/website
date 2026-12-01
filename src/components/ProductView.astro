@@ -14,6 +14,7 @@ import { specRows, type Product } from '../lib/catalog';
 import { getHome, settings, siteUrl } from '../lib/site';
 import { jsonForScript } from '../lib/normalize';
 import { reviewsFor } from '../lib/reviews';
+import { shareImageSrc } from '../lib/images';
 
 // Vue commune aux fiches tour et aux fiches pièce. Les blocs propres à chaque
 // famille (badges de compatibilité, pièces associées…) arrivent par les slots.
@@ -41,53 +42,53 @@ const schemaAvailability = {
   indisponible: 'https://schema.org/OutOfStock',
 }[product.availability];
 
+// Marque et origine : seuls les tours et les pièces que COMUA fabrique portent sa marque et
+// « France ». Une pièce d'un autre fabricant porte la sienne ; sans information, rien n'est affirmé.
+const part = product.kind === 'part' ? product : undefined;
+const ownMake = !part || part.madeInFrance;
+const brand = ownMake ? settings.company.name : part?.brand;
+const returnsUrl = `${siteUrl}${localePath('/politique-retours/', locale)}`;
+
 const structuredData = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Product',
-      name: product.name,
-      description: product.summary,
-      image: `${siteUrl}${mainImage.src}`,
-      sku: product.kind === 'part' && product.reference ? product.reference : product.slug,
-      category: section.label,
-      countryOfOrigin: { '@type': 'Country', name: 'FR' },
-      ...(product.weightKg && { weight: { '@type': 'QuantitativeValue', value: product.weightKg, unitCode: 'KGM' } }),
-      brand: { '@type': 'Brand', name: settings.company.name },
-      manufacturer: { '@id': `${siteUrl}/#organization` },
-      offers: {
-        '@type': 'Offer',
-        price: product.price,
-        priceCurrency: 'EUR',
-        itemCondition: 'https://schema.org/NewCondition',
-        availability: schemaAvailability,
-        url,
-        seller: { '@id': `${siteUrl}/#organization` },
-        // Pièces : 14 jours, retour aux frais du client (page Retours). Les tours ne sont pas repris.
-        ...(!isWheel && {
-          hasMerchantReturnPolicy: {
-            '@type': 'MerchantReturnPolicy',
-            applicableCountry: 'FR',
+  '@type': 'Product',
+  name: product.name,
+  description: product.summary,
+  image: await Promise.all(product.images.map(async image => `${siteUrl}${await shareImageSrc(image)}`)),
+  sku: part?.reference ?? product.slug,
+  category: section.label,
+  ...(product.weightKg && { weight: { '@type': 'QuantitativeValue', value: product.weightKg, unitCode: 'KGM' } }),
+  ...(brand && { brand: { '@type': 'Brand', name: brand } }),
+  ...(ownMake && {
+    manufacturer: { '@id': `${siteUrl}/#organization` },
+    countryOfOrigin: { '@type': 'Country', name: 'France' },
+  }),
+  offers: {
+    '@type': 'Offer',
+    price: product.price,
+    priceCurrency: 'EUR',
+    itemCondition: 'https://schema.org/NewCondition',
+    availability: schemaAvailability,
+    url,
+    seller: { '@id': `${siteUrl}/#organization` },
+    // Tours : fabriqués sur commande, sans reprise. Pièces : 14 jours, retour aux frais du client.
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'FR',
+      merchantReturnLink: returnsUrl,
+      ...(isWheel
+        ? { returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' }
+        : {
             returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
             merchantReturnDays: 14,
             returnMethod: 'https://schema.org/ReturnByMail',
             returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-          },
-        }),
-        ...(warrantyYears && {
-          warranty: { '@type': 'WarrantyPromise', durationOfWarranty: { '@type': 'QuantitativeValue', value: warrantyYears, unitCode: 'ANN' } },
-        }),
-      },
+          }),
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { name: t('nav.home', locale), item: `${siteUrl}${localePath('/', locale)}` },
-        { name: section.label, item: `${siteUrl}${localePath(section.frPath, locale)}` },
-        { name: product.name, item: url },
-      ].map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
-    },
-  ],
+    ...(warrantyYears && {
+      warranty: { '@type': 'WarrantyPromise', durationOfWarranty: { '@type': 'QuantitativeValue', value: warrantyYears, unitCode: 'ANN' } },
+    }),
+  },
 };
 ---
 

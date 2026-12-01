@@ -55,6 +55,9 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   de `src/content.config.ts`, relancer avec `npx astro dev --force`. Constaté aussi le 01/12/2026
   après la modification de deux fiches suivie d'un `npm run check` pendant que l'aperçu tournait :
   l'aperçu servait encore l'ancien texte. Contrôler l'aperçu après chaque changement de contenu.
+- **Mesurer avant d'affirmer où le site se classe.** Le 01/12/2026, un moteur généraliste plaçait le
+  site en tête sur « fabriqué en France » ; l'export Search Console a montré qu'il en est absent
+  sur Google. Les positions se lisent dans la Search Console, pas dans un autre index.
 - **Une restriction décidée par le propriétaire doit suivre la promesse partout.** Garantie limitée
   à la France (30/11/2026) : la mention « Garantie 5 ans » a dû être précisée sur l'accueil, la FAQ et
   les pages anglaises, car une publicité plus large que le contrat engage le garant (art. L. 217-21).
