@@ -45,7 +45,7 @@ specs:
   - label: Dimensions
     value: 50 × 50 × 50 cm
   - label: Hauteur
-    value: Réglable par quatre pieds
+    value: Réglable par quatre pieds ; hauteur de girelle adaptée à la commande
   - label: Entretien
     value: Entièrement démontable — clé de 13 fournie pour la girelle, tournevis Torx pour le carter ; visserie métrique standard
   - label: Fabrication
@@ -64,7 +64,7 @@ specs:
 
 ### Fabriqué à la demande
 
-Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. La couleur et la personnalisation se décident avec vous par téléphone au moment de la commande.
+Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. La plupart des cotes peuvent être adaptées, notamment la hauteur de la girelle : elles se décident avec vous par téléphone au moment de la commande, comme la couleur.
 
 ### Options
 

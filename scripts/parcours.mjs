@@ -311,7 +311,7 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   const comparison = await open(links.find(href => href.includes('professionnel')));
   const comparisonText = await mainText(comparison);
   check('comparatif : prix lus dans le catalogue, aucun repère non remplacé', comparisonText.includes('1 449 €') && comparisonText.includes('1 559 €') && comparisonText.includes('390 €') && !comparisonText.includes('{prix:'), comparisonText.slice(0, 200));
-  check('comparatif : sept tableaux, sources en fin d’article, vidéo de la mesure', (await count(comparison, 'article .prose table')) === 7 && (await count(comparison, 'article .prose a[href^="https://"]')) >= 20 && (await count(comparison, 'article .prose a[href*="youtube.com/watch"]')) === 1);
+  check('comparatif : onze tableaux, sources en fin d’article, vidéo de la mesure', (await count(comparison, 'article .prose table')) === 11 && (await count(comparison, 'article .prose a[href^="https://"]')) >= 20 && (await count(comparison, 'article .prose a[href*="youtube.com/watch"]')) === 1);
   await comparison.close();
   const comparisonMobile = await open(links.find(href => href.includes('professionnel')), { mobile: true });
   check('comparatif sur mobile : pas de débordement horizontal', await fits(comparisonMobile));

@@ -27,7 +27,7 @@ specs:
   - label: Dimensions
     value: 50 × 50 × 50 cm
   - label: Height
-    value: Adjustable via four feet
+    value: Adjustable via four feet; wheel-head height adapted to order
   - label: Maintenance
     value: Fully dismountable — 13 mm spanner supplied for the wheel head, Torx screwdriver for the casing; standard metric fasteners
   - label: Manufacture
@@ -46,7 +46,7 @@ specs:
 
 ### Made to order
 
-Each wheel is made to order in our Aucamville workshop. The colour and any customisation are agreed with you by phone when you order.
+Each wheel is made to order in our Aucamville workshop. Most dimensions can be adapted, in particular the height of the wheel head: they are agreed with you by phone when you order, as is the colour.
 
 ### Options
 

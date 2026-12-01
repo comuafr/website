@@ -65,7 +65,7 @@ Rosa reprend l'ensemble des caractéristiques du [tour Louise](/tours-de-potier/
 
 ### Fabriqué à la demande
 
-Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. La couleur et la personnalisation se décident avec vous par téléphone au moment de la commande.
+Chaque tour est fabriqué sur commande dans notre atelier d'Aucamville. La plupart des cotes peuvent être adaptées, notamment la hauteur de la girelle : elles se décident avec vous par téléphone au moment de la commande, comme la couleur.
 
 ### Options
 

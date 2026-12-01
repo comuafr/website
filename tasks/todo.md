@@ -182,7 +182,10 @@ Lot 2 — guides
       chiffres publiés par les fabricants et vendeurs (relevés le 01/12/2026, sources en fin
       d'article), couple mesuré par l'atelier, prix des pièces, garantie, panne ; prix COMUA lus
       dans le catalogue (`{prix:…}`) ; relu par le propriétaire le 01/12/2026 (méthode de mesure
-      confirmée, mention du RK3D retirée, réparation par le client ou tout électricien ou mécanicien)
+      confirmée, mention du RK3D retirée, réparation par le client ou tout électricien ou mécanicien) ;
+      complété à sa demande d'après les critères du guide du Bol : vitesse, poids, dimensions,
+      hauteur, girelle et ergots, bac, siège, personnalisation et délai (chiffres recontrôlés sur
+      les pages d'origine)
 - [x] Fiches Louise et Rosa : couple mesuré (environ 20 N·m) et niveau sonore (52 dB)
 - [x] Option « Tour livré sans girelle » sur Louise et Rosa : 100 € de moins (montant dans les
       Réglages), pour monter une girelle de 350 mm achetée séparément ; elle écarte les options de

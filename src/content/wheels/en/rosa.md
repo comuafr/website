@@ -49,7 +49,7 @@ Rosa shares all the features of the [Louise wheel](/en/pottery-wheels/louise/):
 
 ### Made to order
 
-Each wheel is made to order in our Aucamville workshop. The colour and any customisation are agreed with you by phone when you order.
+Each wheel is made to order in our Aucamville workshop. Most dimensions can be adapted, in particular the height of the wheel head: they are agreed with you by phone when you order, as is the colour.
 
 ### Options
 

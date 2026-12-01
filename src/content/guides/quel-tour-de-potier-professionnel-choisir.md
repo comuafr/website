@@ -36,6 +36,20 @@ Nous fabriquons des tours de potier : ce comparatif n'est donc pas neutre, et no
 
 Nos tours acceptent aussi une girelle de 350 mm pour axe de 25 mm. Nous n'en fabriquons pas : le tour se commande alors sans girelle, à prix réduit, et la girelle s'achète séparément.
 
+## Vitesse, poids et dimensions
+
+| Tour | Vitesse | Poids | Dimensions |
+|---|---|---|---|
+| COMUA Louise | 0 à 290 tr/min | 35 kg | 500 × 500 × 500 mm |
+| COMUA Rosa, siège intégré | 0 à 290 tr/min | 45 kg | Celles de Louise, siège en plus |
+| Shimpo RK-3E | 0 à 250 tr/min | 42,5 kg | 600 × 702 × 580 mm |
+| Shimpo Whisper-T | 0 à 250 tr/min | 43 kg | 750 × 572 × 580 mm |
+| Shimpo RK-55 | 0 à 250 tr/min | 23 kg | 560 × 720 × 540 mm |
+| Solargil TE9 | 0 à 300 tr/min | 40 kg | 565 × 650 mm, hauteur de 375 à 530 mm |
+| Como Europe 2 | 0 à 300 tr/min | 60 kg | 815 × 450 × 600 mm |
+| Rohde HMT 600 | 0 à 250 tr/min | 54 kg | 700 × 1 220 à 1 330 × 770 à 900 mm |
+| Vevor 25 cm | 0 à 300 tr/min | 14,9 kg brut | Non précisées ; colis de 59 × 46 × 42 cm |
+
 ## La puissance ne dit pas tout : le couple
 
 Les watts indiquent ce que le moteur consomme. Ce que l'on sent sous les mains quand on centre, c'est le **couple** : la force avec laquelle la girelle continue de tourner quand on appuie sur la terre, surtout à basse vitesse.
@@ -82,6 +96,45 @@ C'est pourquoi nous n'annonçons pas de capacité de centrage, et que nous publi
 
 Ces chiffres ne sont pas mesurés dans les mêmes conditions et ne se comparent pas au décibel près. À l'oreille, nos clients jugent nos tours silencieux ; ils le sont objectivement moins qu'un Shimpo Whisper, dont l'entraînement direct n'a ni réducteur ni courroie.
 
+## Hauteur de travail, sens de rotation et pédale
+
+Tous les tours comparés tournent dans les deux sens et se commandent par une pédale. La hauteur de travail, elle, diffère.
+
+| Tour | Hauteur annoncée |
+|---|---|
+| COMUA Louise et Rosa | Réglable par quatre pieds ; la hauteur de la girelle se fixe avec le client à la commande |
+| Shimpo RK-3E | Pieds réglables sur 4 positions |
+| Shimpo Whisper-T | Pieds réglables en hauteur |
+| Shimpo RK-55 | Non précisée |
+| Solargil TE9 | Hauteur de 375 à 530 mm |
+| Como Europe 2 | Hauteur totale de 600 mm |
+| Rohde HMT 600 | Hauteur de travail de 530 à 660 mm, piétement réglable sans outil |
+| Vevor 25 cm | Non précisée |
+
+## Girelle, bac et siège
+
+| Tour | Girelle et ergots | Bac | Siège |
+|---|---|---|---|
+| COMUA Louise et Rosa | Aluminium, démontable ; lisse, striée ou à ergots sans supplément | Acier ou plastique au choix, démontable | Intégré sur Rosa |
+| Shimpo RK-3E | Non percée ; perçage et tétons de centrage pour 24 € chez un revendeur | En deux parties | Non précisé |
+| Shimpo Whisper-T | Non percée ; même option à 24 € | Non précisé | Non précisé |
+| Shimpo RK-55 | Même option de perçage à 24 € | En deux parties | Non précisé |
+| Solargil TE9 | Inox, trous à 255 mm d'entraxe pour les rondeaux | Plastique, démontable sans outil | En option |
+| Como Europe 2 | Acier, démontable | PVC | Vendu séparément, 146,40 € |
+| Rohde HMT 600 | Trous taraudés pour vis à téton | Démontable, avec écoulement | Variante avec siège |
+| Vevor 25 cm | Non précisé | ABS, détachable | Non précisé |
+
+## Personnalisation et délai
+
+| Tour | Personnalisation annoncée | Délai annoncé |
+|---|---|---|
+| COMUA Louise et Rosa | Fabriqués sur commande : la plupart des cotes se décident avec le client, notamment la hauteur de la girelle ; couleur, bac et girelle au choix | Indiqué sur la fiche de chaque tour |
+| Solargil TE9 | Autres vitesses et perçage sur demande ; rondeaux, trusquin et siège en option | 4 à 5 semaines environ |
+| Rohde HMT 600 | Siège et tablette en option | 2 à 3 semaines environ |
+| Shimpo RK-3E, Whisper-T, RK-55 | Perçage de la girelle chez un revendeur | En stock ou en rupture selon le modèle, le jour du relevé |
+| Como Europe 2 | Non précisée | Non précisé |
+| Vevor 25 cm | Couleur, taille et puissance au choix | Selon le stock |
+
 ## La garantie et le lieu de fabrication
 
 | Tour | Garantie annoncée | Fabrication annoncée |
@@ -123,6 +176,7 @@ Une pédale, une girelle ou un moteur se remplacent un jour. Voici les prix que 
 - **Pour découvrir le tournage à petit prix**, un tour d'entrée de gamme à moins de 200 € suffit pour de petites pièces. Son couple est faible, et nous ne lui avons trouvé aucune pièce détachée en ligne.
 - **Si le silence passe avant tout**, regardez les tours à entraînement direct.
 - **Pour de grosses pièces**, comparez le couple plutôt que les watts, et essayez le tour quand c'est possible.
+- **Pour le confort**, vérifiez la hauteur de la girelle par rapport à votre siège et à votre taille : c'est une cote que nous fixons avec vous à la commande.
 - **Pour un atelier, une école ou une association**, comptez ce que coûtera le tour sur dix ans : le prix des pièces, la durée de la garantie, et le temps pendant lequel un tour en panne reste immobilisé.
 
 Nos tours [Louise](/tours-de-potier/louise/) et [Rosa](/tours-de-potier/rosa/) sont faits pour ce dernier cas. Ils ne sont pas les plus silencieux, et leur girelle d'origine fait 295 mm ; pour une girelle de 350 mm, il faut l'acheter séparément. Ils ont le couple le plus élevé que nous ayons mesuré, une garantie de cinq ans, et ils se réparent pièce par pièce.
@@ -134,7 +188,7 @@ Pages consultées le 1er décembre 2026.
 - Shimpo, fiches du fabricant Nidec : [RK-3E](https://www.nidec.com/en/nidec-drivetechnology/product/search/category/B110/M101/S100/bNSCJ-RK-3E), [RK-55](https://www.nidec.com/en/nidec-drivetechnology/product/search/category/B110/M101/S100/dNSCJ-RK-55), [Whisper-T](https://www.nidec.com/en/nidec-drivetechnology/product/search/category/B110/M101/S100/eNSCJ-WHISPER-T).
 - Ceradel : [RK-3E](https://www.ceradel.fr/products/tour-shimpo-rk-3e), [RK-55](https://www.ceradel.fr/products/tour-shimpo-rk-55), [Whisper-T](https://www.ceradel.fr/products/tour-shimpo-whisper-t), [Rohde HMT 600](https://www.ceradel.fr/products/tour-hmt600-rohde), [girelle de 300 mm](https://www.ceradel.fr/products/girelle-sans-ergot-300mm-rk55-whisper-rk3d), [girelle de 350 mm](https://www.ceradel.fr/products/girelle-sans-ergot-350mm-rk3e), [conditions de vente](https://www.ceradel.fr/policies/terms-of-service).
 - Cigale et Fourmi : [RK-3E](https://www.cigaleetfourmi.fr/tours/179-tour-shimpo-rk3e.html), [RK-55](https://www.cigaleetfourmi.fr/tours/182-tour-shimpo-rk55.html), [Whisper-T](https://www.cigaleetfourmi.fr/tours/180-tour-shimpo-whisper-t.html), [Rohde HMT 600](https://www.cigaleetfourmi.fr/tours/4113-tour-de-potier-rohde-hmt-600-avec-inverseur.html), [pédale du RK-55](https://www.cigaleetfourmi.fr/tours/2742-pedale-pour-tour-shimpo-rk55.html), [potentiomètre de pédale](https://www.cigaleetfourmi.fr/tours/4124-potentiometre-pedale-de-tour-shimpo-rk3e-rk3d-whispert.html), [girelle de 300 mm](https://www.cigaleetfourmi.fr/girelle-potier/3627-girelle-shimpo-rk55-rk3d-whisper-sans-teton-centrage.html), [girelle de 350 mm](https://www.cigaleetfourmi.fr/outils-de-tournage/5425-girelle-shimpo-rk3e-sans-teton-centrage-350-mm.html), [platine du RK-55](https://www.cigaleetfourmi.fr/tours/3621-platine-de-commande-tour-shimpo-rk55.html), [platine du RK-3E](https://www.cigaleetfourmi.fr/tours/3585-platine-de-commande-tour-shimpo-rk3e-rk3d.html), [conditions de vente](https://www.cigaleetfourmi.fr/content/3-conditions-generales-de-ventes).
-- Como Céramique : [Europe 2](https://www.como-ceramique.com/tour-de-potier/2315-tour-como-europe-sans-siege.html), [RK-3E](https://www.como-ceramique.com/tour-de-potier/2300-tour-shimpo-rk3e.html), [conditions de vente](https://www.como-ceramique.com/content/13-conditions-generales-de-vente-cgv-pour-les-particuliers).
+- Como Céramique : [Europe 2](https://www.como-ceramique.com/tour-de-potier/2315-tour-como-europe-sans-siege.html), [siège de l'Europe 2](https://www.como-ceramique.com/accessoires/2306-siege-tour-como-europe-2-6515100001.html), [RK-3E](https://www.como-ceramique.com/tour-de-potier/2300-tour-shimpo-rk3e.html), [conditions de vente](https://www.como-ceramique.com/content/13-conditions-generales-de-vente-cgv-pour-les-particuliers).
 - Solargil : [TE9](https://solargil.com/tours-et-accessoires/tour-solargil-te-9-weely), [pédale du TE9](https://solargil.com/tours-et-accessoires/pedale-en-acier-avec-cordon-pour-te9-et-kaleos-f55), [conditions de vente](https://solargil.com/content/cgv).
 - Rohde : [HMT 600](https://www.rohde.eu/fr/arts-and-crafts/produits/machines-et-equipements/tour-de-potier-hmt-600).
 - Vevor : [tour de 25 cm](https://www.vevor.fr/machine-ceramique-c_11146/vevor-25cm-280w-electrique-roue-de-poterie-tour-de-potier-ceramique-bricolage-p_010448099761), [retours et garantie](https://www.vevor.fr/pages/return-policy).
