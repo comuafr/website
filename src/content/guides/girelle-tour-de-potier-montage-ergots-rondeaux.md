@@ -10,7 +10,7 @@ faqs:
   - q: Quel est l'entraxe des ergots d'une girelle ?
     a: Il dépend du fabricant. Nos girelles et nos rondeaux sont percés à 250 mm par défaut ; beaucoup de rondeaux du commerce le sont à 254 mm, soit 10 pouces. Mesurez la distance entre les centres des deux trous avant d'acheter, ou demandez-nous un perçage à la cote de votre matériel.
   - q: Ma girelle est dure à retirer, que faire ?
-    a: Desserrez d'abord la vis de blocage, puis tirez la girelle bien droite, sans la faire basculer. Au remontage, mettez un peu de lubrifiant sur l'axe. L'ajustement entre l'alésage en bronze et l'axe en inox est parfois serré.
+    a: Desserrez d'abord la vis de blocage, puis tirez la girelle droit vers le haut, en la tenant fermement à deux mains. Si elle résiste, faire tourner le tour à vitesse minimale pendant que vous tirez peut aider. Ne forcez jamais sur un côté plus que sur l'autre, l'alésage se déformerait. Au remontage, un peu de lubrifiant sur l'axe facilite l'opération.
   - q: Peut-on commander un rondeau sans trou, ou d'un autre diamètre ?
     a: Oui. Nos rondeaux font 300 mm par défaut, avec deux trous de 10 mm espacés de 250 mm. Ils peuvent être livrés sans trou, avec un autre perçage ou dans un autre diamètre ; au-delà de 500 mm, nous établissons un devis.
 ---
@@ -31,11 +31,20 @@ Voici comment est faite la nôtre.
 
 ## Monter et démonter la girelle
 
+### Montage
+
 1. Présentez la girelle bien droite au-dessus de l'axe, sa vis de blocage en face du méplat de l'axe.
 2. Glissez l'alésage sur l'axe. L'ajustement est parfois serré : un peu de lubrifiant sur l'axe aide.
 3. Enfoncez-la bien à fond, c'est ce qui assure son alignement. Si elle résiste, posez une planche au centre pour protéger l'aluminium et donnez un coup de maillet.
 4. Serrez la vis de blocage sur le méplat, avec la clé de 13 fournie.
-5. Pour la retirer, desserrez la vis de blocage, puis tirez la girelle bien droite, sans la faire basculer.
+
+### Démontage
+
+1. Desserrez la vis de blocage.
+2. Tirez la girelle droit vers le haut, en la tenant fermement à deux mains.
+3. Si elle résiste, faites tourner le tour à vitesse minimale, vis de blocage desserrée, et tirez droit vers le haut en maintenant fermement la girelle entre vos mains : cela aide parfois.
+
+**Ne rentrez et ne sortez jamais la girelle de travers, en forçant sur un côté plus que sur l'autre.** L'alésage risque de se déformer. Il peut être repris à l'atelier, mais ce dommage n'est pas couvert par la garantie.
 
 ## Ergots et rondeaux : comment ils s'assemblent
 
