@@ -150,7 +150,9 @@ Lot 1 — corrections
 - [x] Titres et descriptions trop longs raccourcis ; contrôle de longueur dans `npm run check`
 - [x] Garantie de 10 ans des tours de la campagne Kickstarter : FAQ et contrat de garantie
 - [x] Profils en ligne modifiables dans l'admin ; deux défauts de `llms.txt` corrigés
-- [ ] Grille de frais de port (tarifs attendus du propriétaire)
+- [x] Frais de livraison affichés (fiches, FAQ, CGV, bon de commande, `llms.txt`) : pièces au tarif
+      Mondial Relay ; tours par transporteur, environ 150 € dont la moitié prise en charge par COMUA,
+      la totalité à partir de deux tours
 - [x] Marque et origine de chaque pièce, confirmées par le propriétaire : girelle et rondeau
       fabriqués à l'atelier ; variateur et boutonnerie IMO ; pédale, bac de dépannage et moteur
       importés (rien n'est affirmé sur leur fiche)

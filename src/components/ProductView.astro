@@ -130,7 +130,7 @@ const structuredData = {
         <div class="mt-6">
           <AddToOrder locale={locale} product={product} />
         </div>
-        <p class="help mt-4">{getHome(locale).shipping_note}</p>
+        <p class="help mt-4" data-shipping>{isWheel ? getHome(locale).shipping_wheels : getHome(locale).shipping_parts}</p>
         <p class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
           {product.manual && (
             <a

@@ -21,8 +21,8 @@ faqs:
     a: Oui. Les plans FreeCAD complets sont publiés sur GitHub (github.com/comuafr/Louise). La licence autorise l'usage personnel non commercial — fabriquer son propre tour pour soi-même, ou partager les plans à des fins éducatives.
   - q: Les tours conviennent-ils à un usage en école ou en formation ?
     a: Oui, les tours sont conçus pour un usage professionnel intensif. La rotation réversible, le variateur progressif et la conception robuste les rendent adaptés aux ateliers pédagogiques. Pour une commande en quantité (école d'art, atelier associatif), contactez-nous pour un devis.
-  - q: Comment se passe la livraison d'un tour de 35 ou 45 kg ?
-    a: Les pièces légères (girelle, pédale, bac, rondeaux) partent en colis standard. Pour les tours Louise (35 kg) et Rosa (45 kg), le poids et l'encombrement dépassent les limites des relais — la livraison se fait par messagerie spécialisée, ou par retrait à l'atelier. Nous livrons en France ; pour un pays frontalier, contactez-nous avant de commander. Les frais de port vous sont confirmés par e-mail avant tout paiement.
+  - q: Combien coûte la livraison d'un tour ou d'une pièce ?
+    a: Les pièces détachées sont expédiées par Mondial Relay, au tarif du transporteur selon le poids du colis. Les tours Louise (35 kg) et Rosa (45 kg) dépassent les limites des relais — ils sont livrés par transporteur, sur devis, pour environ 150 € en France. COMUA prend en charge la moitié de ce montant, et la totalité à partir de deux tours. Le retrait à l'atelier est possible. Nous livrons en France ; pour un pays frontalier, contactez-nous avant de commander. Le montant exact vous est confirmé par e-mail avant tout paiement.
   - q: Peut-on retourner un tour ou une pièce ?
     a: Une pièce détachée peut être retournée dans les 14 jours suivant sa réception ; les frais de retour sont à votre charge. Un tour, lui, est fabriqué sur commande selon vos choix (couleur, options) et ne peut pas être repris — le droit de rétractation ne s'y applique pas. Il est couvert par la garantie de 5 ans.
   - q: Quelle garantie offrez-vous sur les tours ?

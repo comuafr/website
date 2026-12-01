@@ -29,7 +29,7 @@ Les tours sont fabriqués sur commande. Le délai indiqué sur le site et dans l
 
 ## 7. Livraison
 
-COMUA livre en France. Une livraison dans un pays frontalier peut être étudiée sur demande, avant la commande. Les pièces légères sont expédiées par colis. Les tours sont livrés par messagerie spécialisée ou retirés à l'atelier, au choix du client. Le client vérifie l'état du colis à la réception et signale toute avarie au transporteur et à COMUA dans les 48 heures.
+COMUA livre en France. Une livraison dans un pays frontalier peut être étudiée sur demande, avant la commande. Les pièces sont expédiées par Mondial Relay, au [tarif public du transporteur](https://www.mondialrelay.fr/envoi-de-colis/tarifs-expeditions/) selon le poids du colis. Les tours sont livrés par transporteur, sur devis, ou retirés à l'atelier, au choix du client. COMUA prend à sa charge la moitié des frais de livraison d'un tour, et leur totalité pour une commande d'au moins deux tours. Le montant des frais de livraison est communiqué au client avant tout paiement. Le client vérifie l'état du colis à la réception et signale toute avarie au transporteur et à COMUA dans les 48 heures.
 
 ## 8. Droit de rétractation
 

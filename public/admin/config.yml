@@ -393,7 +393,17 @@ singletons:
       - { name: contact, label: Bandeau « Contact », widget: object, i18n: true, fields: *title_lead }
       - name: shipping_note
         label: Note sur la livraison et le paiement
-        hint: Affichée sur chaque fiche produit et sur le bon de commande.
+        hint: Affichée sur le bon de commande. Reprend en une phrase la livraison des pièces et celle des tours.
+        widget: text
+        i18n: true
+      - name: shipping_wheels
+        label: Livraison des tours
+        hint: Affichée sur chaque fiche tour, sous le bouton de commande.
+        widget: text
+        i18n: true
+      - name: shipping_parts
+        label: Livraison des pièces
+        hint: Affichée sur chaque fiche pièce, sous le bouton de commande.
         widget: text
         i18n: true
       - name: customization_note

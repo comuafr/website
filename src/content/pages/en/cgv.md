@@ -29,7 +29,7 @@ The wheels are made to order. The lead time stated on the site and in the order 
 
 ## 7. Delivery
 
-COMUA delivers in France. Delivery to a neighbouring country can be considered on request, before ordering. Light parts are sent by parcel. The wheels are delivered by specialised freight carrier or collected from the workshop, at the customer's choice. The customer checks the condition of the parcel on receipt and reports any damage to the carrier and to COMUA within 48 hours.
+COMUA delivers in France. Delivery to a neighbouring country can be considered on request, before ordering. Parts are sent by Mondial Relay, at the [carrier's public rate](https://www.mondialrelay.fr/envoi-de-colis/tarifs-expeditions/) according to parcel weight. The wheels are delivered by freight carrier, on quotation, or collected from the workshop, at the customer's choice. COMUA pays half of the delivery costs of one wheel, and all of them for an order of at least two wheels. The amount of the delivery costs is given to the customer before any payment. The customer checks the condition of the parcel on receipt and reports any damage to the carrier and to COMUA within 48 hours.
 
 ## 8. Right of withdrawal
 

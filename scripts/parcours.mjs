@@ -246,7 +246,7 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   const mainText = async page => clean(await page.$eval('main', node => node.textContent.replace(/\s+/g, ' ')));
   const product = async path => {
     const page = await open(path);
-    const result = { data: (await jsonLd(page)).find(item => item['@type'] === 'Product'), text: await mainText(page) };
+    const result = { data: (await jsonLd(page)).find(item => item['@type'] === 'Product'), text: await mainText(page), shipping: await page.$eval('[data-shipping]', node => node.textContent) };
     await page.close();
     return result;
   };
@@ -272,7 +272,10 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   check('accueil : pas de fil d’Ariane ; profils du pied de page signalés aux moteurs', !graph.some(item => item['@type'] === 'BreadcrumbList') && profiles.length >= 2 && graph.find(item => item['@type'] === 'Organization').sameAs.join('|') === profiles.join('|'));
   await home.close();
 
+  check('livraison : part prise en charge sur la fiche tour, Mondial Relay sur la fiche pièce', clean(louise.shipping).includes('dont nous prenons en charge la moitié') && clean(louise.shipping).includes('offerte à partir de deux tours') && girelle.shipping.includes('Mondial Relay'), `${louise.shipping} | ${girelle.shipping}`);
+
   const faq = await open('/faq/');
+  check('FAQ : coût de la livraison', (await mainText(faq)).includes('la totalité à partir de deux tours'));
   check('FAQ : garantie de 10 ans des tours de la campagne Kickstarter', (await mainText(faq)).includes('campagne Kickstarter de 2022 conservent la garantie de 10 ans'));
   await faq.close();
 
