@@ -181,7 +181,8 @@ Lot 2 — guides
 - [x] Troisième guide rédigé : « Quel tour de potier professionnel choisir ? » — neuf tours,
       chiffres publiés par les fabricants et vendeurs (relevés le 01/12/2026, sources en fin
       d'article), couple mesuré par l'atelier, prix des pièces, garantie, panne ; prix COMUA lus
-      dans le catalogue (`{prix:…}`) — à relire par le propriétaire
+      dans le catalogue (`{prix:…}`) ; relu par le propriétaire le 01/12/2026 (méthode de mesure
+      confirmée, mention du RK3D retirée, réparation par le client ou tout électricien ou mécanicien)
 - [x] Fiches Louise et Rosa : couple mesuré (environ 20 N·m) et niveau sonore (52 dB)
 - [ ] Guides suivants : pannes, prix, moteur et variateur
 
