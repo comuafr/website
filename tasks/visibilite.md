@@ -86,6 +86,8 @@ Conversation neuve, sans être connecté si possible. Noter si COMUA est cité, 
 - [ ] Search Console : vérifier que le retrait des fonctions d'IA générative n'est pas activé
 - [x] Bing Webmaster Tools (fait par le propriétaire le 01/12/2026)
 - [x] Fiche d'établissement Google : elle existait déjà
+- [x] IndexNow : signalement automatique à Bing des pages modifiées, à chaque mise en ligne
+      (clé fournie par le propriétaire le 01/12/2026)
 - [ ] Bing Places ; lien de la fiche Google à ajouter aux profils en ligne du site
 - [ ] Profil d'entreprise ChatGPT (à tenter)
 - [ ] Premier relevé des 12 questions test

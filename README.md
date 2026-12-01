@@ -65,6 +65,13 @@ texte peut en citer, factuellement. Les tableaux se saisissent en Markdown.
 affichée sur chaque fiche pièce et dans `llms.txt`. Les notes de livraison des tours et des pièces
 sont dans « Accueil et textes communs ».
 
+**IndexNow** : après chaque mise en ligne de production, Netlify signale à Bing et aux autres
+moteurs participants les pages ajoutées, modifiées ou supprimées (`plugins/indexnow/`, déclaré dans
+`netlify.toml`). Pour savoir lesquelles, chaque mise en ligne publie `indexnow-pages.json` (une
+empreinte par page) et la suivante le compare au sien. La clé est publique par conception : c'est le
+nom du fichier `public/<clé>.txt`. Un échec du signalement ne bloque jamais une mise en ligne ; le
+résultat se lit dans le journal du déploiement Netlify et dans Bing Webmaster Tools → IndexNow.
+
 **Une seule saisie pour les deux langues** : prix, photos, disponibilité, poids, compatibilité ne
 sont que dans le fichier français (`fr/`). Le fichier anglais (`en/`) ne contient que des textes ;
 un texte anglais manquant est remplacé par le français.

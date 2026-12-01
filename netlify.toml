@@ -5,6 +5,14 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# IndexNow : après chaque mise en ligne de production, les pages ajoutées, modifiées ou
+# supprimées sont signalées à Bing et aux autres moteurs participants (plugins/indexnow).
+# La clé est publique par conception : le fichier public/<clé>.txt prouve qu'elle est la nôtre.
+[[plugins]]
+  package = "/plugins/indexnow"
+  [plugins.inputs]
+    key = "2894f794ed7541d8a914db4ba5fbec10"
+
 # Les redirections sont dans public/_redirects.
 #
 # La politique de sécurité du contenu (CSP) du site est posée par une balise <meta>

@@ -193,6 +193,9 @@ Lot 2 — guides
 - [x] Comparatif, mesures sur les fiches tour et option « sans girelle » poussés sur `main` le
       01/12/2026 avec l'accord du propriétaire ; contrôlés en production (15 contrôles, dont le
       bon de commande à 1 349 € sans envoi)
+- [x] IndexNow (lot 6, demandé par le propriétaire au vu de la faible visibilité sur Bing) :
+      extension Netlify qui signale les pages modifiées après chaque mise en ligne ; essayée en
+      local avec un réseau simulé (8 cas) ; empreintes stables entre deux constructions identiques
 - [ ] Guides suivants : pannes, prix, moteur et variateur
 - [ ] À confirmer par le propriétaire : dimensions du tour Rosa ; chaîne YouTube à ajouter ou non
       aux profils en ligne

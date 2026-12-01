@@ -9,11 +9,13 @@
 //  8. données structurées lisibles ; titre (65 caractères au plus) et description (160 au plus)
 //     des pages indexables (avertissement au-delà : les moteurs les tronquent) ;
 //  9. chaque adresse annoncée aux moteurs (canonique, autre langue, plan du site) est servie ;
-// 10. chaque photo du contenu a un texte alternatif (avertissement : Bing le signale).
+// 10. chaque photo du contenu a un texte alternatif (avertissement : Bing le signale) ;
+// 11. IndexNow : la clé de netlify.toml est publiée, et l'extension repère bien les pages modifiées.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
+import { pageHashes, changedUrls } from '../plugins/indexnow/index.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -198,6 +200,21 @@ for (const file of walk(dist, path => /sitemap-\d+\.xml$/.test(path))) {
   for (const [, path] of readFileSync(file, 'utf8').matchAll(/https:\/\/comua\.fr(\/[^<"]*)/g)) announced.add(path);
 }
 for (const path of announced) if (!served(path)) errors.push(`Adresse annoncée aux moteurs mais absente du site : ${path}`);
+
+// 11. IndexNow
+const indexNowKey = readFileSync(join(root, 'netlify.toml'), 'utf8').match(/package = "\/plugins\/indexnow"[\s\S]*?key = "([0-9a-f-]{8,128})"/)?.[1];
+if (!indexNowKey) errors.push('IndexNow : clé absente de netlify.toml');
+else if (!existsSync(join(dist, `${indexNowKey}.txt`)) || readFileSync(join(dist, `${indexNowKey}.txt`), 'utf8').trim() !== indexNowKey) {
+  errors.push(`IndexNow : le fichier ${indexNowKey}.txt doit être publié et contenir la clé`);
+}
+const hashes = pageHashes(dist);
+const hashed = Object.keys(hashes);
+if (hashed.length < 40) errors.push(`IndexNow : ${hashed.length} pages seulement repérées dans le plan du site`);
+if (changedUrls({}, hashes).length !== hashed.length) errors.push('IndexNow : une première mise en ligne doit signaler toutes les pages');
+if (changedUrls(hashes, hashes).length !== 0) errors.push('IndexNow : sans changement, rien ne doit être signalé');
+if (changedUrls({ ...hashes, [hashed[0]]: 'autre', 'https://comua.fr/disparue/': 'x' }, hashes).join() !== [hashed[0], 'https://comua.fr/disparue/'].join()) {
+  errors.push('IndexNow : une page modifiée et une page supprimée doivent être signalées, et elles seules');
+}
 
 console.log(`${legacy.length} anciennes adresses, ${pages.length} pages, ${linkCount} liens internes, ${redirects.length} redirections, ${usedKeys.size} clés de traduction contrôlés.`);
 for (const warning of warnings) console.warn(`⚠ ${warning}`);

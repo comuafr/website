@@ -1,0 +1,5 @@
+name: comua-indexnow
+inputs:
+  - name: key
+    description: Clé IndexNow du site. Le fichier public/<clé>.txt doit contenir la même valeur.
+    required: true
