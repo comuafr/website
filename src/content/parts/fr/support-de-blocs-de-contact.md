@@ -6,6 +6,7 @@ price: 2.5
 images:
   - /src/assets/uploads/support-de-contacts.jpg
 availability: en-stock
+brand: IMO
 type: boutonnerie
 fits:
   - louise

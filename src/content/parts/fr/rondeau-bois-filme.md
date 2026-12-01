@@ -7,6 +7,7 @@ images:
   - /src/assets/uploads/rondeau.jpg
 availability: en-stock
 weightKg: 0.5
+madeInFrance: true
 type: rondeaux
 fits:
   - louise

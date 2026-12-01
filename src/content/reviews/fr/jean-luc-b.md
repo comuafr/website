@@ -6,7 +6,7 @@ part: pedale-pour-tour
 published: 2026-12-01
 purchased: 2024-08
 photo: /src/assets/uploads/avis-pedale-sur-tour-vevor.jpg
-photoCaption: "La pédale COMUA branchée sur un tour Vevor — photo du client"
+photoCaption: "Notre pédale branchée sur un tour Vevor — photo du client"
 order: 3
 ---
 

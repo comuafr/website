@@ -72,11 +72,10 @@ Conversation neuve, sans être connecté si possible. Noter si COMUA est cité, 
 
 ## Chantier A — à faire une fois
 
-- [ ] Search Console : resoumettre `https://comua.fr/sitemap-index.xml`
-- [ ] Search Console : demander l'indexation de l'accueil, des deux tours, de la page Tours, de la
-      page Pièces, de la girelle, de la pédale, du rondeau, des avis et de la FAQ
+- [x] Search Console : plan du site et demandes d'indexation (fait par le propriétaire le 01/12/2026)
 - [ ] Search Console : vérifier que le retrait des fonctions d'IA générative n'est pas activé
-- [ ] Bing Webmaster Tools : importer le site depuis la Search Console, soumettre le plan du site
-- [ ] Fiche d'établissement Google (atelier sur rendez-vous), puis Bing Places
+- [x] Bing Webmaster Tools (fait par le propriétaire le 01/12/2026)
+- [x] Fiche d'établissement Google : elle existait déjà
+- [ ] Bing Places ; lien de la fiche Google à ajouter aux profils en ligne du site
 - [ ] Profil d'entreprise ChatGPT (à tenter)
 - [ ] Premier relevé des 12 questions test

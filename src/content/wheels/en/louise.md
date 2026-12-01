@@ -5,7 +5,7 @@ tagline: The powerful, quiet and fully repairable workshop wheel.
 summary: "Louise professional electric pottery wheel: 550 W motor, Ø295 mm wheel head, reversible rotation. Quiet, dismountable, repairable. Made in France."
 specs:
   - label: Motor
-    value: 550 W at 1450 rpm — imported, industrial CE certification (BER-MAR), supplied by IMO Jeambrun
+    value: 550 W at 1395 rpm — imported, industrial CE certification (BER-MAR), supplied by IMO Jeambrun
   - label: Variable-speed controller
     value: 0–290 rpm, reversible rotation
   - label: Wheel head

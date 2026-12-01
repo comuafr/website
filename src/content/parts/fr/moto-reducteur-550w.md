@@ -16,7 +16,7 @@ specs:
   - label: "Puissance"
     value: "550 W"
   - label: "Vitesse du moteur"
-    value: "1450 tr/min"
+    value: "1395 tr/min"
   - label: "Origine"
     value: "Importation, certification CE industrielle (BER-MAR)"
   - label: "Fournisseur"

@@ -95,7 +95,7 @@
     },
     "percage": {
       "label": "Drilling for removable bat pins",
-      "help": "By default: 250 mm centre-to-centre, for 10 mm screw heads. Other configurations on request: specify yours in the “Further details” field of the order form.",
+      "help": "By default: 250 mm centre-to-centre, for 10 mm screw heads. Other configurations on request, for example 254 mm (10 inches): specify yours in the “Further details” field of the order form.",
       "short": "Drilling for removable bat pins"
     },
     "dimensions": {

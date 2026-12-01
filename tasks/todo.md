@@ -151,8 +151,11 @@ Lot 1 — corrections
 - [x] Garantie de 10 ans des tours de la campagne Kickstarter : FAQ et contrat de garantie
 - [x] Profils en ligne modifiables dans l'admin ; deux défauts de `llms.txt` corrigés
 - [ ] Grille de frais de port (tarifs attendus du propriétaire)
-- [ ] Marque, référence et origine de chaque pièce (à confirmer par le propriétaire ; seule la
-      girelle est déclarée fabriquée par COMUA, quatre pièces sont déclarées IMO)
+- [x] Marque et origine de chaque pièce, confirmées par le propriétaire : girelle et rondeau
+      fabriqués à l'atelier ; variateur et boutonnerie IMO ; pédale, bac de dépannage et moteur
+      importés (rien n'est affirmé sur leur fiche)
+- [x] Vitesse du moteur corrigée d'après sa plaque (1395 tr/min) ; pédale : boîtier aluminium
+      étanche, branchement à trois fils ; perçage de 254 mm possible sur demande
 - Écarté : balisage des avis sur les fiches (sans note, Google le signalerait en erreur) ; liens
   dans les réponses de la FAQ (la page en porte déjà)
 

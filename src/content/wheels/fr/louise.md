@@ -22,7 +22,7 @@ plansUrl: https://github.com/comuafr/Louise
 order: 1
 specs:
   - label: Moteur
-    value: 550 W à 1450 tr/min — importé, certification CE industrielle (BER-MAR), fourni par IMO Jeambrun
+    value: 550 W à 1395 tr/min — importé, certification CE industrielle (BER-MAR), fourni par IMO Jeambrun
   - label: Variateur
     value: 0–290 tr/min, rotation réversible
   - label: Girelle

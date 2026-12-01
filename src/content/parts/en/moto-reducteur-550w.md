@@ -6,7 +6,7 @@ specs:
   - label: "Power"
     value: "550 W"
   - label: "Motor speed"
-    value: "1450 rpm"
+    value: "1395 rpm"
   - label: "Origin"
     value: "Imported, industrial CE certification (BER-MAR)"
   - label: "Supplier"

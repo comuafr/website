@@ -14,4 +14,4 @@ The COMUA **wheel head** is machined from aluminium in our workshop to ensure a 
 ### Free options
 
 - **Scoring** — centimetre-interval grooves for better clay grip and easier centring.
-- **Drilling** — holes drilled for removable bat pins. By default: 250 mm centre-to-centre, for 10 mm screw heads. Other configurations are possible on request, to be specified when ordering.
+- **Drilling** — holes drilled for removable bat pins. By default: 250 mm centre-to-centre, for 10 mm screw heads. Other configurations are possible on request (for example 254 mm spacing, i.e. 10 inches), to be specified when ordering.

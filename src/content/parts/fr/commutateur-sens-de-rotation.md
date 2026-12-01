@@ -6,6 +6,7 @@ price: 2.5
 images:
   - /src/assets/uploads/commutateur-rotatif.jpg
 availability: en-stock
+brand: IMO
 type: boutonnerie
 fits:
   - louise

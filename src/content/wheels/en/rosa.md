@@ -5,7 +5,7 @@ tagline: The Louise wheel with an integrated seat, for long throwing sessions.
 summary: "Rosa electric pottery wheel: a Louise wheel with an integrated seat, for long throwing sessions. 550 W motor, Ø295 mm wheel head. Made in France."
 specs:
   - label: Motor
-    value: 550 W at 1450 rpm — imported, industrial CE certification (BER-MAR), supplied by IMO Jeambrun
+    value: 550 W at 1395 rpm — imported, industrial CE certification (BER-MAR), supplied by IMO Jeambrun
   - label: Variable-speed controller
     value: 0–290 rpm, reversible rotation
   - label: Wheel head
