@@ -131,7 +131,9 @@ Mise en ligne :
 - [x] Mois de l'achat affiché sur chaque avis (dates fournies par le propriétaire)
 - [x] Accord de publication des trois auteurs confirmé par le propriétaire ; noms affichés :
       prénom et initiale ; premier avis rattaché au tour Louise
-- [ ] Pousser sur `main` (accord du propriétaire attendu)
+- [x] Poussé sur `main` le 01/12/2026 avec l'accord du propriétaire ; contrôlé en production
+      (page d'avis en français et en anglais, accueil, fiches girelle, pédale et Louise,
+      plan du site, `llms.txt` : 17 contrôles réussis, aucune erreur dans la console)
 
 ## Bilan (29/11/2026)
 
