@@ -167,9 +167,12 @@ Lot 5 — mesure
 Lot 2 — guides
 - [x] Rubrique Guides (français) : page `/guides/`, articles datés, produits liés avec le prix du
       catalogue, guides repris sur les fiches produit, rubrique dans l'admin, plan du site, `llms.txt`
-- [x] Premier guide rédigé : pédale (pannes, contrôle au multimètre, compatibilité) — à relire par
-      le propriétaire avant mise en ligne
-- [x] Grille des frais d'envoi Mondial Relay sur chaque fiche pièce (Réglages de l'admin)
+- [x] Premier guide rédigé : pédale (pannes, contrôle au multimètre, compatibilité) ; relu par le
+      propriétaire le 01/12/2026 (potentiomètre mort : on remplace le potentiomètre seul)
+- [x] Grille des frais d'envoi Mondial Relay sur chaque fiche pièce (Réglages de l'admin) ; colonnes
+      point relais / domicile confirmées par le propriétaire
+- [ ] Livraison des tours : le propriétaire étudie un envoi en deux colis de 25 kg par Mondial
+      Relay ; ne rien changer au texte actuel d'ici là
 - [ ] Guides suivants, un toutes les deux semaines : girelle et ergots, choix d'un tour
       professionnel, pannes, prix, moteur et variateur
 

@@ -22,7 +22,7 @@ Sur un tour de potier électrique, la pédale ne transmet aucune puissance : ell
 
 | Panne | Ce qui se passe | Que faire |
 |---|---|---|
-| Potentiomètre mort | Le composant qui mesure l'enfoncement de la pédale est usé : la consigne ne varie plus, ou varie par sauts. | Remplacer la pédale. |
+| Potentiomètre mort | Le composant qui mesure l'enfoncement de la pédale est usé : la consigne ne varie plus, ou varie par sauts. | Remplacer le potentiomètre seul : c'est le plus simple. |
 | Électronique passée à l'eau | L'eau et la barbotine sont entrées dans un boîtier qui n'est pas étanche. | Remplacer la pédale. |
 | Boîtier en plastique cassé | Le boîtier ou son articulation a cédé sous le pied. | Remplacer la pédale. |
 
@@ -36,13 +36,13 @@ Ce contrôle se fait **tour débranché du secteur**, pédale débranchée du to
 4. Entre la masse et l'alimentation, la valeur lue doit rester la même, que la pédale soit relâchée ou enfoncée.
 5. Entre la masse et la sortie, la valeur doit varier régulièrement d'un bout à l'autre de la course, sans saut ni coupure.
 
-Si la seconde mesure saute, reste à zéro ou n'affiche rien, le potentiomètre est en cause. Si les deux mesures sont bonnes, la pédale fonctionne : regardez le câble et le connecteur, puis le variateur.
+Si la seconde mesure saute, reste à zéro ou n'affiche rien, le potentiomètre est en cause : le plus simple est de le remplacer, lui seul. Si les deux mesures sont bonnes, la pédale fonctionne : regardez le câble et le connecteur, puis le variateur.
 
 Une pédale qui contient une carte électronique ne se contrôle pas de cette façon. Et ne faites aucune mesure à l'intérieur du tour sous tension : le variateur est alimenté en 230 V.
 
 ## Par quoi la remplacer
 
-Une pédale de rechange convient si elle fournit le signal que le tour attend. La nôtre est un potentiomètre branché sur trois fils :
+Quand le boîtier est cassé ou que l'électronique a pris l'eau, c'est la pédale entière qu'il faut changer. Une pédale de rechange convient si elle fournit le signal que le tour attend. La nôtre est un potentiomètre branché sur trois fils :
 
 | Fil | Rôle |
 |---|---|

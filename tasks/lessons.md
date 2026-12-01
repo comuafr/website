@@ -55,6 +55,10 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   de `src/content.config.ts`, relancer avec `npx astro dev --force`. Constaté aussi le 01/12/2026
   après la modification de deux fiches suivie d'un `npm run check` pendant que l'aperçu tournait :
   l'aperçu servait encore l'ancien texte. Contrôler l'aperçu après chaque changement de contenu.
+- **Dans un guide de dépannage, proposer d'abord la plus petite réparation.** Le 01/12/2026,
+  j'avais écrit « remplacer la pédale » pour un potentiomètre mort ; le propriétaire a corrigé :
+  on remplace le potentiomètre seul. C'est l'esprit de l'atelier (réparable, pièce par pièce) : ne
+  conseiller le remplacement de l'ensemble que lorsque la pièce ne se répare pas.
 - **Un test qui lit le texte d'une page doit ignorer les données destinées aux moteurs.** Le
   01/12/2026, déplacer un bloc de données de l'en-tête vers le corps de la page a fait compter deux
   fois un mot : le parcours lit maintenant le texte visible (`mainText`).
