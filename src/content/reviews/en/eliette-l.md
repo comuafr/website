@@ -1,5 +1,5 @@
 ---
-context: "Pottery wheel, for her hobby"
+context: "Louise wheel with steel splash pan, for her hobby"
 highlight: "I preferred to choose a one-of-a-kind wheel, made in France, with everything that stands for."
 ---
 

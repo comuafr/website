@@ -1,9 +1,10 @@
 ---
-author: "Pauline"
+author: "Pauline P."
 context: "Girelle aluminium, percée à la demande"
 highlight: "La girelle est impeccable […], ça m'a fait plaisir de vous l'acheter."
 part: girelle
 published: 2026-12-01
+purchased: 2025-05
 order: 2
 ---
 

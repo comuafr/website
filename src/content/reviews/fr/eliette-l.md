@@ -1,8 +1,10 @@
 ---
 author: "Eliette L."
-context: "Tour de potier, pour ses loisirs"
+context: "Tour Louise à bac acier, pour ses loisirs"
 highlight: "J'ai préféré faire le choix d'un tour unique, fabriqué en France, avec tout ce que cela représente."
+wheel: louise
 published: 2026-12-01
+purchased: 2024-03
 order: 1
 ---
 

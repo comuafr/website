@@ -128,9 +128,9 @@ Mise en ligne :
 - [x] Girelle, option perçage : entraxe 250 mm et têtes de vis de 10 mm par défaut, autre
       configuration sur demande (précision sous la case à cocher et dans la description)
 - [x] Pédale : Vevor ajouté aux marques compatibles, avec un lien vers l'avis du client
-- [ ] Mois de l'achat de chaque auteur (le propriétaire les recherche)
-- [ ] Avant mise en ligne, à confirmer par le propriétaire : accord de publication et nom affiché
-      de chaque auteur ; modèle du tour du premier avis
+- [x] Mois de l'achat affiché sur chaque avis (dates fournies par le propriétaire)
+- [x] Accord de publication des trois auteurs confirmé par le propriétaire ; noms affichés :
+      prénom et initiale ; premier avis rattaché au tour Louise
 - [ ] Pousser sur `main` (accord du propriétaire attendu)
 
 ## Bilan (29/11/2026)

@@ -92,12 +92,12 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   const page = await open('/avis/');
   const authors = await all(page, '[data-review] h2');
   const body = await text(page);
-  check('avis : trois avis, du plus récent au plus ancien puis dans l’ordre saisi', authors.join('|') === 'Eliette L.|Pauline|Jean-Luc B.', authors.join('|'));
+  check('avis : trois avis, du plus récent au plus ancien puis dans l’ordre saisi', authors.join('|') === 'Eliette L.|Pauline P.|Jean-Luc B.', authors.join('|'));
   check('avis : textes d’origine, remarques comprises', body.includes('le système de démontage de la girelle et de la cuve') && body.includes('Finalement les trous sont trop larges') && body.includes('entraxe') && !body.includes('anthrax'));
   check('avis : formules de politesse et mentions privées retirées', !/Bien cordialement|je ne vois aucun inconvénient|avis sur Google/i.test(body));
-  check('avis : date de publication sur chaque avis', (body.match(/Publié le 1er décembre 2026/g) ?? []).length === 3);
+  check('avis : date de publication et mois de l’achat sur chaque avis', (body.match(/Publié le 1er décembre 2026/g) ?? []).length === 3 && ['Achat : mars 2024', 'Achat : mai 2025', 'Achat : août 2024'].every(date => body.includes(date)));
   check('avis : note sur la façon dont ils sont publiés', (await page.$eval('[data-reviews-note]', n => n.textContent)).includes('publiés avec leur accord'));
-  check('avis : photo du client et liens vers les produits', (await count(page, '#jean-luc-b img')) === 1 && (await page.$$eval('[data-review] header a', links => links.map(a => a.getAttribute('href')).join('|'))) === '/pieces-detachees/girelle/|/pieces-detachees/pedale-pour-tour/' && (await imagesLoad(page)));
+  check('avis : photo du client et liens vers les produits', (await count(page, '#jean-luc-b img')) === 1 && (await page.$$eval('[data-review] header a', links => links.map(a => a.getAttribute('href')).join('|'))) === '/tours-de-potier/louise/|/pieces-detachees/girelle/|/pieces-detachees/pedale-pour-tour/' && (await imagesLoad(page)));
   check('avis : présent dans le menu et le pied de page', (await count(page, 'header nav a[href="/avis/"]')) >= 1 && (await count(page, 'footer a[href="/avis/"]')) === 1);
   if (shotsDir) await page.screenshot({ path: join(shotsDir, 'avis.png'), fullPage: true });
   await page.close();
@@ -106,7 +106,7 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   await mobile.close();
   const en = await open('/en/reviews/');
   const enBody = await text(en);
-  check('avis en anglais : traduits et signalés comme tels', enBody.includes('The pedal you sold me is of excellent quality') && (enBody.match(/translated from French/g) ?? []).length === 3);
+  check('avis en anglais : traduits et signalés comme tels', enBody.includes('The pedal you sold me is of excellent quality') && (enBody.match(/translated from French/g) ?? []).length === 3 && enBody.includes('Purchase: March 2024'));
   await en.close();
 }
 
@@ -122,6 +122,7 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   check('Louise : personnalisation par téléphone, garantie, notice', (await page.$eval('[data-customization-note]', n => n.textContent)).includes('par téléphone') && (await page.$eval('[data-warranty]', a => a.getAttribute('href'))) === '/garantie/' && (await page.$eval('[data-manual]', a => a.getAttribute('href'))).endsWith('/notice/notice.pdf'));
   check('Louise : moteur présenté comme importé, pas de marque concurrente', body.includes('importé, certification CE industrielle (BER-MAR), fourni par IMO Jeambrun') && !/shimpo/i.test(body));
   check('Louise : mention de reprise discrète, hors du bloc de commande', (await page.$eval('[data-no-withdrawal]', n => !n.closest('form') && !n.classList.contains('notice'))) && !(await page.$eval('form[data-basket-add]', f => f.innerText)).includes('rétractation'));
+  check('Louise : avis de la cliente repris, rien sur Rosa', (await page.$eval('[data-product-reviews] a', a => a.getAttribute('href'))) === '/avis/#eliette-l');
   check('Louise : galerie de trois photos', (await count(page, '[data-gallery-thumb]')) === 3);
 
   await page.click('[name="opt:ergots"]');
@@ -179,7 +180,7 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   const g = await text(girelle);
   check('girelle : 120 €, compatibilités, titre de recherche distinct', g.includes('120 €') && (await all(girelle, '.tag')).join('|') === 'Louise|Rosa|Shimpo' && (await girelle.title()).startsWith('Girelle pour tour de potier'));
   check('girelle : perçage par défaut annoncé sous l’option et dans la description', clean(await girelle.$eval('[data-free-options] [data-option-help]', n => n.textContent)).includes('entraxe 250 mm, pour têtes de vis de 10 mm') && g.includes('Autres configurations possibles sur demande'));
-  check('girelle : avis du client repris avec un lien vers l’avis complet', (await girelle.$eval('[data-product-reviews] a', a => a.getAttribute('href'))) === '/avis/#pauline');
+  check('girelle : avis du client repris avec un lien vers l’avis complet', (await girelle.$eval('[data-product-reviews] a', a => a.getAttribute('href'))) === '/avis/#pauline-p');
   await girelle.close();
   const pedale = await open('/pieces-detachees/pedale-pour-tour/');
   check('pédale : avis du client repris', (await pedale.$eval('[data-product-reviews]', n => n.textContent)).includes('Jean-Luc B.'));
