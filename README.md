@@ -65,10 +65,13 @@ texte peut en citer, factuellement. Les tableaux se saisissent en Markdown.
 affichée sur chaque fiche pièce et dans `llms.txt`. Les notes de livraison des tours et des pièces
 sont dans « Accueil et textes communs ».
 
-**IndexNow** : après chaque mise en ligne de production, Netlify signale à Bing et aux autres
-moteurs participants les pages ajoutées, modifiées ou supprimées (`plugins/indexnow/`, déclaré dans
-`netlify.toml`). Pour savoir lesquelles, chaque mise en ligne publie `indexnow-pages.json` (une
-empreinte par page) et la suivante le compare au sien. La clé est publique par conception : c'est le
+**IndexNow et dates du plan du site** : à chaque mise en ligne de production, une extension Netlify
+(`plugins/indexnow/`, déclarée dans `netlify.toml`) repère les pages qui ont réellement changé. Elle
+inscrit dans le plan du site la date de dernière modification de chaque page, que Google utilise
+pour décider quoi revisiter, puis signale à Bing et aux autres moteurs participants les pages
+ajoutées, modifiées ou supprimées. Pour cela, chaque mise en ligne publie `indexnow-pages.json`
+(empreinte et date par page) et la suivante le compare au sien. En local, le plan du site n'a pas
+de dates : c'est normal. La clé est publique par conception : c'est le
 nom du fichier `public/<clé>.txt`. Un échec du signalement ne bloque jamais une mise en ligne ; le
 résultat se lit dans le journal du déploiement Netlify et dans Bing Webmaster Tools → IndexNow.
 

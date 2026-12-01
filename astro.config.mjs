@@ -8,7 +8,6 @@ import { frenchSpacing } from './src/lib/typography.js';
 // Même table d'adresses que le site (src/i18n/routes.ts) : une seule source.
 const routes = JSON.parse(readFileSync(new URL('./src/i18n/routes.json', import.meta.url), 'utf8'));
 const frenchKey = Object.fromEntries(Object.entries(routes.en).map(([fr, en]) => [en, fr]));
-const buildDate = new Date().toISOString();
 
 /**
  * Alternatives de langue d'une adresse du sitemap ; `[]` si la page n'existe que dans une langue.
@@ -67,7 +66,8 @@ export default defineConfig({
       // Le bon de commande est en noindex : inutile de le soumettre.
       filter: page => !/\/(commande|order)\/$/.test(page),
       serialize(item) {
-        item.lastmod = buildDate;
+        // Pas de date ici : la date de dernière modification de chaque page est inscrite après la
+        // construction par plugins/indexnow, qui sait quelles pages ont réellement changé.
         const links = alternatesFor(item.url);
         if (links.length > 0) item.links = links;
         return item;

@@ -1,10 +1,12 @@
-// Extension de build Netlify : après chaque mise en ligne de production, signale aux moteurs
-// qui suivent IndexNow (Bing, Yandex, Seznam, Naver…) les pages ajoutées, modifiées ou supprimées.
+// Extension de build Netlify, pour les mises en ligne de production. Elle sait quelles pages ont
+// réellement changé, et s'en sert deux fois :
+//  - pour Google : elle inscrit dans le plan du site la date de dernière modification de chaque page ;
+//  - pour Bing et les moteurs qui suivent IndexNow (Yandex, Seznam, Naver…) : elle leur signale,
+//    une fois le site en ligne, les pages ajoutées, modifiées ou supprimées.
 //
-// Seules les pages qui ont changé sont signalées. Pour le savoir, chaque mise en ligne publie
-// `indexnow-pages.json` (une empreinte par page) ; la suivante le relit sur le site en ligne
-// avant d'être déployée et compare. Rien ici ne peut faire échouer une mise en ligne : en cas
-// d'erreur, le signalement est abandonné et les pages seront découvertes par le plan du site.
+// Chaque mise en ligne publie `indexnow-pages.json` (empreinte et date par page) ; la suivante le
+// relit sur le site en ligne avant d'être déployée et compare. Rien ici ne peut faire échouer une
+// mise en ligne : en cas d'erreur, le plan du site reste sans date et le signalement est abandonné.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,6 +16,7 @@ const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const MANIFEST = 'indexnow-pages.json';
 // Liste à signaler, gardée entre l'étape d'avant déploiement et celle d'après.
 const PENDING = join(tmpdir(), 'indexnow-a-signaler.json');
+const SITEMAP = /^sitemap-\d+\.xml$/;
 const production = () => process.env.CONTEXT === 'production';
 
 /**
@@ -23,7 +26,7 @@ const production = () => process.env.CONTEXT === 'production';
  * @returns {Record<string, string>} adresse complète → empreinte
  */
 export function pageHashes(dir) {
-  const sitemaps = readdirSync(dir).filter(name => /^sitemap-\d+\.xml$/.test(name));
+  const sitemaps = readdirSync(dir).filter(name => SITEMAP.test(name));
   const urls = sitemaps.flatMap(name => [...readFileSync(join(dir, name), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
   const hashes = {};
   for (const url of urls) {
@@ -37,25 +40,49 @@ export function pageHashes(dir) {
 }
 
 /**
+ * Empreinte et date de dernière modification de chaque page. Une page inchangée garde la date
+ * relevée lors de la mise en ligne précédente ; une page nouvelle ou modifiée reçoit celle du jour.
+ * @typedef {Record<string, { hash: string, modified: string }>} Pages
+ * @param {Pages} previous pages de la mise en ligne précédente
+ * @param {Record<string, string>} hashes empreintes du jour
+ * @param {string} today date du jour, AAAA-MM-JJ
+ * @returns {Pages}
+ */
+export function datedPages(previous, hashes, today) {
+  return Object.fromEntries(
+    Object.entries(hashes).map(([url, hash]) => [url, { hash, modified: previous[url]?.hash === hash ? previous[url].modified : today }]),
+  );
+}
+
+/**
  * Adresses à signaler : nouvelles, modifiées, ou disparues depuis la mise en ligne précédente.
- * @param {Record<string, string>} previous
- * @param {Record<string, string>} current
+ * @param {Pages} previous
+ * @param {Pages} current
  */
 export function changedUrls(previous, current) {
-  const changed = Object.keys(current).filter(url => previous[url] !== current[url]);
+  const changed = Object.keys(current).filter(url => previous[url]?.hash !== current[url].hash);
   const removed = Object.keys(previous).filter(url => !(url in current));
   return [...changed, ...removed];
 }
 
-/** Avant le déploiement : publier les empreintes du jour et les comparer à celles du site en ligne. */
+/**
+ * Plan du site avec, pour chaque page, sa date de dernière modification.
+ * @param {string} xml contenu d'un fichier sitemap-N.xml
+ * @param {Pages} pages
+ */
+export function withLastmod(xml, pages) {
+  return xml.replace(/<loc>([^<]+)<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?/g, (_, url) => `<loc>${url}</loc>${pages[url] ? `<lastmod>${pages[url].modified}</lastmod>` : ''}`);
+}
+
+/** Avant le déploiement : comparer les pages du jour à celles du site en ligne, dater le plan du site. */
 export async function onPostBuild({ constants }) {
   if (!production()) return;
   try {
     rmSync(PENDING, { force: true });
-    const current = pageHashes(constants.PUBLISH_DIR);
-    const [first] = Object.keys(current);
+    const dir = constants.PUBLISH_DIR;
+    const hashes = pageHashes(dir);
+    const [first] = Object.keys(hashes);
     if (!first) return;
-    writeFileSync(join(constants.PUBLISH_DIR, MANIFEST), JSON.stringify(current));
     const origin = new URL(first).origin;
     // Première mise en ligne avec l'extension, ou site injoignable : tout est considéré comme nouveau.
     let previous = {};
@@ -63,7 +90,12 @@ export async function onPostBuild({ constants }) {
       const response = await fetch(`${origin}/${MANIFEST}`, { signal: AbortSignal.timeout(15000) });
       if (response.ok) previous = await response.json();
     } catch {
-      // Pas d'empreintes précédentes lisibles.
+      // Pas de relevé précédent lisible.
+    }
+    const current = datedPages(previous, hashes, new Date().toISOString().slice(0, 10));
+    writeFileSync(join(dir, MANIFEST), JSON.stringify(current));
+    for (const name of readdirSync(dir).filter(file => SITEMAP.test(file))) {
+      writeFileSync(join(dir, name), withLastmod(readFileSync(join(dir, name), 'utf8'), current));
     }
     writeFileSync(PENDING, JSON.stringify({ origin, urls: changedUrls(previous, current) }));
   } catch (error) {

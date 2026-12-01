@@ -10,12 +10,13 @@
 //     des pages indexables (avertissement au-delà : les moteurs les tronquent) ;
 //  9. chaque adresse annoncée aux moteurs (canonique, autre langue, plan du site) est servie ;
 // 10. chaque photo du contenu a un texte alternatif (avertissement : Bing le signale) ;
-// 11. IndexNow : la clé de netlify.toml est publiée, et l'extension repère bien les pages modifiées.
+// 11. IndexNow et dates du plan du site : la clé de netlify.toml est publiée ; l'extension repère
+//     les pages modifiées, garde la date des autres et date chaque adresse du plan du site.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
-import { pageHashes, changedUrls } from '../plugins/indexnow/index.js';
+import { pageHashes, datedPages, changedUrls, withLastmod } from '../plugins/indexnow/index.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -210,10 +211,25 @@ else if (!existsSync(join(dist, `${indexNowKey}.txt`)) || readFileSync(join(dist
 const hashes = pageHashes(dist);
 const hashed = Object.keys(hashes);
 if (hashed.length < 40) errors.push(`IndexNow : ${hashed.length} pages seulement repérées dans le plan du site`);
-if (changedUrls({}, hashes).length !== hashed.length) errors.push('IndexNow : une première mise en ligne doit signaler toutes les pages');
-if (changedUrls(hashes, hashes).length !== 0) errors.push('IndexNow : sans changement, rien ne doit être signalé');
-if (changedUrls({ ...hashes, [hashed[0]]: 'autre', 'https://comua.fr/disparue/': 'x' }, hashes).join() !== [hashed[0], 'https://comua.fr/disparue/'].join()) {
+const firstDeploy = datedPages({}, hashes, '2026-01-01');
+if (changedUrls({}, firstDeploy).length !== hashed.length) errors.push('IndexNow : une première mise en ligne doit signaler toutes les pages');
+const unchanged = datedPages(firstDeploy, hashes, '2026-02-02');
+if (changedUrls(firstDeploy, unchanged).length !== 0 || Object.values(unchanged).some(page => page.modified !== '2026-01-01')) {
+  errors.push('IndexNow : sans changement, rien ne doit être signalé et les dates doivent être conservées');
+}
+const edited = datedPages({ ...firstDeploy, [hashed[0]]: { hash: 'autre', modified: '2026-01-01' }, 'https://comua.fr/disparue/': { hash: 'x', modified: '2026-01-01' } }, hashes, '2026-03-03');
+if (edited[hashed[0]].modified !== '2026-03-03' || edited[hashed[1]].modified !== '2026-01-01') errors.push('Plan du site : seule la page modifiée doit changer de date');
+if (changedUrls({ ...firstDeploy, [hashed[0]]: { hash: 'autre', modified: '2026-01-01' }, 'https://comua.fr/disparue/': { hash: 'x', modified: '2026-01-01' } }, edited).join() !== [hashed[0], 'https://comua.fr/disparue/'].join()) {
   errors.push('IndexNow : une page modifiée et une page supprimée doivent être signalées, et elles seules');
+}
+for (const file of walk(dist, path => /sitemap-\d+\.xml$/.test(path))) {
+  const xml = readFileSync(file, 'utf8');
+  if (xml.includes('<lastmod>')) errors.push('Plan du site : la date de modification ne doit pas être écrite à la construction (elle l\'est par plugins/indexnow)');
+  const dated = withLastmod(xml, edited);
+  const dates = [...dated.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)];
+  if (dates.length !== (xml.match(/<loc>/g) ?? []).length || dates.some(([, url, date]) => edited[url]?.modified !== date) || withLastmod(dated, edited) !== dated) {
+    errors.push('Plan du site : chaque adresse doit recevoir sa date de modification, une seule fois');
+  }
 }
 
 console.log(`${legacy.length} anciennes adresses, ${pages.length} pages, ${linkCount} liens internes, ${redirects.length} redirections, ${usedKeys.size} clés de traduction contrôlés.`);

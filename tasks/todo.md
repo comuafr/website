@@ -195,7 +195,9 @@ Lot 2 — guides
       bon de commande à 1 349 € sans envoi)
 - [x] IndexNow (lot 6, demandé par le propriétaire au vu de la faible visibilité sur Bing) :
       extension Netlify qui signale les pages modifiées après chaque mise en ligne ; essayée en
-      local avec un réseau simulé (8 cas) ; empreintes stables entre deux constructions identiques
+      local avec un réseau simulé (11 cas) ; empreintes stables entre deux constructions identiques ;
+      la même extension inscrit dans le plan du site la vraie date de modification de chaque page
+      (pour Google, qui n'a pas d'équivalent à IndexNow)
 - [ ] Guides suivants : pannes, prix, moteur et variateur
 - [ ] À confirmer par le propriétaire : dimensions du tour Rosa ; chaîne YouTube à ajouter ou non
       aux profils en ligne
