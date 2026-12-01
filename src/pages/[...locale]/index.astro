@@ -133,7 +133,7 @@ const workshopPath = localePath('/a-propos/', locale);
         <ul class="grid grid-cols-2 gap-4">
           {parts.slice(0, 4).map(part => (
             <li class="group relative rounded-sm border border-rule bg-white transition-colors hover:border-ink">
-              <Photo image={part.images[0]} alt="" ratio="3/2" width={300} sizes="(min-width: 1024px) 300px, 50vw" class="[&_.frame]:rounded-none [&_.frame]:border-0 [&_.frame]:border-b" />
+              <Photo image={part.images[0]} alt={part.name} ratio="3/2" width={300} sizes="(min-width: 1024px) 300px, 50vw" class="[&_.frame]:rounded-none [&_.frame]:border-0 [&_.frame]:border-b" />
               <div class="p-3.5 sm:p-4">
                 <h3 class="text-[0.9375rem] font-semibold leading-snug tracking-tight sm:text-base">
                   <a href={part.path} class="after:absolute after:inset-0">{part.name}</a>

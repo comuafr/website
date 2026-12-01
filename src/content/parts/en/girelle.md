@@ -7,6 +7,8 @@ specs:
     value: Machined aluminium
   - label: Diameter
     value: Ø295 mm
+  - label: Mounting
+    value: Bronze bore, slid onto the wheel's stainless steel shaft
 ---
 
 The COMUA **wheel head** is machined from aluminium in our workshop to ensure a perfectly flat surface and optimal balance. Sold individually as a **replacement spare part**: a direct replacement on a COMUA or Shimpo wheel, or a second wheel head to save time between throwing sessions.
@@ -14,4 +16,4 @@ The COMUA **wheel head** is machined from aluminium in our workshop to ensure a 
 ### Free options
 
 - **Scoring** — centimetre-interval grooves for better clay grip and easier centring.
-- **Drilling** — holes drilled for removable bat pins. By default: 250 mm centre-to-centre, for 10 mm screw heads. Other configurations are possible on request (for example 254 mm spacing, i.e. 10 inches), to be specified when ordering.
+- **Drilling** — two M6 threaded holes for removable bat pins. By default: 250 mm centre-to-centre, for 10 mm screw heads. Other configurations are possible on request (for example 254 mm spacing, i.e. 10 inches), to be specified when ordering.

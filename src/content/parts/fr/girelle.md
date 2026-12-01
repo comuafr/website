@@ -30,6 +30,8 @@ specs:
     value: Aluminium usiné
   - label: Diamètre
     value: Ø295 mm
+  - label: Montage
+    value: Alésage en bronze, glissé sur l'axe en inox du tour
 ---
 
 La **girelle** COMUA est usinée en aluminium dans notre atelier pour garantir une surface parfaitement plane et un équilibrage optimal. Vendue à l'unité comme **pièce détachée de rechange** : remplacement direct sur un tour COMUA ou Shimpo, ou seconde girelle pour gagner du temps entre les séances de tournage.
@@ -37,4 +39,4 @@ La **girelle** COMUA est usinée en aluminium dans notre atelier pour garantir u
 ### Options gratuites
 
 - **Striage** — stries au centimètre pour une meilleure adhérence de la terre et un centrage plus facile.
-- **Perçage** — perçage pour ergots amovibles. Par défaut : entraxe 250 mm, pour têtes de vis de 10 mm. Autres configurations possibles sur demande (par exemple un entraxe de 254 mm, soit 10 pouces), à préciser à la commande.
+- **Perçage** — deux trous taraudés M6 pour ergots amovibles. Par défaut : entraxe 250 mm, pour têtes de vis de 10 mm. Autres configurations possibles sur demande (par exemple un entraxe de 254 mm, soit 10 pouces), à préciser à la commande.

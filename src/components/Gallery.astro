@@ -37,7 +37,7 @@ const alt = (index: number) => (index === 0 ? name : `${name} — ${t('product.p
             aria-current={index === 0 ? 'true' : undefined}
             class="block rounded-sm opacity-70 outline-offset-2 transition-opacity hover:opacity-100 aria-[current]:opacity-100 aria-[current]:outline aria-[current]:outline-2 aria-[current]:outline-ink"
           >
-            <Photo image={image} alt="" ratio="1/1" width={100} sizes="100px" />
+            <Photo image={image} alt={alt(index)} ratio="1/1" width={100} sizes="100px" />
           </a>
         </li>
       ))}

@@ -173,8 +173,10 @@ Lot 2 — guides
       point relais / domicile confirmées par le propriétaire
 - [ ] Livraison des tours : le propriétaire étudie un envoi en deux colis de 25 kg par Mondial
       Relay ; ne rien changer au texte actuel d'ici là
-- [ ] Guides suivants, un toutes les deux semaines : girelle et ergots, choix d'un tour
-      professionnel, pannes, prix, moteur et variateur
+- [x] Deuxième guide rédigé : girelle, ergots et rondeaux (montage, trous taraudés M6, entraxe
+      250 ou 254 mm) — à relire par le propriétaire ; fiches girelle et rondeau complétées
+- [x] Texte alternatif sur les photos de produit (avertissement de Bing Webmaster Tools)
+- [ ] Guides suivants : choix d'un tour professionnel, pannes, prix, moteur et variateur
 
 - [x] Lots 1, 2 (rubrique et premier guide) et 5 poussés sur `main` le 01/12/2026 avec l'accord du
       propriétaire ; contrôlés en production (21 contrôles : données produit, livraison, guide,

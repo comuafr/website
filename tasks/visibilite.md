@@ -39,6 +39,16 @@ Lecture :
 - « tour de potier professionnel » est la recherche de tours la plus accessible ;
 - sur « fabriqué en France », « électrique », « débutant », tout reste à faire.
 
+## Point de départ sur Bing
+
+Source : exports Bing Webmaster Tools du 01/12/2026 (juin 2025 à novembre 2026).
+
+- 36 clics et environ 3 000 affichages en dix-huit mois.
+- De 200 à 400 affichages par mois jusqu'en mars 2026, puis de 16 à 85 par mois depuis avril 2026.
+- Deux avertissements : images sans texte alternatif (4 pages) et un titre trop long (1 page), tous
+  deux corrigés le 01/12/2026.
+- Bing alimente Copilot et l'un des fournisseurs de ChatGPT : c'est le point le plus faible.
+
 ## Point de départ hors de Google (01/12/2026)
 
 - L'index d'un autre moteur montre encore l'ancien site (titre « Machining, Welding, Pottery,

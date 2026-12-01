@@ -8,7 +8,8 @@
 //  7. chaque adresse de l'ancien site (scripts/anciennes-adresses.txt) est servie ou redirigée ;
 //  8. données structurées lisibles ; titre (65 caractères au plus) et description (160 au plus)
 //     des pages indexables (avertissement au-delà : les moteurs les tronquent) ;
-//  9. chaque adresse annoncée aux moteurs (canonique, autre langue, plan du site) est servie.
+//  9. chaque adresse annoncée aux moteurs (canonique, autre langue, plan du site) est servie ;
+// 10. chaque photo du contenu a un texte alternatif (avertissement : Bing le signale).
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -179,6 +180,13 @@ for (const page of pages) {
   if (!title || !description) errors.push(`Titre ou description absent : ${path}`);
   if (title.length > 65) warnings.push(`Titre de ${title.length} caractères (65 au plus) : ${path}`);
   if (description.length > 160) warnings.push(`Description de ${description.length} caractères (160 au plus) : ${path}`);
+}
+
+// 10. Photos sans texte alternatif dans le contenu (hors en-tête et pied de page)
+for (const page of pages) {
+  const main = readFileSync(page, 'utf8').match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+  const bare = [...main.matchAll(/<img\b[^>]*>/g)].filter(([tag]) => !/\salt="[^"]+"/.test(tag));
+  if (bare.length) warnings.push(`${bare.length} photo(s) sans texte alternatif : ${page.slice(dist.length)}`);
 }
 
 // 9. Adresses annoncées aux moteurs

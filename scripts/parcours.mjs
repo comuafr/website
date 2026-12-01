@@ -254,7 +254,7 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   const index = await open('/guides/');
   const links = await index.$$eval('[data-guides] a', nodes => nodes.map(node => node.getAttribute('href')));
   const pedalGuide = links.find(href => href.includes('pedale'));
-  check('guides : page d’index, sans nom d’autre marque ni autre langue annoncée', links.length >= 1 && Boolean(pedalGuide) && !/shimpo|vevor|rohde|brent/i.test(await text(index)) && (await count(index, 'link[hreflang]')) === 0, links.join('|'));
+  check('guides : page d’index, sans nom d’autre marque ni autre langue annoncée', links.length >= 2 && Boolean(pedalGuide) && !/shimpo|vevor|rohde|brent/i.test(await text(index)) && (await count(index, 'link[hreflang]')) === 0, links.join('|'));
   check('guides : le lien de langue mène à l’accueil anglais', (await index.$eval('header a[hreflang="en"]', link => link.getAttribute('href'))) === '/en/');
   await index.close();
 
@@ -275,6 +275,10 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   check('fiche pédale : guide lié et grille des frais d’envoi', (await pedale.$eval('[data-product-guides] a', link => link.getAttribute('href'))) === pedalGuide && (await count(pedale, '[data-shipping-rates] tbody tr')) === 11 && clean(await pedale.$eval('[data-shipping-rates]', node => node.textContent)).includes('4,15 €'));
   if (shotsDir) { await pedale.$eval('[data-shipping-rates]', node => { node.open = true; }); await pedale.screenshot({ path: join(shotsDir, 'pedale.png'), fullPage: true }); }
   await pedale.close();
+  const girelleGuide = links.find(href => href.includes('girelle'));
+  const girellePart = await open('/pieces-detachees/girelle/');
+  check('fiche girelle : guide lié, trous taraudés M6', (await girellePart.$eval('[data-product-guides] a', link => link.getAttribute('href'))) === girelleGuide && (await mainText(girellePart)).includes('deux trous taraudés M6'));
+  await girellePart.close();
   const louise = await open('/tours-de-potier/louise/');
   check('fiche tour : pas de grille d’envoi de colis', (await count(louise, '[data-shipping-rates]')) === 0);
   await louise.close();
