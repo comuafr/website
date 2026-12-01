@@ -7,72 +7,18 @@
 // Chaque mise en ligne publie `indexnow-pages.json` (empreinte et date par page) ; la suivante le
 // relit sur le site en ligne avant d'être déployée et compare. Rien ici ne peut faire échouer une
 // mise en ligne : en cas d'erreur, le plan du site reste sans date et le signalement est abandonné.
-import { createHash } from 'node:crypto';
+//
+// Ce fichier n'exporte que les étapes reconnues par Netlify ; le reste est dans pages.js.
 import { readFileSync, readdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { SITEMAP, pageHashes, datedPages, changedUrls, withLastmod } from './pages.js';
 
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const MANIFEST = 'indexnow-pages.json';
 // Liste à signaler, gardée entre l'étape d'avant déploiement et celle d'après.
 const PENDING = join(tmpdir(), 'indexnow-a-signaler.json');
-const SITEMAP = /^sitemap-\d+\.xml$/;
 const production = () => process.env.CONTEXT === 'production';
-
-/**
- * Empreinte de chaque page du plan du site : titre, description et contenu principal,
- * c'est-à-dire ce qu'un moteur en retient. L'en-tête et le pied de page n'y entrent pas.
- * @param {string} dir dossier du site construit
- * @returns {Record<string, string>} adresse complète → empreinte
- */
-export function pageHashes(dir) {
-  const sitemaps = readdirSync(dir).filter(name => SITEMAP.test(name));
-  const urls = sitemaps.flatMap(name => [...readFileSync(join(dir, name), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
-  const hashes = {};
-  for (const url of urls) {
-    const file = join(dir, decodeURIComponent(new URL(url).pathname), 'index.html');
-    if (!existsSync(file)) continue;
-    const html = readFileSync(file, 'utf8');
-    const parts = [/<title>[^<]*<\/title>/, /<meta name="description"[^>]*>/, /<main[\s\S]*<\/main>/].map(pattern => html.match(pattern)?.[0] ?? '');
-    hashes[url] = createHash('sha256').update(parts.join('\n')).digest('hex').slice(0, 16);
-  }
-  return hashes;
-}
-
-/**
- * Empreinte et date de dernière modification de chaque page. Une page inchangée garde la date
- * relevée lors de la mise en ligne précédente ; une page nouvelle ou modifiée reçoit celle du jour.
- * @typedef {Record<string, { hash: string, modified: string }>} Pages
- * @param {Pages} previous pages de la mise en ligne précédente
- * @param {Record<string, string>} hashes empreintes du jour
- * @param {string} today date du jour, AAAA-MM-JJ
- * @returns {Pages}
- */
-export function datedPages(previous, hashes, today) {
-  return Object.fromEntries(
-    Object.entries(hashes).map(([url, hash]) => [url, { hash, modified: previous[url]?.hash === hash ? previous[url].modified : today }]),
-  );
-}
-
-/**
- * Adresses à signaler : nouvelles, modifiées, ou disparues depuis la mise en ligne précédente.
- * @param {Pages} previous
- * @param {Pages} current
- */
-export function changedUrls(previous, current) {
-  const changed = Object.keys(current).filter(url => previous[url]?.hash !== current[url].hash);
-  const removed = Object.keys(previous).filter(url => !(url in current));
-  return [...changed, ...removed];
-}
-
-/**
- * Plan du site avec, pour chaque page, sa date de dernière modification.
- * @param {string} xml contenu d'un fichier sitemap-N.xml
- * @param {Pages} pages
- */
-export function withLastmod(xml, pages) {
-  return xml.replace(/<loc>([^<]+)<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?/g, (_, url) => `<loc>${url}</loc>${pages[url] ? `<lastmod>${pages[url].modified}</lastmod>` : ''}`);
-}
 
 /** Avant le déploiement : comparer les pages du jour à celles du site en ligne, dater le plan du site. */
 export async function onPostBuild({ constants }) {

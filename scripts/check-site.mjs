@@ -16,7 +16,8 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
-import { pageHashes, datedPages, changedUrls, withLastmod } from '../plugins/indexnow/index.js';
+import { pageHashes, datedPages, changedUrls, withLastmod } from '../plugins/indexnow/pages.js';
+import * as indexNowPlugin from '../plugins/indexnow/index.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -207,6 +208,11 @@ const indexNowKey = readFileSync(join(root, 'netlify.toml'), 'utf8').match(/pack
 if (!indexNowKey) errors.push('IndexNow : clé absente de netlify.toml');
 else if (!existsSync(join(dist, `${indexNowKey}.txt`)) || readFileSync(join(dist, `${indexNowKey}.txt`), 'utf8').trim() !== indexNowKey) {
   errors.push(`IndexNow : le fichier ${indexNowKey}.txt doit être publié et contenir la clé`);
+}
+// Netlify refuse une extension qui exporte autre chose que ses étapes (la construction échoue).
+const netlifyEvents = ['onPreBuild', 'onBuild', 'onPostBuild', 'onError', 'onSuccess', 'onEnd', 'onPreDev', 'onDev'];
+for (const name of Object.keys(indexNowPlugin)) {
+  if (!netlifyEvents.includes(name)) errors.push(`IndexNow : plugins/indexnow/index.js ne doit exporter que des étapes Netlify, pas « ${name} »`);
 }
 const hashes = pageHashes(dist);
 const hashed = Object.keys(hashes);

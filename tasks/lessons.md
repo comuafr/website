@@ -55,6 +55,12 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   de `src/content.config.ts`, relancer avec `npx astro dev --force`. Constaté aussi le 01/12/2026
   après la modification de deux fiches suivie d'un `npm run check` pendant que l'aperçu tournait :
   l'aperçu servait encore l'ancien texte. Contrôler l'aperçu après chaque changement de contenu.
+- **Ce qui ne peut pas être essayé en local n'est pas vérifié.** Le 01/12/2026, l'extension Netlify
+  passait mes essais simulés mais a fait échouer la construction chez Netlify : son fichier
+  principal exportait des fonctions utilitaires, ce que Netlify refuse. Mes essais appelaient les
+  fonctions, pas le chargeur de Netlify. Avant de pousser un composant exécuté par une plateforme,
+  lire sa règle de chargement dans la documentation, et le dire clairement quand un point reste
+  non vérifié — en prévoyant comment constater l'échec et revenir en arrière.
 - **Ne pas résumer un fait technique au point de le fausser.** Le 01/12/2026, « clé de 13 fournie »
   (pour la girelle) était devenu « le tour se démonte avec une clé de 13 » ; il faut aussi un
   tournevis Torx pour le carter. Reprendre l'outil et la pièce tels que le propriétaire les donne,
