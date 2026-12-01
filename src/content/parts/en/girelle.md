@@ -8,10 +8,10 @@ specs:
   - label: Diameter
     value: Ø295 mm
   - label: Mounting
-    value: Bronze bore, slid onto the wheel's stainless steel shaft
+    value: 25 mm bronze bore (H7), slid onto the stainless steel shaft; locking screw on the shaft flat, 13 mm spanner supplied
 ---
 
-The COMUA **wheel head** is machined from aluminium in our workshop to ensure a perfectly flat surface and optimal balance. Sold individually as a **replacement spare part**: a direct replacement on a COMUA or Shimpo wheel, or a second wheel head to save time between throwing sessions.
+The COMUA **wheel head** is machined from aluminium in our workshop to ensure a perfectly flat surface and optimal balance. Sold individually as a **replacement spare part**: a direct replacement on a COMUA wheel or on a Shimpo wheel with a 25 mm shaft, or a second wheel head to save time between throwing sessions.
 
 ### Free options
 

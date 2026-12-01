@@ -10,7 +10,7 @@ faqs:
   - q: Quel est l'entraxe des ergots d'une girelle ?
     a: Il dépend du fabricant. Nos girelles et nos rondeaux sont percés à 250 mm par défaut ; beaucoup de rondeaux du commerce le sont à 254 mm, soit 10 pouces. Mesurez la distance entre les centres des deux trous avant d'acheter, ou demandez-nous un perçage à la cote de votre matériel.
   - q: Ma girelle est dure à retirer, que faire ?
-    a: Tirez-la bien droite, sans la faire basculer, et mettez un peu de lubrifiant sur l'axe au remontage. L'ajustement entre l'alésage en bronze et l'axe en inox est parfois serré.
+    a: Desserrez d'abord la vis de blocage, puis tirez la girelle bien droite, sans la faire basculer. Au remontage, mettez un peu de lubrifiant sur l'axe. L'ajustement entre l'alésage en bronze et l'axe en inox est parfois serré.
   - q: Peut-on commander un rondeau sans trou, ou d'un autre diamètre ?
     a: Oui. Nos rondeaux font 300 mm par défaut, avec deux trous de 10 mm espacés de 250 mm. Ils peuvent être livrés sans trou, avec un autre perçage ou dans un autre diamètre ; au-delà de 500 mm, nous établissons un devis.
 ---
@@ -25,16 +25,17 @@ Voici comment est faite la nôtre.
 |---|---|
 | Matériau | Aluminium coulé par la Fonderie de Roanne, usiné à l'atelier |
 | Diamètre | 295 mm |
-| Montage | Alésage en bronze, glissé sur l'axe en inox du tour |
+| Montage | Alésage en bronze de 25 mm (H7), glissé sur l'axe en inox du tour et bloqué par une vis |
 | Surface | Lisse, ou striée au centimètre |
 | Ergots | Deux trous taraudés M6 à 250 mm d'entraxe, en option gratuite |
 
 ## Monter et démonter la girelle
 
-1. Présentez la girelle bien droite au-dessus de l'axe.
+1. Présentez la girelle bien droite au-dessus de l'axe, sa vis de blocage en face du méplat de l'axe.
 2. Glissez l'alésage sur l'axe. L'ajustement est parfois serré : un peu de lubrifiant sur l'axe aide.
 3. Enfoncez-la bien à fond, c'est ce qui assure son alignement. Si elle résiste, posez une planche au centre pour protéger l'aluminium et donnez un coup de maillet.
-4. Pour la retirer, tirez-la bien droite, sans la faire basculer.
+4. Serrez la vis de blocage sur le méplat, avec la clé de 13 fournie.
+5. Pour la retirer, desserrez la vis de blocage, puis tirez la girelle bien droite, sans la faire basculer.
 
 ## Ergots et rondeaux : comment ils s'assemblent
 
@@ -61,4 +62,4 @@ Nos rondeaux sont en bois filmé et font 300 mm de diamètre par défaut, avec d
 
 ## Remplacer une girelle
 
-Notre girelle est vendue à l'unité. Elle se monte sur nos tours Louise et Rosa, et remplace aussi la girelle de tours Shimpo. Pour un tour d'une autre marque, [envoyez-nous](/contact/?sujet=piece) le diamètre de son axe et une photo du dessous de sa girelle : nous vous dirons si elle convient.
+Notre girelle est vendue à l'unité. Son alésage est de 25 mm (tolérance H7, soit 25 mm + 0,02). Elle se monte sur nos tours Louise et Rosa, et sur tous les tours Shimpo dont l'axe fait 25 mm. Pour un tour d'une autre marque, mesurez le diamètre de l'axe ; en cas de doute, [envoyez-nous](/contact/?sujet=piece) cette cote et une photo du dessous de la girelle d'origine.

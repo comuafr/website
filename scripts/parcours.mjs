@@ -255,6 +255,14 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   const links = await index.$$eval('[data-guides] a', nodes => nodes.map(node => node.getAttribute('href')));
   const pedalGuide = links.find(href => href.includes('pedale'));
   check('guides : page d’index, sans nom d’autre marque ni autre langue annoncée', links.length >= 2 && Boolean(pedalGuide) && !/shimpo|vevor|rohde|brent/i.test(await text(index)) && (await count(index, 'link[hreflang]')) === 0, links.join('|'));
+  const menu = await index.evaluate(() => {
+    const links = [...document.querySelectorAll('header nav[aria-label] ul')][0].querySelectorAll('a');
+    const lines = new Set([...links].map(link => Math.round(link.getBoundingClientRect().top)));
+    const gap = document.querySelector('header .ml-auto').getBoundingClientRect().left - links[links.length - 1].getBoundingClientRect().right;
+    return { count: links.length, lines: lines.size, gap };
+  });
+  check('menu (1280 px) : sept entrées sur une ligne, sans toucher les boutons de droite', menu.count === 7 && menu.lines === 1 && menu.gap > 8, JSON.stringify(menu));
+  check('guides : entrée dans le menu français, repérée comme page courante', (await index.$eval('header nav a[href="/guides/"]', link => link.getAttribute('aria-current'))) === 'page');
   check('guides : le lien de langue mène à l’accueil anglais', (await index.$eval('header a[hreflang="en"]', link => link.getAttribute('href'))) === '/en/');
   await index.close();
 

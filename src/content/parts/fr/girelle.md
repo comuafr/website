@@ -31,10 +31,10 @@ specs:
   - label: Diamètre
     value: Ø295 mm
   - label: Montage
-    value: Alésage en bronze, glissé sur l'axe en inox du tour
+    value: Alésage en bronze de 25 mm (H7), glissé sur l'axe en inox ; vis de blocage sur le méplat de l'axe, clé de 13 fournie
 ---
 
-La **girelle** COMUA est usinée en aluminium dans notre atelier pour garantir une surface parfaitement plane et un équilibrage optimal. Vendue à l'unité comme **pièce détachée de rechange** : remplacement direct sur un tour COMUA ou Shimpo, ou seconde girelle pour gagner du temps entre les séances de tournage.
+La **girelle** COMUA est usinée en aluminium dans notre atelier pour garantir une surface parfaitement plane et un équilibrage optimal. Vendue à l'unité comme **pièce détachée de rechange** : remplacement direct sur un tour COMUA ou sur un tour Shimpo dont l'axe fait 25 mm, ou seconde girelle pour gagner du temps entre les séances de tournage.
 
 ### Options gratuites
 

@@ -55,6 +55,10 @@ Règles tirées des corrections et des surprises rencontrées sur ce projet. À 
   de `src/content.config.ts`, relancer avec `npx astro dev --force`. Constaté aussi le 01/12/2026
   après la modification de deux fiches suivie d'un `npm run check` pendant que l'aperçu tournait :
   l'aperçu servait encore l'ancien texte. Contrôler l'aperçu après chaque changement de contenu.
+- **Une nouvelle rubrique a sa place dans le menu.** Le 01/12/2026, j'avais mis les guides en pied
+  de page seulement, pour ne pas charger l'en-tête ; le propriétaire ne les a pas trouvés. Ce qu'il
+  ne voit pas dans le menu, ses visiteurs ne le verront pas non plus : vérifier la place disponible
+  et faire entrer la rubrique, plutôt que la cacher.
 - **Dans un guide de dépannage, proposer d'abord la plus petite réparation.** Le 01/12/2026,
   j'avais écrit « remplacer la pédale » pour un potentiomètre mort ; le propriétaire a corrigé :
   on remplace le potentiomètre seul. C'est l'esprit de l'atelier (réparable, pièce par pièce) : ne

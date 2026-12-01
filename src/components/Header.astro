@@ -14,6 +14,8 @@ const { locale, frPath, frenchOnly = false } = Astro.props;
 const nav = [
   { key: 'wheels', path: '/tours-de-potier/' },
   { key: 'parts', path: '/pieces-detachees/' },
+  // Les guides n'existent qu'en français.
+  ...(locale === 'fr' ? [{ key: 'guides', path: '/guides/' }] : []),
   { key: 'workshop', path: '/a-propos/' },
   { key: 'reviews', path: '/avis/' },
   { key: 'faq', path: '/faq/' },
@@ -32,7 +34,8 @@ const nav = [
       COMUA
     </a>
 
-    <nav aria-label={t('a11y.main_nav', locale)} class="ml-6 hidden lg:block">
+    <!-- Sept entrées en français : le menu en ligne tient à partir de 1280 px ; en dessous, bouton « Menu ». -->
+    <nav aria-label={t('a11y.main_nav', locale)} class="ml-6 hidden xl:block">
       <ul class="flex items-center gap-1">
         {nav.map(item => (
           <li>
@@ -40,7 +43,7 @@ const nav = [
               href={item.href}
               aria-current={item.current ? 'page' : undefined}
               class:list={[
-                'block border-b-2 px-3 py-[1.1875rem] text-[0.9375rem] font-medium transition-colors',
+                'block whitespace-nowrap border-b-2 px-3 py-[1.1875rem] text-[0.9375rem] font-medium transition-colors',
                 item.current ? 'border-brand text-ink' : 'border-transparent text-ink-2 hover:text-ink',
               ]}
             >
@@ -77,7 +80,7 @@ const nav = [
 
       <button
         type="button"
-        class="btn btn-quiet btn-sm lg:hidden"
+        class="btn btn-quiet btn-sm xl:hidden"
         aria-expanded="false"
         aria-controls="menu-mobile"
         data-menu-toggle
@@ -87,7 +90,7 @@ const nav = [
     </div>
   </Container>
 
-  <nav id="menu-mobile" aria-label={t('a11y.mobile_nav', locale)} class="border-t border-rule lg:hidden" hidden>
+  <nav id="menu-mobile" aria-label={t('a11y.mobile_nav', locale)} class="border-t border-rule xl:hidden" hidden>
     <Container>
       <ul class="divide-y divide-rule">
         {nav.map(item => (
