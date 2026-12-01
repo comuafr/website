@@ -178,7 +178,12 @@ Lot 2 — guides
       rondeau complétées ; entrée « Guides » dans le menu. En ligne et contrôlé en production le
       01/12/2026
 - [x] Texte alternatif sur les photos de produit (avertissement de Bing Webmaster Tools)
-- [ ] Guides suivants : choix d'un tour professionnel, pannes, prix, moteur et variateur
+- [x] Troisième guide rédigé : « Quel tour de potier professionnel choisir ? » — neuf tours,
+      chiffres publiés par les fabricants et vendeurs (relevés le 01/12/2026, sources en fin
+      d'article), couple mesuré par l'atelier, prix des pièces, garantie, panne ; prix COMUA lus
+      dans le catalogue (`{prix:…}`) — à relire par le propriétaire
+- [x] Fiches Louise et Rosa : couple mesuré (environ 20 N·m) et niveau sonore (52 dB)
+- [ ] Guides suivants : pannes, prix, moteur et variateur
 
 - [x] Lots 1, 2 (rubrique et premier guide) et 5 poussés sur `main` le 01/12/2026 avec l'accord du
       propriétaire ; contrôlés en production (21 contrôles : données produit, livraison, guide,

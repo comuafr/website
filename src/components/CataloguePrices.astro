@@ -1,0 +1,20 @@
+---
+import { formatPrice, type Locale } from '../i18n';
+import { getWheels, getParts } from '../lib/catalog';
+
+// Remplace, dans le texte rendu d'un guide, les repères `{prix:parts/girelle}` ou
+// `{prix:wheels/louise}` par le prix du catalogue. Un prix ne s'écrit ainsi qu'à un seul
+// endroit, la fiche du produit, même dans un tableau comparatif.
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const products = [...(await getWheels(locale)), ...(await getParts(locale))];
+const html = (await Astro.slots.render('default')).replace(/\{prix:([\w/-]+)\}/g, (token, id) => {
+  const product = products.find(candidate => candidate.id === id);
+  if (!product) throw new Error(`Repère de prix inconnu dans un guide : ${token}`);
+  return formatPrice(product.price, locale);
+});
+---
+
+<Fragment set:html={html} />

@@ -254,7 +254,7 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   const index = await open('/guides/');
   const links = await index.$$eval('[data-guides] a', nodes => nodes.map(node => node.getAttribute('href')));
   const pedalGuide = links.find(href => href.includes('pedale'));
-  check('guides : page d’index, sans nom d’autre marque ni autre langue annoncée', links.length >= 2 && Boolean(pedalGuide) && !/shimpo|vevor|rohde|brent/i.test(await text(index)) && (await count(index, 'link[hreflang]')) === 0, links.join('|'));
+  check('guides : page d’index, sans nom d’autre marque ni autre langue annoncée', links.length >= 3 && Boolean(pedalGuide) && !/shimpo|vevor|rohde|brent/i.test(await text(index)) && (await count(index, 'link[hreflang]')) === 0, links.join('|'));
   const menu = await index.evaluate(() => {
     const links = [...document.querySelectorAll('header nav[aria-label] ul')][0].querySelectorAll('a');
     const lines = new Set([...links].map(link => Math.round(link.getBoundingClientRect().top)));
@@ -283,6 +283,14 @@ const curly = text => clean(text).replace(/'/g, '’').replace(/\s+/g, ' ').trim
   check('fiche pédale : guide lié et grille des frais d’envoi', (await pedale.$eval('[data-product-guides] a', link => link.getAttribute('href'))) === pedalGuide && (await count(pedale, '[data-shipping-rates] tbody tr')) === 11 && clean(await pedale.$eval('[data-shipping-rates]', node => node.textContent)).includes('4,15 €'));
   if (shotsDir) { await pedale.$eval('[data-shipping-rates]', node => { node.open = true; }); await pedale.screenshot({ path: join(shotsDir, 'pedale.png'), fullPage: true }); }
   await pedale.close();
+  const comparison = await open(links.find(href => href.includes('professionnel')));
+  const comparisonText = await mainText(comparison);
+  check('comparatif : prix lus dans le catalogue, aucun repère non remplacé', comparisonText.includes('1 449 €') && comparisonText.includes('1 559 €') && comparisonText.includes('390 €') && !comparisonText.includes('{prix:'), comparisonText.slice(0, 200));
+  check('comparatif : sept tableaux, sources en fin d’article, vidéo de la mesure', (await count(comparison, 'article .prose table')) === 7 && (await count(comparison, 'article .prose a[href^="https://"]')) >= 20 && (await count(comparison, 'article .prose a[href*="youtube.com/watch"]')) === 1);
+  await comparison.close();
+  const comparisonMobile = await open(links.find(href => href.includes('professionnel')), { mobile: true });
+  check('comparatif sur mobile : pas de débordement horizontal', await fits(comparisonMobile));
+  await comparisonMobile.close();
   const girelleGuide = links.find(href => href.includes('girelle'));
   const girellePart = await open('/pieces-detachees/girelle/');
   check('fiche girelle : guide lié, trous taraudés M6', (await girellePart.$eval('[data-product-guides] a', link => link.getAttribute('href'))) === girelleGuide && (await mainText(girellePart)).includes('deux trous taraudés M6'));

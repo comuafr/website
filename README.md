@@ -56,7 +56,9 @@ pas de contrepartie, classement du plus récent au plus ancien.
 
 **Guides** (`/guides/`) : articles en français seulement, sans page anglaise (la mise en page ne leur
 annonce donc aucune autre langue). Un guide ne recopie pas de prix : les produits liés affichent le
-leur. Aucune autre marque dans le titre ni le résumé (ils sont repris sur les fiches produit) ; le
+leur, et dans le texte ou un tableau on écrit un repère, `{prix:wheels/louise}` ou
+`{prix:parts/girelle}`, remplacé à l'affichage par le prix du catalogue. Les chiffres d'autres marques
+sont ceux publiés par le fabricant ou le vendeur, avec la date du relevé et la page en source. Aucune autre marque dans le titre ni le résumé (ils sont repris sur les fiches produit) ; le
 texte peut en citer, factuellement. Les tableaux se saisissent en Markdown.
 
 **Frais d'envoi des pièces** : grille par poids dans Réglages → Frais d'envoi des pièces ; elle est

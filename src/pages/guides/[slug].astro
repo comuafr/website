@@ -5,6 +5,7 @@ import Container from '../../components/ui/Container.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import Photo from '../../components/ui/Photo.astro';
 import FaqList from '../../components/FaqList.astro';
+import CataloguePrices from '../../components/CataloguePrices.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { t, formatDate, formatPrice } from '../../i18n';
 import { getGuides, type Guide } from '../../lib/guides';
@@ -64,7 +65,7 @@ const structuredData = {
       )}
 
       <div class="prose mt-8">
-        <Content />
+        <CataloguePrices locale={locale}><Content /></CataloguePrices>
       </div>
 
       {guide.faqs && (

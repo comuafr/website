@@ -326,7 +326,7 @@ collections:
           - { name: a, label: Réponse, widget: text }
       - name: body
         label: Texte du guide
-        hint: Les tableaux se saisissent en mode texte (Markdown).
+        hint: "Les tableaux se saisissent en mode texte (Markdown). Pour afficher le prix d'un produit du site, écrire un repère, par exemple {prix:parts/girelle} ou {prix:wheels/louise}."
         widget: richtext
         modes: [raw, rich_text]
 

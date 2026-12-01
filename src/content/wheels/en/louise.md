@@ -8,6 +8,10 @@ specs:
     value: 550 W at 1395 rpm — imported, industrial CE certification (BER-MAR), supplied by IMO Jeambrun
   - label: Variable-speed controller
     value: 0–290 rpm, reversible rotation
+  - label: Torque at the wheel head
+    value: About 20 N·m, measured in the workshop
+  - label: Noise level
+    value: 52 dB, measured with a phone
   - label: Wheel head
     value: Ø295 mm aluminium (Fonderie de Roanne, France); scored or with bat pins as a free option
   - label: Splash pan

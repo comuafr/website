@@ -23,6 +23,10 @@ specs:
     value: 550 W à 1395 tr/min — importé, certification CE industrielle (BER-MAR), fourni par IMO Jeambrun
   - label: Variateur
     value: 0–290 tr/min, rotation réversible
+  - label: Couple à la girelle
+    value: Environ 20 N·m, mesuré à l'atelier
+  - label: Niveau sonore
+    value: 52 dB, mesuré au téléphone
   - label: Girelle
     value: Ø295 mm aluminium (Fonderie de Roanne, France) ; striée ou à ergots en option gratuite
   - label: Bac
