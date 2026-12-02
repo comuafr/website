@@ -58,6 +58,11 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkFrenchSpacing],
   },
+  // Les styles (une dizaine de Ko compressés) sont écrits dans chaque page : le navigateur n'attend
+  // plus un second fichier avant le premier affichage, et découvre les polices tout de suite.
+  build: {
+    inlineStylesheets: 'always',
+  },
   vite: {
     plugins: [tailwindcss()],
   },
