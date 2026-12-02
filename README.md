@@ -152,6 +152,7 @@ scripts/check-site.mjs   contrôles après build
 scripts/parcours.mjs     parcours du site construit dans Chrome (`npm run parcours`) : commande, pièces, avis…
 src/lib/assistants.ts    assistants IA dont les arrivées sont comptées (événement `visite-assistant`)
 tasks/visibilite.md      point de départ et relevés mensuels de la visibilité (Google, assistants)
+scripts/vitesse.mjs      temps de chargement des pages construites, connexion mobile lente simulée (`npm run vitesse`)
 scripts/anciennes-adresses.txt   adresses de l'ancien site : chacune doit rester servie ou redirigée
 public/images/products/  anciennes adresses d'images, conservées pour le référencement (ne rien y ajouter)
 ```

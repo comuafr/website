@@ -202,6 +202,11 @@ Lot 2 — guides
       construction a échoué chez Netlify (exports du fichier principal, corrigé) : clé publiée,
       relevé de 54 pages, 54 adresses datées dans le plan du site. L'acceptation de l'envoi par
       Bing se lit dans Bing Webmaster Tools → IndexNow (à constater par le propriétaire)
+- [x] Vitesse de chargement (rapport PageSpeed du propriétaire, 02/12/2026) : styles écrits dans la
+      page (plus de fichier bloquant), police du texte préchargée, un script partagé en moins, photo
+      d'en-tête des guides prioritaire. Mesuré en local sur connexion lente simulée
+      (`npm run vitesse`) : premier affichage de l'accueil 784 → 492 ms, plus grand élément du
+      comparatif 1 376 → 760 ms
 - [ ] Guides suivants : pannes, prix, moteur et variateur
 - [ ] À confirmer par le propriétaire : dimensions du tour Rosa ; chaîne YouTube à ajouter ou non
       aux profils en ligne

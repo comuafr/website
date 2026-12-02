@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "check": "astro check && astro build && node scripts/check-site.mjs",
     "astro": "astro",
-    "parcours": "node scripts/parcours.mjs"
+    "parcours": "node scripts/parcours.mjs",
+    "vitesse": "node scripts/vitesse.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.1",
