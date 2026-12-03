@@ -5,6 +5,7 @@ summary: "Bloc voyant lumineux, de rechange pour la boutonnerie de nos tours Lou
 price: 2.5
 images:
   - /src/assets/uploads/bloc-voyant.jpg
+weightKg: 0.05
 availability: en-stock
 brand: IMO
 type: boutonnerie

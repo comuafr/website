@@ -5,6 +5,7 @@ summary: "Bloc de contact rouge, de rechange pour la boutonnerie de nos tours Lo
 price: 2.5
 images:
   - /src/assets/uploads/bloc-de-contact-rouge.jpg
+weightKg: 0.05
 availability: en-stock
 brand: IMO
 type: boutonnerie

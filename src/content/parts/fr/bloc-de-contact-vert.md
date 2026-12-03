@@ -5,6 +5,7 @@ summary: "Bloc de contact vert, de rechange pour la boutonnerie de nos tours Lou
 price: 2.5
 images:
   - /src/assets/uploads/bloc-de-contact-vert.jpg
+weightKg: 0.05
 availability: en-stock
 brand: IMO
 type: boutonnerie
