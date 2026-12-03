@@ -6,6 +6,7 @@ price: 390
 images:
   - /src/assets/uploads/moto-reducteur.jpg
   - /src/assets/uploads/moto-reducteur-plaque.jpg
+weightKg: 12
 availability: en-stock
 type: moto-reducteurs
 brand: BER-MAR
