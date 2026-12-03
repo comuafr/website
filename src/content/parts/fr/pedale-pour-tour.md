@@ -11,6 +11,7 @@ images:
 availability: en-stock
 weightKg: 0.5
 type: pedales
+brand: Nuomake Technology
 fits:
   - louise
   - rosa
