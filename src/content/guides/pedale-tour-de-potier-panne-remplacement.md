@@ -1,6 +1,6 @@
 ---
 title: "Pédale de tour de potier : pannes, compatibilité et remplacement"
-seoTitle: "Pédale de tour de potier : panne, test et remplacement"
+seoTitle: "Pédale de tour de potier : panne et remplacement"
 description: "Pédale de tour de potier en panne ? Les trois causes les plus fréquentes, un contrôle simple au multimètre, et comment choisir une pédale de rechange."
 published: 2026-12-01
 cover: /src/assets/uploads/pedale-interieur.jpg
@@ -53,7 +53,7 @@ Quand le boîtier est cassé ou que l'électronique a pris l'eau, c'est la péda
 - **Tours COMUA Louise et Rosa** : c'est la pédale d'origine.
 - **Tours d'autres marques** : des clients l'ont montée sur des tours Shimpo et Vevor ([l'avis et la photo de l'un d'eux](/avis/#jean-luc-b)).
 
-Avant de commander pour un autre tour, vérifiez trois points : la pédale d'origine a bien trois fils ; le tour l'alimente en 10 V et attend en retour une tension de 0 à 10 V ; le connecteur est le même, ou vous êtes prêt à raccorder les trois fils un à un. En cas de doute, [envoyez-nous](/contact/?sujet=piece) une photo de la plaque du tour et du connecteur de la pédale.
+Avant de commander pour un autre tour, vérifiez trois points : la pédale d'origine a bien trois fils ; le tour l'alimente en 10 V et attend en retour une tension de 0 à 10 V ; le connecteur est le même, ou vous êtes prêt à raccorder les trois fils un à un. En cas de doute, [envoyez-nous](/contact/#sujet=piece) une photo de la plaque du tour et du connecteur de la pédale.
 
 ## Ce qui fait durer une pédale
 

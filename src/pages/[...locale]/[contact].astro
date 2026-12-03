@@ -113,8 +113,10 @@ const subjects = ['tour', 'piece', 'commande', 'autre'];
 
   const form = document.querySelector<HTMLFormElement>('form[data-contact-form]');
   if (form) {
-    // Préremplissage depuis les liens « Poser une question » : ?sujet=piece&produit=Girelle&tour=louise
-    const params = new URLSearchParams(location.search);
+    // Préremplissage depuis les liens « Poser une question » : #sujet=piece&produit=Girelle&tour=louise
+    // (dièse, et non « ? » : les moteurs de recherche ne voient qu'une seule adresse de contact).
+    // L'ancienne forme « ?sujet=… » reste lue pour les liens déjà enregistrés.
+    const params = new URLSearchParams(location.hash ? location.hash.slice(1) : location.search);
     const subject = form.querySelector<HTMLSelectElement>('select[name="sujet"]')!;
     const message = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]')!;
     const wanted = params.get('sujet');

@@ -27,4 +27,4 @@ specs:
 
 Le **moto-réducteur** de nos tours Louise et Rosa, vendu à l'unité comme pièce de rechange. C'est un composant d'importation, certifié CE industrielle par BER-MAR et fourni par IMO Jeambrun.
 
-Il se pilote avec le [variateur de vitesse IMO SD1](/pieces-detachees/variateur-imo-sd1/). Pour un tour d'une autre marque, [contactez-nous](/contact/?sujet=piece) avant de commander.
+Il se pilote avec le [variateur de vitesse IMO SD1](/pieces-detachees/variateur-imo-sd1/). Pour un tour d'une autre marque, [contactez-nous](/contact/#sujet=piece) avant de commander.

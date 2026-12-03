@@ -34,4 +34,4 @@ La **pédale pour tour** est un potentiomètre 0–10 V qui permet un contrôle 
 
 Compatible avec nos tours Louise et Rosa, les tours Shimpo et Vevor, et la plupart des tours de potier du marché qui utilisent un signal de pilotage 0–10 V. Un client l'a montée sur son tour Vevor : [son avis et sa photo](/avis/#jean-luc-b). Si la pédale d'origine de votre tour est en panne, c'est généralement le remplacement le plus simple : débrancher l'ancienne, brancher la nouvelle, aucun réglage.
 
-En cas de doute sur la compatibilité avec votre tour, [contactez-nous](/contact/?sujet=piece).
+En cas de doute sur la compatibilité avec votre tour, [contactez-nous](/contact/#sujet=piece).

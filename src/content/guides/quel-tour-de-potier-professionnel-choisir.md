@@ -1,6 +1,6 @@
 ---
 title: "Quel tour de potier professionnel choisir ?"
-seoTitle: "Quel tour de potier professionnel choisir ? Comparatif"
+seoTitle: "Quel tour de potier professionnel choisir ?"
 description: "Comparatif de neuf tours de potier professionnels : prix, puissance, couple mesuré, bruit, garantie, prix des pièces détachées et prise en charge des pannes."
 published: 2026-12-01
 cover: /src/assets/uploads/atelier-tours-en-montage.jpg

@@ -43,7 +43,7 @@ const help = (option: string) => {
 {unavailable ? (
   <p class="notice">
     {t('order.unavailable', locale)}
-    <a class="link" href={localePath(`/contact/?sujet=${isWheel ? 'tour' : 'piece'}&produit=${encodeURIComponent(product.name)}`, locale)}>
+    <a class="link" href={localePath(`/contact/#sujet=${isWheel ? 'tour' : 'piece'}&produit=${encodeURIComponent(product.name)}`, locale)}>
       {t('order.unavailable_cta', locale)}
     </a>
   </p>

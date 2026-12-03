@@ -15,4 +15,4 @@ The **splash pan** sits around the wheel head and collects water and slip during
 
 ### Compatibility
 
-This is a stopgap splash pan: it does not fit our Louise and Rosa wheels, whose splash pan is steel or RK3E-type plastic. For another wheel, check the dimensions on the drawing; if in doubt, [contact us](/en/contact/?sujet=piece).
+This is a stopgap splash pan: it does not fit our Louise and Rosa wheels, whose splash pan is steel or RK3E-type plastic. For another wheel, check the dimensions on the drawing; if in doubt, [contact us](/en/contact/#sujet=piece).

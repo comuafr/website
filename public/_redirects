@@ -1,6 +1,10 @@
 # Redirections permanentes (Netlify). La première règle qui correspond s'applique.
 # À chaque changement d'adresse, ajouter l'ancienne ici pour ne pas perdre le référencement.
 
+# --- Adresse de l'accueil : une seule, sans fichier index.html ---
+# Le « ! » force la redirection, sinon Netlify sert le fichier index.html tel quel.
+/index.html                            /                                      301!
+
 # --- Ancien site WordPress ---
 /produit/tour-de-potier-louise/*       /tours-de-potier/louise/               301
 /produit/tour-de-potier-rosa/*         /tours-de-potier/rosa/                 301

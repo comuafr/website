@@ -137,7 +137,7 @@ const field = (name: string) => `commande-${name}`;
             <input type="hidden" name="pays" value="France" />
             <p class="help !mt-3">
               {t('order.delivery_area', locale)}
-              <a class="link" href={localePath('/contact/?sujet=commande', locale)}>{t('order.delivery_abroad', locale)}</a>
+              <a class="link" href={localePath('/contact/#sujet=commande', locale)}>{t('order.delivery_abroad', locale)}</a>
             </p>
           </div>
 

@@ -53,7 +53,7 @@ const wheels = await getWheels(locale);
       <SectionHeading eyebrow={t('wheels.pro_eyebrow', locale)} title={t('wheels.pro_title', locale)} />
       <p class="mt-4 max-w-3xl text-ink-2">{t('wheels.pro_text', locale)}</p>
       <p class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
-        <a href={localePath('/contact/?sujet=tour', locale)} class="btn btn-secondary">{t('wheels.pro_cta', locale)}</a>
+        <a href={localePath('/contact/#sujet=tour', locale)} class="btn btn-secondary">{t('wheels.pro_cta', locale)}</a>
         <a href={localePath('/a-propos/', locale)} class="link font-medium">{t('home.workshop_link', locale)}</a>
         <a href={localePath('/pieces-detachees/', locale)} class="link font-medium">{t('wheels.parts_link', locale)}</a>
       </p>

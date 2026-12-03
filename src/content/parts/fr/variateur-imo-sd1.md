@@ -24,4 +24,4 @@ specs:
 
 Le **variateur de vitesse** de nos tours Louise et Rosa, vendu à l'unité comme pièce de rechange. Il pilote le [moto-réducteur 550 W](/pieces-detachees/moto-reducteur-550w/) et reçoit la consigne de la [pédale 0–10 V](/pieces-detachees/pedale-pour-tour/).
 
-Pour un tour d'une autre marque, [contactez-nous](/contact/?sujet=piece) avant de commander.
+Pour un tour d'une autre marque, [contactez-nous](/contact/#sujet=piece) avant de commander.

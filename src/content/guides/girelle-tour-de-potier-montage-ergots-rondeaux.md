@@ -1,5 +1,6 @@
 ---
 title: "Girelle de tour de potier : montage, ergots et rondeaux"
+seoTitle: "Girelle de tour de potier : montage et ergots"
 description: "La girelle d'un tour de potier : à quoi elle sert, comment la monter et la démonter, quel entraxe pour les ergots, et comment choisir des rondeaux adaptés."
 published: 2026-12-01
 cover: /src/assets/uploads/girelle-a-ergots.jpg
@@ -71,6 +72,6 @@ Nos rondeaux sont en bois filmé et font 300 mm de diamètre par défaut, avec d
 
 ## Remplacer une girelle
 
-Notre girelle est vendue à l'unité. Son alésage est de 25 mm (tolérance H7, soit 25 mm + 0,02). Elle se monte sur nos tours Louise et Rosa, et sur tous les tours Shimpo dont l'axe fait 25 mm. Pour un tour d'une autre marque, mesurez le diamètre de l'axe ; en cas de doute, [envoyez-nous](/contact/?sujet=piece) cette cote et une photo du dessous de la girelle d'origine.
+Notre girelle est vendue à l'unité. Son alésage est de 25 mm (tolérance H7, soit 25 mm + 0,02). Elle se monte sur nos tours Louise et Rosa, et sur tous les tours Shimpo dont l'axe fait 25 mm. Pour un tour d'une autre marque, mesurez le diamètre de l'axe ; en cas de doute, [envoyez-nous](/contact/#sujet=piece) cette cote et une photo du dessous de la girelle d'origine.
 
 Nos tours acceptent aussi une girelle de 350 mm pour axe de 25 mm. Nous n'en fabriquons pas : le tour se commande alors sans girelle, à prix réduit, et la girelle s'achète séparément.
