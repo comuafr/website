@@ -11,4 +11,4 @@ specs:
 
 The **speed controller** of our Louise and Rosa wheels, sold individually as a replacement part. It drives the [550 W geared motor](/en/spare-parts/moto-reducteur-550w/) and takes its setpoint from the [0–10 V foot pedal](/en/spare-parts/pedale-pour-tour/).
 
-For a wheel from another brand, [contact us](/en/contact/?sujet=piece) before ordering.
+For a wheel from another brand, [contact us](/en/contact/#sujet=piece) before ordering.

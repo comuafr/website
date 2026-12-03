@@ -18,4 +18,4 @@ specs:
 
 **Commutateur de sens de rotation** de rechange pour nos tours Louise et Rosa, vendu à l'unité. Toute la boutonnerie du tour se remplace séparément : bouton, commutateur, blocs de contact, bloc voyant et support.
 
-Un doute sur la pièce à remplacer ? [Contactez-nous](/contact/?sujet=piece) en précisant votre tour.
+Un doute sur la pièce à remplacer ? [Contactez-nous](/contact/#sujet=piece) en précisant votre tour.

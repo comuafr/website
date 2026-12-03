@@ -15,4 +15,4 @@ specs:
 
 The **geared motor** of our Louise and Rosa wheels, sold individually as a replacement part. It is an imported component, with industrial CE certification by BER-MAR, supplied by IMO Jeambrun.
 
-It is driven by the [IMO SD1 speed controller](/en/spare-parts/variateur-imo-sd1/). For a wheel from another brand, [contact us](/en/contact/?sujet=piece) before ordering.
+It is driven by the [IMO SD1 speed controller](/en/spare-parts/variateur-imo-sd1/). For a wheel from another brand, [contact us](/en/contact/#sujet=piece) before ordering.

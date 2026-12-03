@@ -148,7 +148,7 @@ const structuredData = {
               {t('product.manual', locale)}
             </a>
           )}
-          <a class="link" href={localePath(`/contact/?sujet=${isWheel ? 'tour' : 'piece'}&produit=${encodeURIComponent(product.name)}`, locale)}>
+          <a class="link" href={localePath(`/contact/#sujet=${isWheel ? 'tour' : 'piece'}&produit=${encodeURIComponent(product.name)}`, locale)}>
             {t('product.ask', locale)}
           </a>
         </p>

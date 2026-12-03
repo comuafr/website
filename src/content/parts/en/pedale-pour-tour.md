@@ -17,4 +17,4 @@ The **foot pedal** is a 0–10 V potentiometer that gives smooth, precise contro
 
 Compatible with our Louise and Rosa wheels, with Shimpo and Vevor wheels, and with most pottery wheels on the market that use a 0–10 V control signal. One customer fitted it to his Vevor wheel: [his review and photo](/en/reviews/#jean-luc-b). If your wheel's original pedal has failed, this is usually the simplest replacement: unplug the old one, plug in the new one, no adjustment needed.
 
-If in doubt about compatibility with your wheel, [contact us](/en/contact/?sujet=piece).
+If in doubt about compatibility with your wheel, [contact us](/en/contact/#sujet=piece).
