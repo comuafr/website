@@ -9,6 +9,7 @@ drawing: /src/assets/uploads/bac-plans.png
 availability: en-stock
 weightKg: 0.2
 type: bacs
+brand: Nuomake Technology
 order: 3
 specs:
   - label: Matériau

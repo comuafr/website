@@ -8,6 +8,7 @@ images:
   - /src/assets/uploads/moto-reducteur-plaque.jpg
 availability: en-stock
 type: moto-reducteurs
+brand: BER-MAR
 fits:
   - louise
   - rosa
