@@ -5,6 +5,7 @@ summary: "Commutateur rotatif qui inverse le sens de rotation, de rechange pour 
 price: 2.5
 images:
   - /src/assets/uploads/commutateur-rotatif.jpg
+weightKg: 0.05
 availability: en-stock
 brand: IMO
 type: boutonnerie

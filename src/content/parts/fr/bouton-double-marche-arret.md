@@ -5,6 +5,7 @@ summary: "Bouton double marche/arrêt (vert et rouge), de rechange pour la bouto
 price: 2.5
 images:
   - /src/assets/uploads/bouton-marche-arret.jpg
+weightKg: 0.05
 availability: en-stock
 brand: IMO
 type: boutonnerie
