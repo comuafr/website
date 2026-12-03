@@ -17,6 +17,15 @@ const escapeXml = (value: string) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
 
+// Date de disponibilité : aujourd'hui + délai de fabrication, au fuseau de la France.
+const availableOn = (weeks: number) => {
+  const date = new Date(Date.now() + weeks * 7 * 24 * 3600 * 1000);
+  const day = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .formatToParts(date)
+    .reduce<Record<string, string>>((parts, part) => ({ ...parts, [part.type]: part.value }), {});
+  return `${day.year}-${day.month}-${day.day}T00:00:00+0100`;
+};
+
 const availability = {
   'en-stock': 'in_stock',
   'sur-commande': 'backorder',
@@ -46,6 +55,10 @@ export const GET: APIRoute = async () => {
         `<g:image_link>${escapeXml(`${siteUrl}${mainImage}`)}</g:image_link>`,
         ...extraImages.map(image => `<g:additional_image_link>${escapeXml(`${siteUrl}${image}`)}</g:additional_image_link>`),
         `<g:availability>${availability[product.availability]}</g:availability>`,
+        // Fabriqué sur commande : Google demande la date de disponibilité, calculée au moment du build.
+        ...(product.availability === 'sur-commande' && product.leadTimeWeeks
+          ? [`<g:availability_date>${availableOn(product.leadTimeWeeks)}</g:availability_date>`]
+          : []),
         `<g:price>${product.price.toFixed(2)} EUR</g:price>`,
         '<g:condition>new</g:condition>',
         `<g:product_type>${escapeXml(product.kind === 'wheel' ? 'Tours de potier' : 'Pièces détachées')}</g:product_type>`,
