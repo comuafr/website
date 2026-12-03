@@ -5,6 +5,7 @@ summary: "Support sur lequel se fixent les blocs de contact, de rechange pour la
 price: 2.5
 images:
   - /src/assets/uploads/support-de-contacts.jpg
+weightKg: 0.05
 availability: en-stock
 brand: IMO
 type: boutonnerie
