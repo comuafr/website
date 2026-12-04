@@ -75,6 +75,10 @@ const noise = [
     <section class="mt-16 lg:mt-24" aria-labelledby="titre-mesures">
       <h2 id="titre-mesures" class="text-2xl sm:text-3xl">{t('wheels.measures_title', locale)}</h2>
       <p class="mt-3 max-w-3xl text-ink-2">{t('wheels.measures_text', locale)}</p>
+      <p class="mt-3 max-w-3xl text-ink-2">
+        {t('wheels.measures_source', locale)}
+        <a href="https://www.youtube.com/watch?v=NIo9ahq48tM" target="_blank" rel="noopener noreferrer" class="link">{t('wheels.measures_video', locale)}</a>.
+      </p>
       <div class="mt-8 grid gap-10 lg:grid-cols-2">
         {[
           { title: t('wheels.measures_couple', locale), rows: couple, unit: 'N·m' },

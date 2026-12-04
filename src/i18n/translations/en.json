@@ -221,7 +221,9 @@
     "col_value": "Value",
     "col_method": "Method",
     "made_title": "Why a wheel made in France",
-    "made_text": "Louise and Rosa are assembled in our workshop in Aucamville. The frame is machined and welded on site, and the wheelhead is cast by the Fonderie de Roanne. The geared motor is an imported component, CE industrial certified (BER-MAR)."
+    "made_text": "Louise and Rosa are assembled in our workshop in Aucamville. The frame is machined and welded on site, and the wheelhead is cast by the Fonderie de Roanne. The geared motor is an imported component, CE industrial certified (BER-MAR).",
+    "measures_source": "Source:",
+    "measures_video": "the video “Power test of three pottery wheels: Vevor, COMUA and Shimpo” on YouTube"
   },
   "parts": {
     "meta_title": "Pottery wheel spare parts: wheel head, pedal, motor — COMUA",
