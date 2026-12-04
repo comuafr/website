@@ -18,6 +18,8 @@ specs:
     value: Steel or plastic (RK3E type), chosen when ordering
   - label: Spindle
     value: Stainless steel 25 mm, shrink-fitted bronze bearing
+  - label: Dimensions
+    value: Made to measure
   - label: Power supply
     value: 220 V single-phase
   - label: Controls

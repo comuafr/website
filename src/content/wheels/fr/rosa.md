@@ -34,6 +34,8 @@ specs:
     value: Acier ou plastique (type RK3E), au choix à la commande
   - label: Axe
     value: Inox 25 mm, palier bronze fretté
+  - label: Dimensions
+    value: Sur mesure
   - label: Alimentation
     value: 220 V monophasé
   - label: Commandes
