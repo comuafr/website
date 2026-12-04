@@ -35,6 +35,8 @@ faqs:
     a: We deliver in France. For a neighbouring country, contact us before ordering — delivery is considered on request. The 5-year commercial warranty applies to wheels delivered in France.
   - q: Do you sell replacement motors, speed controllers or buttons?
     a: Yes. The geared motor, the speed controller and the buttons of our wheels are for sale in the Spare parts section. Spindles, bearings and fasteners are not yet listed online — write to us with your wheel's details and we will get back to you.
+  - q: What power do I need for a pottery wheel?
+    a: "Watts are not enough to compare two wheels: what you feel under your hands is the low-speed torque. We measured about 20 N·m on Louise (550 W), against about 5.5 N·m on a 280 W wheel and 10 N·m on a Shimpo RK3D. Method and details on the pottery wheels page."
 ---
 
 To go further: [compare Louise and Rosa](/en/pottery-wheels/#comparatif), [spare parts](/en/spare-parts/), [warranty contract](/en/warranty/), [returns and refunds](/en/return-policy/).

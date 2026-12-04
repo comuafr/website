@@ -35,6 +35,8 @@ faqs:
     a: Nous livrons en France. Pour un pays frontalier, contactez-nous avant de commander — la livraison s'étudie sur demande. La garantie commerciale de 5 ans s'applique aux tours livrés en France.
   - q: Vendez-vous des moteurs, variateurs ou boutons de rechange ?
     a: Oui. Le moto-réducteur, le variateur et la boutonnerie de nos tours sont en vente dans la rubrique Pièces détachées. Axes, paliers et visserie ne sont pas encore en ligne — écrivez-nous en précisant votre tour, nous vous répondons.
+  - q: Quelle puissance faut-il pour un tour de potier ?
+    a: "Les watts ne suffisent pas à comparer deux tours : ce qui se sent sous les mains, c'est le couple à basse vitesse. Nous avons mesuré environ 20 N·m sur Louise (550 W), contre environ 5,5 N·m sur un tour de 280 W et 10 N·m sur un Shimpo RK3D. Méthode et détails sur la page Tours de potier."
 ---
 
 Pour aller plus loin : [comparer Louise et Rosa](/tours-de-potier/#comparatif), [pièces détachées](/pieces-detachees/), [contrat de garantie](/garantie/), [retours et remboursements](/politique-retours/).

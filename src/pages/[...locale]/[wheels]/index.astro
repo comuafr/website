@@ -6,7 +6,7 @@ import SectionHeading from '../../../components/ui/SectionHeading.astro';
 import WheelCard from '../../../components/WheelCard.astro';
 import CompareTable from '../../../components/CompareTable.astro';
 import ContactBand from '../../../components/ContactBand.astro';
-import { t, localePath, localizedPaths, type Locale } from '../../../i18n';
+import { t, localePath, localizedPaths, formatNumber, type Locale } from '../../../i18n';
 import { getWheels } from '../../../lib/catalog';
 import { getHome } from '../../../lib/site';
 
@@ -17,6 +17,19 @@ export function getStaticPaths() {
 const { locale } = Astro.props as { locale: Locale };
 const home = getHome(locale);
 const wheels = await getWheels(locale);
+
+// Mesures publiées : le couple est mesuré par COMUA ; le bruit de Louise et Rosa est une mesure au téléphone.
+const couple = [
+  { tour: 'Vevor 280 W', value: 5.5, method: t('wheels.measure_ours', locale) },
+  { tour: 'Shimpo RK3D', value: 10, method: t('wheels.measure_ours', locale) },
+  { tour: 'COMUA Louise 550 W', value: 20, method: t('wheels.measure_ours', locale) },
+];
+const noise = [
+  { tour: 'COMUA Louise / Rosa', value: 52, method: t('wheels.measure_phone', locale) },
+  { tour: 'Shimpo RK-3E', value: 30, method: t('wheels.measure_maker', locale) },
+  { tour: 'Shimpo Whisper-T', value: 30, method: t('wheels.measure_maker', locale) },
+  { tour: 'Como Europe 2', value: 55, method: t('wheels.measure_maker', locale) },
+];
 ---
 
 <BaseLayout
@@ -47,6 +60,57 @@ const wheels = await getWheels(locale);
         <p class="mt-3 text-lg text-ink-2">{home.wheels.lead}</p>
       </div>
       <div class="mt-8"><CompareTable locale={locale} wheels={wheels} /></div>
+    </section>
+
+    <section class="mt-16 lg:mt-24" aria-labelledby="titre-choisir">
+      <h2 id="titre-choisir" class="text-2xl sm:text-3xl">{t('wheels.choose_title', locale)}</h2>
+      <ul class="mt-6 max-w-3xl list-disc space-y-3 pl-5 text-ink-2">
+        <li>{t('wheels.choose_power', locale)}</li>
+        <li>{t('wheels.choose_girelle', locale)}</li>
+        <li>{t('wheels.choose_noise', locale)}</li>
+        <li>{t('wheels.choose_repair', locale)}</li>
+      </ul>
+    </section>
+
+    <section class="mt-16 lg:mt-24" aria-labelledby="titre-mesures">
+      <h2 id="titre-mesures" class="text-2xl sm:text-3xl">{t('wheels.measures_title', locale)}</h2>
+      <p class="mt-3 max-w-3xl text-ink-2">{t('wheels.measures_text', locale)}</p>
+      <div class="mt-8 grid gap-10 lg:grid-cols-2">
+        {[
+          { title: t('wheels.measures_couple', locale), rows: couple, unit: 'N·m' },
+          { title: t('wheels.measures_noise', locale), rows: noise, unit: 'dB' },
+        ].map(block => (
+          <div>
+            <h3 class="text-lg font-semibold">{block.title}</h3>
+            <table class="mt-4 w-full text-left text-[0.9375rem]">
+              <thead class="border-b border-rule-strong text-ink-2">
+                <tr>
+                  <th scope="col" class="py-2 pr-4 font-medium">{t('wheels.col_tour', locale)}</th>
+                  <th scope="col" class="py-2 pr-4 font-medium">{t('wheels.col_value', locale)}</th>
+                  <th scope="col" class="py-2 font-medium">{t('wheels.col_method', locale)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map(row => (
+                  <tr class="border-b border-rule">
+                    <td class="py-2 pr-4">{row.tour}</td>
+                    <td class="py-2 pr-4 whitespace-nowrap">
+                      {block.unit === 'N·m' ? `${t('wheels.about', locale)} ` : ''}
+                      {formatNumber(row.value, locale)} {block.unit}
+                    </td>
+                    <td class="py-2 text-ink-2">{row.method}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-16 lg:mt-24" aria-labelledby="titre-france">
+      <h2 id="titre-france" class="text-2xl sm:text-3xl">{t('wheels.made_title', locale)}</h2>
+      <p class="mt-4 max-w-3xl text-ink-2">{t('wheels.made_text', locale)}</p>
     </section>
 
     <section class="mt-16 lg:mt-24">
