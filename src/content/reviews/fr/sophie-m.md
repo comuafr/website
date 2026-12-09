@@ -2,7 +2,7 @@
 author: Sophie M.
 context: Tour de potier
 highlight: Le tour est assez silencieux, ce qui est un vrai plus pour tourner longtemps.
-wheel: ''
+wheel: louise
 part: ''
 published: 2026-12-09
 purchased: 2025-09
